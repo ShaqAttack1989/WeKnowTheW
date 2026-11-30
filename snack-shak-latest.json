@@ -2,6 +2,47 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "womens-college-weekly-roundup-2026-11-30",
+      "type": "feature",
+      "priority": 100000,
+      "homepageSeason": true,
+      "homepagePinUntil": "2026-12-06",
+      "seriesLabel": "WOMEN’S COLLEGE BASKETBALL · WEEKLY ROUNDUP",
+      "title": "Women’s College Basketball Weekly Roundup: South Carolina Sets the Pace, UConn Answers Back",
+      "published": "2026-11-30",
+      "updated": "2026-11-30",
+      "week": "WOMEN’S COLLEGE BASKETBALL",
+      "dek": "Tessa Johnson scores 32, UConn answers with a win over Duke, USC reaches 900 victories, and South Carolina closes November unbeaten.",
+      "teams": [
+        "South Carolina",
+        "UConn",
+        "Duke",
+        "USC",
+        "Iowa State",
+        "Tennessee State",
+        "Alabama A&M",
+        "Ole Miss",
+        "Memphis"
+      ],
+      "players": [
+        "Tessa Johnson",
+        "Sarah Strong",
+        "Jovana Popovic",
+        "JuJu Watkins",
+        "Saniyah Hall",
+        "Justine Loubens",
+        "Jada Richard",
+        "Jaida Civil"
+      ],
+      "dashboardUrl": "/ncaaw-weekly-roundup-2026-11-30.html",
+      "image": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fusctrojans.com%2Fimages%2F2026%2F11%2F29%2FWeb_sizing.png&width=1600&type=jpeg",
+      "imageAlt": "Sara Okeke points to a teammate during USC’s game against Iowa State in Nassau.",
+      "imageFit": "cover",
+      "imageFocus": "50% 45%",
+      "imageSourceUrl": "https://usctrojans.com/news/2026/11/29/womens-basketball-no-4-usc-wbb-recap-story",
+      "imageCaption": "Sara Okeke during USC’s 90–59 win over Iowa State. Photo: Katie Chin / USC Athletics."
+    },
+    {
       "slug": "aja-wilson-2027-beloved-community-youth-influencer",
       "type": "byte",
       "priority": 98000,
@@ -279,49 +320,6 @@
           "url": "https://www.wnba.com/player/1631007"
         }
       ]
-    },
-    {
-      "slug": "womens-college-weekly-roundup-2026-11-23",
-      "type": "feature",
-      "priority": 99000,
-      "homepageSeason": true,
-      "homepagePinUntil": "2026-11-29",
-      "seriesLabel": "WOMEN’S COLLEGE BASKETBALL · WEEKLY ROUNDUP",
-      "title": "Women’s College Basketball Weekly Roundup: Cambridge Closes, Harpring Steals the Show",
-      "published": "2026-11-23",
-      "updated": "2026-11-23",
-      "week": "WOMEN’S COLLEGE BASKETBALL",
-      "dek": "Jaloni Cambridge delivered two 27-point performances, Kate Harpring tied a WBCA Showcase steals record, and the ranked results set up a major UConn showcase.",
-      "teams": [
-        "Ohio State",
-        "Ole Miss",
-        "Texas",
-        "North Carolina",
-        "Texas Tech",
-        "UCLA",
-        "Tennessee",
-        "Louisville",
-        "Seattle",
-        "UConn",
-        "Seton Hall"
-      ],
-      "players": [
-        "Jaloni Cambridge",
-        "Breya Cunningham",
-        "Kate Harpring",
-        "KK Bransford",
-        "Elina Aarnisalo",
-        "Kaylene Smikle",
-        "Carys Baker",
-        "Jovana Popovic"
-      ],
-      "dashboardUrl": "/ncaaw-weekly-roundup-2026-11-23.html",
-      "image": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fohiostatebuckeyes.com%2Fimages%2F2026%2F11%2F18%2FDSC02655_ASpgi.jpg&width=1600&type=jpeg",
-      "imageAlt": "Ohio State players celebrate during the ranked win over Ole Miss.",
-      "imageFit": "cover",
-      "imageFocus": "50% 35%",
-      "imageSourceUrl": "https://ohiostatebuckeyes.com/news/2026/11/19/womens-basketball-buckeyes-hold-off-rebels-for-ranked-win",
-      "imageCaption": "Ohio State Athletics · November 18, 2026"
     },
     {
       "slug": "milaysia-fulwiley-bond-da-review",

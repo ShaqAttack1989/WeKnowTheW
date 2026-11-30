@@ -89,7 +89,7 @@
         return '<span class="roundup-score-team '+(winner?'winner':'')+'">'+esc(c.team?.displayName||c.team?.name||'Team')+'</span><span class="roundup-score-value">'+esc(c.score&&c.score!=='0'?c.score:'—')+'</span>';
       }).join('');
       const links=Array.isArray(event.links)?event.links:[];
-      const box=links.find(link=>(link.rel||[]).some(rel=>/boxscore|recap|summary/i.test(rel))&&/^https:\\/\\//.test(link.href||''));
+      const box=links.find(link=>(link.rel||[]).some(rel=>/boxscore|recap|summary/i.test(rel))&&String(link.href||'').startsWith('https://'));
       return '<article class="roundup-score-card"><div class="roundup-score-meta"><time datetime="'+esc(dateKey(event.date))+'">'+esc(dayText)+'</time><span class="roundup-score-tag">'+esc(status)+'</span></div><div class="roundup-score-line">'+lines+'</div>'+(box?'<a href="'+esc(box.href)+'" target="_blank" rel="noopener noreferrer">Game details ↗</a>':'')+'</article>';
     }).join('')||'<p class="roundup-empty">No games match those filters for Nov. 23–29.</p>';
     $('weeklyScoreCount').textContent='Showing '+visible.length+' of '+rows.length+' games'+(day==='all'?' this week':' on '+dayLabel(day));

@@ -2,6 +2,114 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "24-unbeaten-teams-needs-a-date-2026-12-01",
+      "type": "byte",
+      "priority": 101000,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · SCOREBOARD CHECK",
+      "title": "24 Undefeated? That Graphic Needs a Date",
+      "published": "2026-12-01",
+      "updated": "2026-12-01",
+      "week": "NCAA WOMEN’S BASKETBALL · RECORDS THROUGH NOV. 30",
+      "dek": "A Nov. 29 count found 38 unbeaten Division I teams. Monday’s games already changed two records in the share card.",
+      "teams": [
+        "Michigan",
+        "South Carolina",
+        "Louisville",
+        "Texas",
+        "Illinois State",
+        "Northwestern"
+      ],
+      "players": [
+        "Syla Swords",
+        "Joyce Edwards",
+        "Imari Berry",
+        "Madison Booker"
+      ],
+      "image": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fwomens-college-basketball%2Fplayers%2Ffull%2F5240185.png",
+      "imageAlt": "Syla Swords in a Michigan Wolverines uniform in her ESPN player portrait.",
+      "imageFit": "contain",
+      "imageFocus": "50% 28%",
+      "imageSourceUrl": "https://www.espn.com/womens-college-basketball/player/_/id/5240185/syla-swords",
+      "imageCaption": "Syla Swords, Michigan guard. Photo: ESPN.",
+      "storyLead": [
+        "The graphic says 24 Division I teams are still unbeaten. A Nov. 30 report by AP ballot writer Maggie Vanoni counted 38 through Sunday, Nov. 29, including 14 teams in the previous AP Top 25. That makes 24 an incomplete count of the national field, not the full picture.",
+        "The 38 figure is a dated snapshot, not today’s live total. Monday’s final scores changed the board again: Michigan moved to 8–0, while Illinois State took its first loss and fell to 8–1."
+      ],
+      "sections": [
+        {
+          "title": "Monday moved the goalposts",
+          "paragraphs": [
+            "Michigan beat Southern Indiana 96–48 on Nov. 30. Syla Swords scored 25 points, the Wolverines hit a program-record 15 three-pointers, and Michigan improved from the 7–0 record shown in the graphic to 8–0.",
+            "Illinois State went the other way. Northwestern closed on a 12–1 run to win 62–61, handing the Redbirds their first loss and changing their record from 8–0 to 8–1."
+          ]
+        },
+        {
+          "title": "The next unbeaten stress test",
+          "paragraphs": [
+            "No. 3 Louisville (11–0) visits No. 5 Texas (8–0) on Wednesday, Dec. 2, at 9:15 p.m. ET on ESPN2. The game is an early ranked test for two teams the graphic lists among its perfect-record group."
+          ],
+          "photoGridLabel": "Players from undefeated teams in the Nov. 30 AP Top 25",
+          "photos": [
+            {
+              "name": "Joyce Edwards",
+              "role": "South Carolina · No. 1 · 9–0",
+              "image": "https://gamecocksonline.com/imgproxy/jRcCo9H6gF07TqSISgs-IlACQG_pQaVVlofM-RqPBGA/fit/3840/2160/ce/0/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2dhbWVjb2Nrc29ubGluZS1jb20vMjAyNS8xMC85NWJiZDY2MC1lZHdhcmRzXzI1MDkxOF93bGlnaHRzXzIxNC1jb3B5LmpwZw.png",
+              "alt": "Joyce Edwards in a South Carolina Gamecocks jersey.",
+              "sourceUrl": "https://gamecocksonline.com/news/2025/10/30/edwards-named-to-katrina-mcclain-watchlist/",
+              "credit": "South Carolina Athletics"
+            },
+            {
+              "name": "Imari Berry",
+              "role": "Louisville · No. 3 · 11–0",
+              "image": "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgocards.com%2Fimages%2F2025%2F9%2F24%2F2_-_Imari_Berry.png",
+              "alt": "Imari Berry in her Louisville Cardinals uniform.",
+              "sourceUrl": "https://gocards.com/sports/womens-basketball/roster/imari-berry/18090",
+              "credit": "University of Louisville Athletics"
+            },
+            {
+              "name": "Madison Booker",
+              "role": "Texas · No. 5 · 8–0",
+              "image": "https://images.sidearmdev.com/resize?type=jpeg&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Ftexassports_com%2Fimages%2F2025%2F9%2F29%2FBooker_Madison-2025.jpg&width=1600",
+              "alt": "Madison Booker in her Texas Longhorns uniform.",
+              "sourceUrl": "https://texaslonghorns.com/sports/womens-basketball/roster/booker-madison/17073",
+              "credit": "University of Texas Athletics"
+            }
+          ]
+        }
+      ],
+      "foodSegment": {
+        "title": "Give the graphic an “as of” date",
+        "script": "Perfect records have a short shelf life in November. If a post doesn’t say when it was checked, treat it as a snapshot—not a live standings board."
+      },
+      "sources": [
+        {
+          "label": "Maggie Vanoni · 38 teams unbeaten through Nov. 29",
+          "url": "https://www.ctinsider.com/sports/uconn-womens-basketball/article/ap-top-25-ballot-11-30-26-22545572.php"
+        },
+        {
+          "label": "Michigan Athletics · 96–48 win, now 8–0",
+          "url": "https://mgoblue.com/news/2026/11/30/womens-basketball-wolverines-hit-program-record-15-three-move-to-8-0"
+        },
+        {
+          "label": "Illinois State Athletics · first loss at Northwestern",
+          "url": "https://goredbirds.com/news/2026/11/30/womens-basketball-thomas-triple-double-not-enough-as-redbirds-suffer-first-loss-of-the-season-at-northwestern-62-61.aspx"
+        },
+        {
+          "label": "AP Top 25 · Nov. 30 poll",
+          "url": "https://www.cbssports.com/womens-college-basketball/rankings/ap/"
+        },
+        {
+          "label": "Texas Athletics · Louisville matchup details",
+          "url": "https://texaslonghorns.com/news/2026/11/30/womens-basketball-no-5-womens-basketball-preview-louisville"
+        },
+        {
+          "label": "NCAA Division I women’s basketball scoreboard",
+          "url": "https://www.ncaa.com/scoreboard/basketball-women/d1"
+        }
+      ]
+    },
+    {
       "slug": "womens-college-weekly-roundup-2026-11-30",
       "type": "feature",
       "priority": 100000,

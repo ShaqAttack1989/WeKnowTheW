@@ -2,6 +2,135 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "florida-mcmiller-weathersby-jones-dismissed",
+      "type": "byte",
+      "priority": 102000,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · NCAAW BREAKING NEWS",
+      "title": "From 42 Points to Dismissal: Florida Parts Ways With Three Players in Major Roster Shakeup",
+      "published": "2026-12-01",
+      "updated": "2026-12-01",
+      "week": "NCAA WOMEN’S BASKETBALL · SEC",
+      "dek": "Florida loses its leading scorer, leading rebounder and a veteran guard one day before facing Miami. Together, they produced nearly half the Gators’ points.",
+      "teams": [
+        "Florida",
+        "Miami"
+      ],
+      "players": [
+        "Kiyomi McMiller",
+        "Jade Weathersby",
+        "Jordan Jones"
+      ],
+      "image": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/gatorzone.com/images/2026/11/5/018_McMiller_Kiyomi__261105_6318_ErikaBrown.jpg",
+      "imageFallback": "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgatorzone.com%2Fimages%2F2026%2F4%2F27%2FRecruitWeb_McMiller_Kiyomi.jpg",
+      "imageAlt": "Kiyomi McMiller in action against UCF on November 5, 2026.",
+      "imageFit": "cover",
+      "imageFocus": "50% 35%",
+      "imageSourceUrl": "https://floridagators.com/news/2026/11/10/womens-basketball-mcmiller-named-ap-national-player-of-the-week_honorable_mention",
+      "imageCaption": "Kiyomi McMiller against UCF, Nov. 5, 2026. Photo: Erika Brown / UAA Communications.",
+      "storyLead": [
+        "Less than a month after Kiyomi McMiller delivered one of the greatest individual scoring performances in Florida women’s basketball history, her time in Gainesville has come to an abrupt end.",
+        "On Tuesday, December 1, first-year Florida head coach Tammi Reiss announced that McMiller, Jade Weathersby and Jordan “JoJo” Jones had been dismissed effective immediately. The Gators are eight games into the season and host Miami on Wednesday in the SEC/ACC Challenge.",
+        "For a program that underwent an almost complete offseason roster reconstruction, this is more than a change in personnel. Florida is losing its primary scorer, its top rebounder and an experienced guard."
+      ],
+      "sections": [
+        {
+          "title": "By the numbers: What Florida is losing",
+          "paragraphs": [
+            "Through eight games, McMiller, Weathersby and Jones combined for 291 of Florida’s 584 points (49.8%), 141 of 349 rebounds (40.4%), 46 of 93 assists (49.5%), 21 of 46 made three-pointers (45.7%) and 621 of 1,600 player-minutes (38.8%). They accounted for 16 of 40 starting spots.",
+            "That is 36.4 points, 17.6 rebounds and 5.8 assists per game when calculated from totals, plus 77.6 minutes per game. These figures describe past production, not a prediction that Florida’s scoring will be cut in half."
+          ],
+          "photoGridLabel": "The three departing players · official Florida Athletics images",
+          "photos": [
+            {
+              "name": "Kiyomi McMiller",
+              "role": "22.6 PPG · 4.1 RPG · 3.8 APG · 34.6 MPG",
+              "image": "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgatorzone.com%2Fimages%2F2026%2F4%2F27%2FRecruitWeb_McMiller_Kiyomi.jpg",
+              "alt": "Kiyomi McMiller in Florida’s blue uniform.",
+              "sourceUrl": "https://floridagators.com/news/2026/4/27/womens-basketball-gators-ink-two-time-all-big-ten-honoree-kiyomi-mcmiller",
+              "credit": "Florida Athletics"
+            },
+            {
+              "name": "Jade Weathersby",
+              "role": "11.0 PPG · 9.1 RPG · 0.9 APG · 25.1 MPG",
+              "image": "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgatorzone.com%2Fimages%2F2026%2F1%2F15%2F2026_01_15_WBK_Weathersby_Jade_Looking_Through_Okay_Signs_Goggles_01_CalebBowlin_1960_y2zDq.jpg",
+              "alt": "Jade Weathersby celebrating in Florida’s orange uniform.",
+              "sourceUrl": "https://floridagators.com/sports/womens-basketball/roster/jade-weathersby/18393",
+              "credit": "Caleb Bowlin / Florida Athletics"
+            },
+            {
+              "name": "Jordan Jones",
+              "role": "2.8 PPG · 4.4 RPG · 1.1 APG · 17.9 MPG",
+              "image": "https://images.sidearmdev.com/resize?type=jpeg&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgatorzone.com%2Fimages%2F2026%2F4%2F20%2FRecruitWeb_Jones_Jordan_2.jpg&width=1600",
+              "alt": "Jordan Jones in Florida’s white uniform.",
+              "sourceUrl": "https://floridagators.com/news/2026/4/20/womens-basketball-gators-ink-former-arizona-state-denver-guard-jordan-jojo-jones",
+              "credit": "Florida Athletics"
+            }
+          ]
+        },
+        {
+          "title": "Three departures, three different losses",
+          "paragraphs": [
+            "McMiller — The offensive engine. The former Rutgers and Penn State guard scored 31 in her Florida debut against Bucknell and followed it with a career-high 42 against UCF on November 5. That was the fourth-highest individual scoring performance in program history. She earned SEC Co-Player of the Week honors and AP national honorable mention. Florida now must replace the SEC’s leading scorer.",
+            "Weathersby — The last holdover. Florida’s leading rebounder and only returning player from the previous season provided continuity for the new coaching staff. She averaged 11 points and 9.1 boards, with consecutive double-doubles at the Battle 4 Atlantis. Her departure leaves the team without a returning player from its 2025–26 roster.",
+            "Jones — The veteran presence. The former Denver and Arizona State guard started four games and contributed 4.4 rebounds in fewer than 18 minutes per contest. Her scoring average understates the impact of losing an experienced backcourt option."
+          ]
+        },
+        {
+          "title": "What led to the dismissals?",
+          "paragraphs": [
+            "Florida’s official announcement did not give a reason. On3’s Talia Goodman reported an alleged physical altercation involving McMiller and teammate Moriah Murray on Monday night; subsequent On3 reporting also alleged involvement by Weathersby and Jones. WRUF separately reported the McMiller–Murray account.",
+            "The university has not publicly confirmed those details or assigned individual responsibility. Murray was not named in the dismissal announcement. The allegations should not be treated as established findings."
+          ]
+        },
+        {
+          "title": "Next woman up: Who carries Florida now?",
+          "paragraphs": [
+            "Vivian Iwuchukwu becomes the team’s leading remaining scorer at 15.0 points and 6.5 rebounds per game, converting 71.7% of her shots. Vanessa Harris (8.4 PPG) and Moriah Murray (5.6 PPG) are the next leading scorers. Aurora Almón (3.5 PPG, 5.2 RPG) becomes more important on the glass.",
+            "Reiss must redistribute ball-handling, find perimeter production and rebuild the rotation without the luxury of another training camp. Florida’s projected starters against Miami are Murray, Skye Owen, Iwuchukwu, Harris and Mallory Miller."
+          ]
+        },
+        {
+          "title": "The first test: Miami",
+          "paragraphs": [
+            "Wednesday, December 2 · 5 p.m. ET · ESPNU · Gainesville. Florida enters 5–3; Miami enters 8–1.",
+            "Before the dismissals, Florida averaged 73.0 points and 43.6 rebounds compared with Miami’s 75.2 points and 36.4 rebounds. Miami also held the edge in field-goal percentage (50.9% to 44.1%), three-point percentage (35.9% to 28.8%) and scoring margin (+23.7 to +11.6). Florida’s historical averages include all three dismissed players.",
+            "Rebounding was one of Florida’s statistical advantages entering the matchup. With its leading rebounder gone, Wednesday is the first opportunity to assess whether that advantage can survive the roster changes."
+          ]
+        }
+      ],
+      "foodSegment": {
+        "title": "The Shak Take: Rebuilding the rebuild",
+        "script": "There is a difference between rebuilding a program and having to rebuild the rebuild. Eight games into a new era, Florida faces a major test of its stability. But this story is also about three student-athletes whose futures extend beyond a basketball court. Accountability and compassion are not mutually exclusive, and incomplete information is not an invitation for character assassination. The basketball implications are measurable. The personal circumstances are not yet fully known."
+      },
+      "sources": [
+        {
+          "label": "Florida Athletics · Official dismissal announcement",
+          "url": "https://floridagators.com/news/2026/12/1/womens-basketball-gators-dismiss-three-from-team"
+        },
+        {
+          "label": "Florida Athletics · Cumulative season statistics",
+          "url": "https://floridagators.com/sports/womens-basketball/stats/2026-27"
+        },
+        {
+          "label": "Florida Athletics · McMiller’s 42-point performance",
+          "url": "https://floridagators.com/news/2026/11/5/womens-basketball-mcmiller-erupts-for-42-in-gators-95-65-win-over-ucf"
+        },
+        {
+          "label": "Florida Athletics · Miami preview",
+          "url": "https://floridagators.com/news/2026/12/1/womens-basketball-gators-host-miami-wednesday-in-sec-acc-challenge-matchup"
+        },
+        {
+          "label": "On3 · Reporting on the dismissals",
+          "url": "https://www.on3.com/news/kiyomi-mcmiller-two-other-players-dismissed-from-florida-womens-basketball/"
+        },
+        {
+          "label": "WRUF · Reporting on the alleged incident",
+          "url": "https://www.wruf.com/headlines/2026/12/01/kiyomi-mcmiller-among-three-florida-womens-basketball-players-dismissed/"
+        }
+      ]
+    },
+    {
       "slug": "24-unbeaten-teams-needs-a-date-2026-12-01",
       "type": "byte",
       "priority": 101000,

@@ -51,10 +51,13 @@
     // Latest stories always follow editorial date; pins cannot displace fresher reporting.
     const newest = chronological.slice(0, 3), week = calendarWeek(now);
     const newestSlugs = new Set(newest.map(post => post.slug));
-    const weekly = chronological.filter(post => !newestSlugs.has(post.slug)).filter(post => {
+    const thisWeeksStories = chronological.filter(post => {
       const day = easternDay(updated(post));
       return day >= week.start && day < week.end;
     });
+    const weekly = thisWeeksStories.filter(post => !newestSlugs.has(post.slug));
+    // Keep this panel populated when this week's only stories are also the newest ones.
+    if (!weekly.length) weekly.push(...thisWeeksStories.slice(0, 3));
     return { newest, weekly, week };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { selectStories, allocateStories, calendarWeek };

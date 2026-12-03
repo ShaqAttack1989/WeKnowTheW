@@ -1281,27 +1281,28 @@
       "priority": 64000,
       "homepageSeason": true,
       "seriesLabel": "2027 DRAFT WATCH",
-      "title": "Draft Watch: Tessa Johnson Strengthens Her Lottery Case",
+      "title": "Draft Watch: Mikaylah Williams Builds a Top-Three Case",
       "published": "2026-11-14",
-      "updated": "2026-11-26",
+      "updated": "2026-12-03",
       "week": "2027 WNBA DRAFT WATCH",
-      "dek": "Tessa Johnson scored 32 against UConn, with new draft analysis reinforcing her lottery outlook. Her WKTW No. 9 projection stays unchanged pending a full board review.",
+      "dek": "Williams posted 30 points and 10 rebounds at North Carolina after new draft analysis raised her top-three potential. WKTW No. 6 and official pick ownership stay unchanged.",
       "teams": [
         "LSU",
         "South Carolina",
         "Texas"
       ],
       "players": [
+        "Mikaylah Williams",
         "MiLaysia Fulwiley",
         "Chloe Kitts",
         "Madison Booker",
         "Tessa Johnson"
       ],
-      "image": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174284.png",
-      "imageAlt": "Tessa Johnson in her South Carolina headshot.",
+      "image": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174267.png",
+      "imageAlt": "Mikaylah Williams in her LSU headshot.",
       "imageFit": "contain",
       "imageFocus": "50% 25%",
-      "imageSourceUrl": "https://uconnhuskies.com/sports/womens-basketball/stats/2026-27/south-carolina/boxscore/25604",
+      "imageSourceUrl": "https://goheels.com/sports/womens-basketball/stats/2026-27/-7-lsu/boxscore/27117",
       "dashboardUrl": "/2027-wnba-mock-draft.html#what-changed"
     },
     {

@@ -2,6 +2,42 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "wnba-championship-rings",
+      "type": "feature",
+      "priority": 100,
+      "seriesLabel": "FOOD FOR THOUGHT",
+      "title": "From Modest Gold to Diamond Dynasties: 30 Seasons of WNBA Championship Rings",
+      "published": "2026-12-03T17:26:00-05:00",
+      "week": "2026-11-30",
+      "dashboardUrl": "/wnba-championship-rings.html",
+      "image": "https://cdn.jewelryimages.net/static/domains/daviddouglas/images/store-pics/liberty2forface-jpegw1200.webp",
+      "storyImage": "https://cdn.jewelryimages.net/static/domains/daviddouglas/images/store-pics/liberty2forface-jpegw1200.webp",
+      "imageFit": "contain",
+      "imageAlt": "New York Liberty 2024 championship ring, with diamond and seafoam tourmaline torch design",
+      "storyImageCaption": "Jason of Beverly Hills design via David Douglas Diamonds",
+      "storyImageSourceUrl": "https://www.daviddouglas.com/blog/paraba-tourmalines-black-diamonds-star-in-ny-libertys-championship-rings",
+      "teams": [
+        "Houston Comets",
+        "Las Vegas Aces",
+        "New York Liberty",
+        "Golden State Valkyries"
+      ],
+      "players": [],
+      "dek": "Explore all 30 championship seasons, documented ring values and auction prices, ten standout designs, the business of championship jewelry and what Golden State might wear next.",
+      "sections": [
+        {
+          "title": "Thirty seasons of championship jewelry",
+          "body": "Explore the interactive ring archive, design rankings and ownership analysis in the full feature."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Front Office Sports",
+          "url": "https://frontofficesports.com/newsletter/wnba-championship-ring-boom/"
+        }
+      ]
+    },
+    {
       "slug": "expansion-draft-what-it-meant-2026",
       "type": "feature",
       "priority": 85000,

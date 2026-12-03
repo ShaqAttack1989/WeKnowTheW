@@ -35,6 +35,10 @@
     const part = type => parts.find(item => item.type === type).value;
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
+  function editorialDay(post) {
+    const latest = [post?.published, post?.updated].filter(Boolean).sort((a, b) => time(a) - time(b)).pop();
+    return typeof latest === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(latest) ? latest : easternDay(latest || updated(post));
+  }
   function calendarWeek(now = Date.now()) {
     const today = new Date(easternDay(now) + 'T12:00:00Z');
     const start = new Date(today);
@@ -52,7 +56,7 @@
     const newest = chronological.slice(0, 3), week = calendarWeek(now);
     const newestSlugs = new Set(newest.map(post => post.slug));
     const thisWeeksStories = chronological.filter(post => {
-      const day = easternDay(updated(post));
+      const day = editorialDay(post);
       return day >= week.start && day < week.end;
     });
     const weekly = thisWeeksStories.filter(post => !newestSlugs.has(post.slug));

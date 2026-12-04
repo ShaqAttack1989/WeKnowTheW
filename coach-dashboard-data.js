@@ -41,7 +41,11 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 2,
     "impactPoints": 2.5,
     "impactNote": "Atlanta won its first playoff series since 2016 and reached the Finals for the first time since 2013.",
-    "impactSource": "https://dream.wnba.com/news/dream-heads-to-wnba-finals-after-sweeping-liberty"
+    "impactSource": "https://dream.wnba.com/news/dream-heads-to-wnba-finals-after-sweeping-liberty",
+    "coachingYears": [
+      2025,
+      2026
+    ]
   },
   {
     "name": "Tyler Marsh",
@@ -79,7 +83,11 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 1,
     "impactNote": "Chicago improved from 10–34 to 16–28 in Marsh’s second WNBA season.",
-    "impactSource": "https://www.basketball-reference.com/wnba/years/2025_standings.html"
+    "impactSource": "https://www.basketball-reference.com/wnba/years/2025_standings.html",
+    "coachingYears": [
+      2025,
+      2026
+    ]
   },
   {
     "name": "Rachid Meziane",
@@ -119,7 +127,11 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2025,
+      2026
+    ]
   },
   {
     "name": "Jose Fernandez",
@@ -157,7 +169,10 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 2.5,
     "impactNote": "Dallas improved from 10–34 to 27–17 and returned to the playoffs after missing in 2024 and 2025.",
-    "impactSource": "https://wings.wnba.com/news/dallas-wings-clinch-2026-playoff-berth"
+    "impactSource": "https://wings.wnba.com/news/dallas-wings-clinch-2026-playoff-berth",
+    "coachingYears": [
+      2026
+    ]
   },
   {
     "name": "Natalie Nakase",
@@ -218,6 +233,10 @@ var COURTSIDE_COACH_STATS = [
         "wins": 32,
         "losses": 12
       }
+    ],
+    "coachingYears": [
+      2025,
+      2026
     ]
   },
   {
@@ -260,7 +279,15 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 1,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2015,
+      2016,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
   },
   {
     "name": "Lynne Roberts",
@@ -298,7 +325,11 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2025,
+      2026
+    ]
   },
   {
     "name": "Becky Hammon",
@@ -346,7 +377,14 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 1,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
   },
   {
     "name": "Cheryl Reeve",
@@ -366,7 +404,7 @@ var COURTSIDE_COACH_STATS = [
     },
     "careerPlayoffs": {
       "wins": 52,
-      "losses": 35
+      "losses": 33
     },
     "titles": [
       2011,
@@ -403,7 +441,26 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 2,
     "impactPoints": 1.5,
     "impactNote": "Reeve set the WNBA career regular-season wins record and won her fifth Coach of the Year award in 2026.",
-    "impactSource": "https://www.wnba.com/news/reeve-named-2026-coach-of-the-year"
+    "impactSource": "https://www.wnba.com/news/reeve-named-2026-coach-of-the-year",
+    "coachingYears": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
   },
   {
     "name": "Chris DeMarco",
@@ -441,7 +498,10 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 0.5,
     "impactNote": "In his first WNBA head-coaching season, DeMarco took the defending champion Liberty to the semifinals.",
-    "impactSource": "https://www.wnba.com/playoffs/2026"
+    "impactSource": "https://www.wnba.com/playoffs/2026",
+    "coachingYears": [
+      2026
+    ]
   },
   {
     "name": "Nate Tibbetts",
@@ -481,7 +541,12 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 2,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2024,
+      2025,
+      2026
+    ]
   },
   {
     "name": "Alex Sarama",
@@ -524,6 +589,9 @@ var COURTSIDE_COACH_STATS = [
         "wins": 17,
         "losses": 27
       }
+    ],
+    "coachingYears": [
+      2026
     ]
   },
   {
@@ -562,7 +630,10 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "coachingYears": [
+      2026
+    ]
   },
   {
     "name": "Sandy Brondello",
@@ -615,6 +686,22 @@ var COURTSIDE_COACH_STATS = [
         "wins": 11,
         "losses": 33
       }
+    ],
+    "coachingYears": [
+      2010,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
     ]
   },
   {
@@ -653,7 +740,11 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 2.5,
     "impactNote": "Washington improved from 16–28 to 28–16 and returned to the playoffs after missing in both 2024 and 2025.",
-    "impactSource": "https://www.basketball-reference.com/wnba/years/2025_standings.html"
+    "impactSource": "https://www.basketball-reference.com/wnba/years/2025_standings.html",
+    "coachingYears": [
+      2025,
+      2026
+    ]
   }
 ];
 

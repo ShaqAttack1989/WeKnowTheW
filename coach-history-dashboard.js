@@ -55,7 +55,8 @@
     '<div class="coach-history-kpi"><strong>'+currentNames.size+'</strong><span>Coaches currently in place</span></div>'+
     '<div class="coach-history-kpi"><strong>'+champions+'</strong><span>Title-winning head coaches</span></div>';
   const hasEra=(coach,range)=>coach.stints.some(stint=>stint.start<=range[1]&&yearEnd(stint)>=range[0]);
-  const card=coach=>{
+  const card=entry=>{
+    const coach=historicalPool.find(x=>x.name===entry.name)||entry;
     const status=coach.current?"CURRENT HEAD COACH":"FORMER HEAD COACH";
     const stints=coach.stints.map(stint=>{
       const logo=logoUrl(stint.team);

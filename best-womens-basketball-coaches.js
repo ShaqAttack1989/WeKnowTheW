@@ -62,25 +62,22 @@
     return games ? wins / games : 0;
   }
 
-  // Use the shared completed career record for coaches also tracked in the current directory.
+  // Selected historical profiles use the same all-time grades as the Coaches Hub.
+  var historicalPool=window.WKNBCoachGrades.historicalCoachPool(window.WNBA_COACH_HISTORY,COURTSIDE_COACH_STATS);
   wnbaCoaches.forEach(function (coach) {
-    var current = COURTSIDE_COACH_STATS.find(function (item) { return item.name === coach.name; });
-    if (current) {
-      coach.wins = current.careerRegular.wins;
-      coach.losses = current.careerRegular.losses;
-      coach.playoffWins = current.careerPlayoffs.wins;
-      coach.playoffLosses = current.careerPlayoffs.losses;
-      coach.titles = current.titles.length;
-      coach.titleYears = current.titles.join(", ");
-      if (coach.name === "Sandy Brondello") coach.teams = "San Antonio Silver Stars · Phoenix Mercury · New York Liberty · Toronto Tempo";
-    }
-    coach.regularPct = pct(coach.wins, coach.losses);
-    coach.playoffPct = pct(coach.playoffWins, coach.playoffLosses);
-    coach.rawScore = (coach.regularPct * 40) + (coach.playoffPct * 40) + (Math.min(coach.titles, 4) * 5);
-    coach.score = Math.round(coach.rawScore);
+    var row=historicalPool.find(function (item) {return item.name===coach.name;});
+    if(!row)throw new Error("Missing historical coach record: "+coach.name);
+    coach.wins=row.careerRegular.wins;
+    coach.losses=row.careerRegular.losses;
+    coach.playoffWins=row.careerPlayoffs.wins;
+    coach.playoffLosses=row.careerPlayoffs.losses;
+    coach.titles=row.titles.length;
+    coach.titleYears=row.titles.join(", ");
+    coach.teams=[...new Set(row.stints.map(function (s){return s.team;}))].join(" · ");
+    coach.regularPct=pct(coach.wins,coach.losses);
+    coach.playoffPct=pct(coach.playoffWins,coach.playoffLosses);
+    coach.score=calculateCoachScores(row,historicalPool).legacy.total;
   });
-
-  assignPeerGrades(wnbaCoaches);
 
   collegeCoaches.forEach(function (coach) {
     coach.regularPct = pct(coach.wins, coach.losses);

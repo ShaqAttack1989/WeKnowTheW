@@ -1,99 +1,53 @@
-(function(global){
-  "use strict";
-  const coachGradeLetter=score=>score>=95?'A+':score>=90?'A':score>=87?'A-':score>=84?'B+':score>=80?'B':score>=77?'B-':score>=74?'C+':score>=70?'C':score>=67?'C-':score>=64?'D+':score>=60?'D':'F';
-  const rankPercentile=(value,values,higher=true)=>{
-    if(!Number.isFinite(value))return null;
-    const clean=values.filter(Number.isFinite).map(number=>higher?number:-number).sort((a,b)=>a-b);
-    const candidate=higher?value:-value;
-    if(!clean.length)return null;
-    if(clean.length===1)return .5;
-    const below=clean.filter(number=>number<candidate).length;
-    const equal=clean.filter(number=>number===candidate).length;
-    return Math.max(0,Math.min(1,(below+(equal-1)/2)/(clean.length-1)));
-  };
-  const peerGrade=(value,values)=>{
-    const percentile=rankPercentile(value,values);
-    return percentile===null?null:Math.round(55+44*percentile);
-  };
-  const calculateCoachScores=(item,pool=global.COURTSIDE_COACH_STATS||[])=>{
-    const games=record=>(record?.wins||0)+(record?.losses||0);
-    const winRate=record=>games(record)?record.wins/games(record):null;
-    const beforeSeason=(career,season)=>({
-      wins:Math.max(0,(career?.wins||0)-(season?.wins||0)),
-      losses:Math.max(0,(career?.losses||0)-(season?.losses||0))
-    });
-    const rankPercentile=(value,values,higher=true)=>{
-      if(!Number.isFinite(value))return null;
-      const clean=values.filter(Number.isFinite).map(number=>higher?number:-number).sort((a,b)=>a-b);
-      const candidate=higher?value:-value;
-      if(!clean.length)return null;
-      if(clean.length===1)return .5;
-      const below=clean.filter(number=>number<candidate).length;
-      const equal=clean.filter(number=>number===candidate).length;
-      return Math.max(0,Math.min(1,(below+(equal-1)/2)/(clean.length-1)));
-    };
-    const makeGrade=(components,provisional=false)=>{
-      const points=components.map(component=>{
-        const eligible=component.enabled!==false&&Number.isFinite(component.value);
-        return {...component,percentile:eligible?rankPercentile(component.value,component.values,component.higher!==false):null};
-      });
-      const eligible=points.filter(component=>Number.isFinite(component.percentile));
-      const weight=eligible.reduce((sum,component)=>sum+component.weight,0);
-      const weighted=eligible.reduce((sum,component)=>sum+component.percentile*component.weight,0);
-      const total=weight?Math.round(55+44*weighted/weight):null;
-      return {total,letter:total===null?'NR':coachGradeLetter(total),provisional:total!==null&&provisional,points};
-    };
-    const careerProfile=coach=>{
-      const regular=beforeSeason(coach.careerRegular,coach.season2026);
-      const playoffs=beforeSeason(coach.careerPlayoffs,coach.seasonPlayoffs2026);
-      const finals=(coach.finalsYears||[]).filter(year=>year<2026);
-      const titles=(coach.titles||[]).filter(year=>year<2026);
-      return {
-        regularGames:games(regular),
-        regularRate:winRate(regular),
-        playoffGames:games(playoffs),
-        playoffRate:winRate(playoffs),
-        finalsCount:finals.length,
-        titleConversion:finals.length?titles.length/finals.length:null,
-        finalsPace:finals.length&&Number.isFinite(coach.seasonsToFirstFinal)?coach.seasonsToFirstFinal:null
-      };
-    };
-    const profiles=pool.map(coach=>({coach,profile:careerProfile(coach)}));
-    const career=careerProfile(item);
-    const pctLabel=value=>Number.isFinite(value)?(value*100).toFixed(1)+'%':'no eligible sample';
-    const careerGrade=makeGrade([
-      {label:'Career WNBA regular-season win rate · through 2025',value:career.regularRate,valueText:pctLabel(career.regularRate)+(career.regularGames?' · '+career.regularGames+' games':''),values:profiles.filter(row=>row.profile.regularGames>=44).map(row=>row.profile.regularRate),weight:.45,enabled:career.regularGames>=44,missingReason:career.regularGames<44?'Fewer than 44 prior WNBA games':'Not eligible'},
-      {label:'Career WNBA playoff win rate · through 2025',value:career.playoffRate,valueText:pctLabel(career.playoffRate)+(career.playoffGames?' · '+career.playoffGames+' playoff games':''),values:profiles.filter(row=>row.profile.playoffGames>=8).map(row=>row.profile.playoffRate),weight:.25,enabled:career.playoffGames>=8,missingReason:'Requires at least 8 prior WNBA playoff games'},
-      {label:'WNBA title conversion among Finals trips',value:career.titleConversion,valueText:career.finalsCount?Math.round(career.titleConversion*100)+'% · '+career.finalsCount+' Finals trip'+(career.finalsCount===1?'':'s'):'no prior Finals',values:profiles.filter(row=>row.profile.finalsCount>0).map(row=>row.profile.titleConversion),weight:.20,enabled:career.finalsCount>0,missingReason:'No WNBA Finals sample through 2025'},
-      {label:'Time to first WNBA Finals',value:career.finalsPace,valueText:career.finalsPace?'season '+career.finalsPace:'no prior Finals',values:profiles.filter(row=>row.profile.finalsCount>0&&Number.isFinite(row.profile.finalsPace)).map(row=>row.profile.finalsPace),weight:.10,higher:false,enabled:career.finalsCount>0,missingReason:'No WNBA Finals sample through 2025'}
-    ],career.regularGames>0&&(career.regularGames<88||career.playoffGames<8));
-    careerGrade.sampleGames=career.regularGames;
-    careerGrade.playoffSampleGames=career.playoffGames;
-    const stagePoints={missed:0,quarterfinal:1,semifinal:2,finalist:3,champion:4};
-    const formProfile=coach=>{
-      const currentTeam=coach.team2026,priorTeam=coach.team2025;
-      const finals=(coach.finalsYears||[]);
-      const priorFinals=finals.some(year=>year<2026);
-      return {
-        regularRate:winRate(coach.season2026),
-        playoffStage:stagePoints[coach.playoffStage2026]??null,
-        improvement:priorTeam&&currentTeam?winRate(currentTeam)-winRate(priorTeam):null,
-        impact:coach.impactNote&&coach.impactSource?Number(coach.impactPoints||0):null,
-        coty:(coach.coyYears||[]).includes(2026)?1:0,
-        firstFinal:finals.includes(2026)&&!priorFinals?1:0
-      };
-    };
-    const form=formProfile(item);
-    const formProfiles=pool.map(coach=>formProfile(coach));
-    const formGrade=makeGrade([
-      {label:'2026 regular-season win percentage',value:form.regularRate,valueText:pctLabel(form.regularRate),values:formProfiles.map(profile=>profile.regularRate),weight:.35},
-      {label:'2026 playoff stage reached',value:form.playoffStage,valueText:['missed playoffs','quarterfinal','semifinal','Finals','champion'][form.playoffStage]||'no playoff sample',values:formProfiles.map(profile=>profile.playoffStage),weight:.30},
-      {label:'2025–26 team win-rate change',value:form.improvement,valueText:Number.isFinite(form.improvement)?(form.improvement>=0?'+':'')+(form.improvement*100).toFixed(1)+' percentage points':'no comparable 2025 team record',values:formProfiles.map(profile=>profile.improvement),weight:.15,enabled:Number.isFinite(form.improvement),missingReason:'No comparable 2025 team record'},
-      {label:'Documented program or culture impact',value:form.impact,valueText:Number.isFinite(form.impact)?'evidence score '+form.impact+'/2.5':'no source-coded evidence',values:formProfiles.map(profile=>profile.impact),weight:.10,enabled:Number.isFinite(form.impact),missingReason:'No source-coded impact note; this category is omitted, not scored zero'},
-      {label:'2026 Coach of the Year',value:form.coty,valueText:form.coty?'Awarded':'Not awarded',values:formProfiles.map(profile=>profile.coty),weight:.05},
-      {label:'First WNBA Finals appearance in 2026',value:form.firstFinal,valueText:form.firstFinal?'First-ever Finals trip':'No first Finals trip this season',values:formProfiles.map(profile=>profile.firstFinal),weight:.05}
-    ]);
-    return {legacy:careerGrade,form:formGrade};
-  };
-  global.WKNBCoachGrades={coachGradeLetter,peerGrade,calculateCoachScores};
+(function engine(global){
+"use strict";
+const coachGradeLetter=score=>score>=95?'A+':score>=90?'A':score>=87?'A-':score>=84?'B+':score>=80?'B':score>=77?'B-':score>=74?'C+':score>=70?'C':score>=67?'C-':score>=64?'D+':score>=60?'D':'F';
+const games=r=>(r?.wins||0)+(r?.losses||0);
+const rate=r=>games(r)?r.wins/games(r):null;
+const pct=v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'not available';
+const rankPercentile=(value,values,higher=true)=>{
+ if(!Number.isFinite(value))return null;
+ const clean=values.filter(Number.isFinite).map(v=>higher?v:-v),candidate=higher?value:-value;
+ if(!clean.length)return null;if(clean.length===1)return .5;
+ return Math.max(0,Math.min(1,(clean.filter(x=>x<candidate).length+(clean.filter(x=>x===candidate).length-1)/2)/(clean.length-1)));
+};
+const peerGrade=(v,vs)=>{const p=rankPercentile(v,vs);return p===null?null:Math.round(55+44*p)};
+const cohort=(age)=> (global.WKTW_EXPANSION_HISTORY||[]).filter(r=>age===1||r.w2!=null).map(r=>age===1?r.wins/(r.wins+r.losses):r.w2/(r.w2+r.l2));
+const expansionInfo=s=>{const v=rate(s),vs=cohort(s.age);if(!Number.isFinite(v)||!vs.length)return null;return {percentile:rankPercentile(v,vs),rank:1+vs.filter(x=>x>v).length,count:vs.length,age:s.age,year:s.year,winRate:v,games:games(s)}};
+const makeGrade=(components,provisional=false)=>{
+ const points=components.map(c=>({...c,percentile:c.enabled===false?null:Number.isFinite(c.direct)?c.direct:rankPercentile(c.value,c.values||[],c.higher!==false)}));
+ const eligible=points.filter(c=>Number.isFinite(c.percentile)),weight=eligible.reduce((s,c)=>s+c.weight,0);
+ const total=weight?Math.round(55+44*eligible.reduce((s,c)=>s+c.percentile*c.weight,0)/weight):null;
+ return {total,letter:total===null?'NR':coachGradeLetter(total),provisional:total!==null&&provisional,points};
+};
+const profile=c=>{const finals=(c.finalsYears||[]),titles=(c.titles||[]);return {rr:rate(c.careerRegular),rg:games(c.careerRegular),pr:rate(c.careerPlayoffs),pg:games(c.careerPlayoffs),conversion:finals.length?titles.length/finals.length:null,pace:finals.length&&Number.isFinite(c.seasonsToFirstFinal)?c.seasonsToFirstFinal:null}};
+const stages={missed:0,quarterfinal:1,semifinal:2,finalist:3,champion:4};
+const current=c=>({rr:rate(c.season2026),stage:stages[c.playoffStage2026]??null,improvement:c.team2025&&c.team2026&&Number.isFinite(rate(c.team2025))&&Number.isFinite(rate(c.team2026))?rate(c.team2026)-rate(c.team2025):null,impact:c.impactNote&&c.impactSource&&Number.isFinite(c.impactPoints)?c.impactPoints:null});
+const calculateCoachScores=(item,pool=global.COURTSIDE_COACH_STATS||[])=>{
+ const p=profile(item),peers=pool.map(profile),raw=rankPercentile(p.rr,peers.filter(x=>x.rg>=44).map(x=>x.rr));
+ const history=(item.expansionSeasons||[]).map(expansionInfo).filter(Boolean);
+ const expansionGames=history.reduce((s,h)=>s+h.games,0);
+ // Blend the regular-season career percentile with franchise-age percentiles for verified expansion games only.
+ const share=p.rg?Math.min(1,expansionGames/p.rg):0;
+ const exp=expansionGames?history.reduce((s,h)=>s+h.percentile*h.games,0)/expansionGames:null;
+ const adjusted=raw===null?null:exp===null?raw:raw*(1-share/2)+exp*share/2;
+ const legacy=makeGrade([
+ {label:'Career regular-season performance · through 2026',value:p.rr,direct:adjusted,valueText:pct(p.rr)+' · '+p.rg+' games'+(history.length?' · expansion-adjusted ('+history.map(h=>'Y'+h.age+' '+h.rank+'/'+h.count).join(', ')+')':''),weight:.45,enabled:p.rg>=44,missingReason:'Requires 44 WNBA games'},
+ {label:'Career playoff win rate · through 2026',value:p.pr,values:peers.filter(x=>x.pg>=8).map(x=>x.pr),valueText:pct(p.pr)+' · '+p.pg+' games',weight:.25,enabled:p.pg>=8,missingReason:'Requires eight WNBA playoff games'},
+ {label:'WNBA title conversion among Finals trips',value:p.conversion,values:peers.map(x=>x.conversion),valueText:pct(p.conversion),weight:.20,missingReason:'No Finals sample'},
+ {label:'Time to first WNBA Finals',value:p.pace,values:peers.map(x=>x.pace),higher:false,valueText:Number.isFinite(p.pace)?'Season '+p.pace:'No Finals sample',weight:.10,missingReason:'No Finals sample'}
+ ],p.rg>0&&(p.rg<88||p.pg<8));
+ legacy.sampleGames=p.rg;legacy.playoffSampleGames=p.pg;
+ const f=current(item),fps=pool.map(current),h=history.find(x=>x.year===2026),league=rankPercentile(f.rr,fps.map(x=>x.rr));
+ const ballot=global.WKTW_COTY_BALLOTS?.[2026],votes=ballot?(ballot.votes[item.name]||0):null;
+ const form=makeGrade([
+ {label:'2026 regular-season win rate',value:f.rr,values:fps.map(x=>x.rr),valueText:pct(f.rr),weight:.30},
+ {label:'2026 postseason achievement',value:f.stage,values:fps.map(x=>x.stage),valueText:['Missed playoffs','First round','Semifinals','Finals','Champion'][f.stage]||'Not available',weight:.25},
+ {label:'Franchise context · '+(h?'expansion year '+h.age:'established franchise'),direct:h?h.percentile:league,valueText:h?'Historical rank '+h.rank+' of '+h.count:pct(f.rr)+' · league comparison',weight:.20,missingReason:'No comparable record'},
+ {label:'2025–26 team development',value:f.improvement,values:fps.map(x=>x.improvement),valueText:Number.isFinite(f.improvement)?(f.improvement>=0?'+':'')+(f.improvement*100).toFixed(1)+' percentage points':'No prior franchise season',weight:.15,missingReason:'No comparable prior franchise record'},
+ {label:'2026 Coach of the Year votes',direct:ballot?votes/ballot.total:null,valueText:ballot?votes+' of '+ballot.total+' votes ('+pct(votes/ballot.total)+')':'Ballot unavailable',scoreKind:'vote share',weight:.05,missingReason:'Official ballot unavailable'},
+ {label:'Documented program impact',value:f.impact,values:fps.map(x=>x.impact),valueText:Number.isFinite(f.impact)?'Evidence score '+f.impact+'/2.5':'No source-coded evidence',weight:.05,missingReason:'No source-coded evidence'}
+ ]);
+ return {legacy,form,expansion:history};
+};
+global.WKNBCoachGrades={coachGradeLetter,peerGrade,calculateCoachScores,expansionInfo};
 })(window);

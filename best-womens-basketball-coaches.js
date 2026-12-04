@@ -39,10 +39,10 @@
       image: "https://cdn.wnba.com/headshots/wnba/latest/260x190/1642743.png",
       alt: "Official WNBA headshot of Atlanta Dream head coach Karl Smesko",
       seasonReg: "30–14",
-      seasonPlayoff: "5–0",
+      seasonPlayoff: "8–4",
       careerReg: "60–28",
-      careerPlayoff: "6–2",
-      context: "2025 Coach of the Year runner-up. Before Atlanta, he won 672 games in 26 seasons as a college head coach."
+      careerPlayoff: "9–6",
+      context: "2025 Coach of the Year runner-up and 2026 WNBA finalist. Before Atlanta, he won 672 games in 26 seasons as a college head coach."
     },
     {
       name: "Natalie Nakase",
@@ -50,10 +50,10 @@
       image: "https://cdn.wnba.com/headshots/wnba/latest/260x190/201089.png",
       alt: "Official WNBA headshot of Golden State Valkyries head coach Natalie Nakase",
       seasonReg: "32–12",
-      seasonPlayoff: "5–1",
+      seasonPlayoff: "9–4",
       careerReg: "55–33",
-      careerPlayoff: "5–3",
-      context: "2025 Coach of the Year. Her first-year expansion team finished 23–21 and became the first expansion club to reach the playoffs in year one."
+      careerPlayoff: "9–6",
+      context: "2025 Coach of the Year, 2026 runner-up and 2026 WNBA champion. Her 23–21 inaugural season ranks second of 13 expansion teams; her 32–12 second season ranks first of 11."
     }
   ];
 
@@ -222,7 +222,7 @@
   function gradeCard(label, grade) {
     var score = grade.total;
     var shown = score === null ? "—" : score;
-    var status = score === null ? "NR · no prior sample" : grade.letter + (grade.provisional ? " · PROVISIONAL · " + grade.sampleGames + " prior WNBA games" : "");
+    var status = score === null ? "NR · insufficient sample" : grade.letter + (grade.provisional ? " · PROVISIONAL · " + grade.sampleGames + " career WNBA games" : "");
     return '<div class="finalist-grade-card">' +
       '<div class="finalist-scoreline"><span>' + escapeHtml(label) + '</span><strong>' + shown + '</strong></div>' +
       '<div class="score-meter" role="img" aria-label="' + escapeHtml(label + " " + (score === null ? "not scored" : score + " out of 99")) + '"><span style="width:' + (score === null ? 0 : score) + '%"></span></div>' +
@@ -232,11 +232,11 @@
 
   function finalistMarkup(coach, mode) {
     var seasonMode = mode === "season";
-    var regular = seasonMode ? coach.seasonReg : coach.careerReg;
-    var playoff = seasonMode ? coach.seasonPlayoff : coach.careerPlayoff;
+    var coachRecord = COURTSIDE_COACH_STATS.find(function (item) { return item.name === coach.name; });
+    var regular = seasonMode ? record(coachRecord.season2026.wins, coachRecord.season2026.losses) : record(coachRecord.careerRegular.wins, coachRecord.careerRegular.losses);
+    var playoff = seasonMode ? record(coachRecord.seasonPlayoffs2026.wins, coachRecord.seasonPlayoffs2026.losses) : record(coachRecord.careerPlayoffs.wins, coachRecord.careerPlayoffs.losses);
     var regularLabel = seasonMode ? "2026 regular season" : "Career regular season";
     var playoffLabel = seasonMode ? "2026 playoffs" : "Career playoffs";
-    var coachRecord = COURTSIDE_COACH_STATS.find(function (item) { return item.name === coach.name; });
     var grades = calculateCoachScores(coachRecord);
     return '<article class="finalist-card">' +
       '<div class="finalist-card-top">' +
@@ -245,13 +245,13 @@
       '</div>' +
       '<div class="finalist-card-body">' +
       '<div class="finalist-grade-grid">' +
-      gradeCard("Career W Grade · through 2025", grades.legacy) +
+      gradeCard("Career W Grade · through 2026", grades.legacy) +
       gradeCard("2026 Form", grades.form) +
       '</div>' +
       '<dl class="finalist-stats">' +
       '<div><dt>' + regularLabel + '</dt><dd>' + regular + '</dd></div>' +
       '<div><dt>' + playoffLabel + '</dt><dd>' + playoff + '</dd></div>' +
-      (seasonMode ? '<div><dt>Career regular season</dt><dd>' + coach.careerReg + '</dd></div><div><dt>Career playoffs</dt><dd>' + coach.careerPlayoff + '</dd></div>' : '<div><dt>WNBA titles</dt><dd>0 before the Finals</dd></div><div><dt>2026 playoff run</dt><dd>' + coach.seasonPlayoff + '</dd></div>') +
+      (seasonMode ? '<div><dt>Career regular season</dt><dd>' + record(coachRecord.careerRegular.wins, coachRecord.careerRegular.losses) + '</dd></div><div><dt>Career playoffs</dt><dd>' + record(coachRecord.careerPlayoffs.wins, coachRecord.careerPlayoffs.losses) + '</dd></div>' : '<div><dt>WNBA titles</dt><dd>' + coachRecord.titles.length + '</dd></div><div><dt>2026 playoff run</dt><dd>' + playoff + '</dd></div>') +
       '</dl>' +
       '<p class="finalist-context">' + escapeHtml(coach.context) + '</p>' +
       '</div></article>';

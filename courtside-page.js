@@ -86,6 +86,26 @@
       const games=record.wins+record.losses;
       return games?((record.wins/games)*100).toFixed(1)+'%':'—';
     };
+    const expansionSelect=$('#expansionSeasonSelect'), expansionTable=$('#expansionCoachTable');
+    if(expansionSelect&&expansionTable){
+      const renderExpansion=()=>{
+        const age=Number(expansionSelect.value);
+        const rows=(window.WKTW_EXPANSION_HISTORY||[]).filter(row=>age===1||row.w2!==null).map(row=>{
+          const wins=age===1?row.wins:row.w2,losses=age===1?row.losses:row.l2;
+          const season=row.year+age-1;
+          const info=window.WKNBCoachGrades.expansionInfo({age,year:season,wins,losses});
+          return {...row,wins,losses,season,coach:age===1?row.coach:row.secondCoach,info};
+        }).sort((a,b)=>a.info.rank-b.info.rank||a.team.localeCompare(b.team));
+        const currentLogoCodes={WAS:'wsh',MIN:'min',IND:'ind',SEA:'sea',CHI:'chi',ATL:'atl',GS:'gs',TOR:'tor'};
+        const legacyLogos={'Detroit Shock':'https://en.wikipedia.org/wiki/Special:Redirect/file/Detroit%20Shock.png','Orlando Miracle':'https://en.wikipedia.org/wiki/Special:Redirect/file/Orlando%20Miracle.png','Miami Sol':'https://en.wikipedia.org/wiki/Special:Redirect/file/MiamiSol.png'};
+        expansionTable.innerHTML=rows.map(row=>{
+          const logo=legacyLogos[row.team]||(row.team==='Portland Fire'&&row.year===2026?'https://a.espncdn.com/i/teamlogos/wnba/500/por.png':currentLogoCodes[row.code]?'https://a.espncdn.com/i/teamlogos/wnba/500/'+currentLogoCodes[row.code]+'.png':'');
+          const media=logo?'<img src="'+escape(logo)+'" alt="" width="32" height="32" loading="lazy" style="object-fit:contain;vertical-align:middle;margin-right:8px" onerror="this.hidden=true">':'';
+          return '<tr><td><strong>'+row.info.rank+'</strong></td><th scope="row">'+media+escape(row.team)+(row.team==='Portland Fire'?' ('+row.year+')':'')+'</th><td>'+row.season+'</td><td>'+escape(row.coach)+'</td><td>'+row.wins+'–'+row.losses+'</td><td>'+percent(row)+'</td><td>'+Math.round(row.info.percentile*100)+' / 100</td></tr>';
+        }).join('');
+      };
+      expansionSelect.addEventListener('change',renderExpansion);renderExpansion();
+    }
     const titleTotal=data.reduce((sum,item)=>sum+item.titles.length,0);
     const awardTotal=data.reduce((sum,item)=>sum+item.coyYears.length,0);
     const playoffCoaches=data.filter(item=>item.seasonPlayoffs2026.wins+item.seasonPlayoffs2026.losses>0).length;
@@ -114,18 +134,32 @@
       const finals=item.finalsYears||[];
       const badge=item.isCurrent?'CURRENT HEAD COACH':'2026 SEASON COACH · ROLE VACANT';
       const scores=calculateCoachScores(item);
-      const gradeText=grade=>grade.total===null?'NR · no pre-2026 WNBA sample':grade.total+' / 99 · '+grade.letter+(grade.provisional?' · PROVISIONAL · '+grade.sampleGames+' prior games':'');
-      const breakdown=(grade,label)=>'<section class="coach-rating-panel"><h4>'+escape(label)+' · '+gradeText(grade)+'</h4><div class="coach-rating-breakdown">'+grade.points.map(component=>'<div><span>'+escape(component.label)+(component.valueText?' · '+escape(component.valueText):'')+'</span><strong>'+(Number.isFinite(component.percentile)?Math.round(component.percentile*100)+'th percentile · '+Math.round(component.weight*100)+'% weight':'Not scored · '+escape(component.missingReason||'not eligible'))+'</strong></div>').join('')+'</div></section>';
-      const scorePanels='<details class="coach-score-details"><summary>View how this coach’s WKTW grades were tallied</summary><div class="coach-rating-panels">'+breakdown(scores.legacy,'Career W Grade · through 2025')+breakdown(scores.form,'2026 Form')+'</div></details>';
+      const gradeText=grade=>grade.total===null?'NR · insufficient WNBA sample':grade.total+' / 99 · '+grade.letter+(grade.provisional?' · PROVISIONAL · '+grade.sampleGames+' career games':'');
+      const breakdown=(grade,label)=>'<section class="coach-rating-panel"><h4>'+escape(label)+' · '+gradeText(grade)+'</h4><div class="coach-rating-breakdown">'+grade.points.map(component=>'<div><span>'+escape(component.label)+(component.valueText?' · '+escape(component.valueText):'')+'</span><strong>'+(Number.isFinite(component.percentile)?Math.round(component.percentile*100)+(component.scoreKind==='vote share'?'% vote share':' / 100 component score')+' · '+Math.round(component.weight*100)+'% nominal weight':'Not scored · '+escape(component.missingReason||'not eligible'))+'</strong></div>').join('')+'</div></section>';
+      const seasonNotes=(()=>{
+        const entries=[];
+        const priorWins=item.careerRegular.wins-item.season2026.wins,priorLosses=item.careerRegular.losses-item.season2026.losses;
+        if(priorWins+priorLosses===44&&item.team2025&&priorWins===item.team2025.wins&&priorLosses===item.team2025.losses){
+          entries.push({year:2025,record:{wins:priorWins,losses:priorLosses}});
+        }
+        entries.push({year:2026,record:item.season2026});
+        const seasonRows=entries.map(({year,record})=>{
+          const h=scores.expansion.find(e=>e.year===year),ballot=window.WKTW_COTY_BALLOTS?.[year];
+          const voteText=ballot?(ballot.votes[item.name]||0)+' / '+ballot.total+' COTY votes':'Ballot unavailable';
+          return '<div><span>'+year+' · '+formatRecord(record)+' · '+percent(record)+(h?' · Expansion year '+h.age:'')+'</span><strong>'+escape((h?'Rank '+h.rank+' of '+h.count+' · ':'')+voteText)+'</strong></div>';
+        }).join('');
+        return '<section class="coach-rating-panel"><h4>Verified season snapshots</h4><div class="coach-rating-breakdown">'+seasonRows+'</div><p>Full historical season grades are not yet available.</p></section>';
+      })();
+      const scorePanels='<details class="coach-score-details"><summary>View how this coach’s WKTW grades were tallied</summary><div class="coach-rating-panels">'+breakdown(scores.legacy,'Career W Grade · through 2026')+breakdown(scores.form,'2026 Form')+seasonNotes+'</div></details>';
       spotlight.innerHTML=
         '<article class="coach-spotlight-card" style="--team:'+team.primary+';--team2:'+team.secondary+'">'+
           '<div class="coach-spotlight-heading"><div><span class="coach-spotlight-kicker">'+escape(item.team)+' · '+badge+'</span><h3>'+escape(item.name)+'</h3><p>'+escape(summary)+'</p></div>'+
-          '<div class="coach-spotlight-ratings"><div class="coach-spotlight-trophy coach-spotlight-rating"><span>Career W Grade</span><strong>'+(scores.legacy.total===null?'—':scores.legacy.total)+'</strong><small>'+(scores.legacy.total===null?'no prior sample':scores.legacy.letter+(scores.legacy.provisional?' · PROVISIONAL · '+scores.legacy.sampleGames+' prior games':' · /99'))+'</small></div><div class="coach-spotlight-trophy coach-spotlight-rating coach-form-badge"><span>2026 Form</span><strong>'+scores.form.total+'</strong><small>'+scores.form.letter+' · /99 · 2026 season</small></div></div></div>'+
+          '<div class="coach-spotlight-ratings"><div class="coach-spotlight-trophy coach-spotlight-rating"><span>Career W Grade</span><strong>'+(scores.legacy.total===null?'—':scores.legacy.total)+'</strong><small>'+(scores.legacy.total===null?'no prior sample':scores.legacy.letter+(scores.legacy.provisional?' · PROVISIONAL · '+scores.legacy.sampleGames+' career games':' · /99'))+'</small></div><div class="coach-spotlight-trophy coach-spotlight-rating coach-form-badge"><span>2026 Form</span><strong>'+scores.form.total+'</strong><small>'+scores.form.letter+' · /99 · 2026 season</small></div></div></div>'+
           '<div class="coach-spotlight-metrics">'+
             '<div><span>2026 regular season</span><strong>'+formatRecord(item.season2026)+'</strong><small>'+percent(item.season2026)+' wins</small></div>'+
             '<div><span>Career regular season</span><strong>'+formatRecord(item.careerRegular)+'</strong><small>'+percent(item.careerRegular)+' wins · through 2026</small></div>'+
-            '<div><span>2026 playoffs</span><strong>'+formatRecord(item.seasonPlayoffs2026)+'</strong><small>'+(item.seasonPlayoffs2026.wins+item.seasonPlayoffs2026.losses?(item.playoffsThrough||'through Oct. 9'):'did not qualify')+'</small></div>'+
-            '<div><span>Career playoffs</span><strong>'+formatRecord(item.careerPlayoffs)+'</strong><small>'+percent(item.careerPlayoffs)+' win rate · '+(item.playoffsThrough||'through Oct. 9')+'</small></div>'+
+            '<div><span>2026 playoffs</span><strong>'+formatRecord(item.seasonPlayoffs2026)+'</strong><small>'+(item.seasonPlayoffs2026.wins+item.seasonPlayoffs2026.losses?(item.playoffsThrough||'through Oct. 31'):'did not qualify')+'</small></div>'+
+            '<div><span>Career playoffs</span><strong>'+formatRecord(item.careerPlayoffs)+'</strong><small>'+percent(item.careerPlayoffs)+' win rate · '+(item.playoffsThrough||'through Oct. 31')+'</small></div>'+
             '<div><span>WNBA titles</span><strong>'+item.titles.length+'</strong><small>as a head coach</small></div>'+
             '<div><span>WNBA Finals</span><strong>'+finals.length+'</strong><small>'+(item.seasonsToFirstFinal?'First trip in season '+item.seasonsToFirstFinal:'No Finals appearance yet')+'</small></div>'+
             '<div><span>Coach of the Year</span><strong>'+item.coyYears.length+'</strong><small>honors as head coach</small></div>'+
@@ -166,7 +200,7 @@
           '<td class="coach-rating-cell"><strong>'+(calculateCoachScores(item,data).legacy.total===null?'—':calculateCoachScores(item,data).legacy.total)+'</strong><small>'+(calculateCoachScores(item,data).legacy.total===null?'NR':calculateCoachScores(item,data).legacy.letter+(calculateCoachScores(item,data).legacy.provisional?' · PROV · '+calculateCoachScores(item,data).legacy.sampleGames+'G':' · /99'))+'</small></td>'+
           '<td class="coach-rating-cell coach-form-cell"><strong>'+calculateCoachScores(item,data).form.total+'</strong><small>'+calculateCoachScores(item,data).form.letter+' · /99</small></td>'+
           '<td><strong>'+formatRecord(item.season2026)+'</strong><small>'+percent(item.season2026)+'</small></td>'+
-          '<td><strong>'+formatRecord(item.seasonPlayoffs2026)+'</strong><small>'+(currentPlayoffGames?(item.playoffsThrough||'through Oct. 9'):'—')+'</small></td>'+
+          '<td><strong>'+formatRecord(item.seasonPlayoffs2026)+'</strong><small>'+(currentPlayoffGames?(item.playoffsThrough||'through Oct. 31'):'—')+'</small></td>'+
           '<td><strong>'+formatRecord(item.careerRegular)+'</strong><small>'+percent(item.careerRegular)+'</small></td>'+
           '<td><strong>'+formatRecord(item.careerPlayoffs)+'</strong><small>'+percent(item.careerPlayoffs)+'</small></td>'+
           '<td><strong>'+item.finalsYears.length+'</strong><small>'+(item.seasonsToFirstFinal?'First in season '+item.seasonsToFirstFinal:'No Finals trip')+'</small></td>'+

@@ -36,13 +36,13 @@
       if(normalized(row.coach)===normalized(coach.name))expansionSeasons.push({year:row.year,age:1,wins:row.wins,losses:row.losses});
       if(row.w2!=null&&normalized(row.secondCoach)===normalized(coach.name))expansionSeasons.push({year:row.year+1,age:2,wins:row.w2,losses:row.l2});
     }
-    return {...coach,expansionSeasons, seasonsToFirstFinal: current?.seasonsToFirstFinal??(first&&years.includes(first)?years.indexOf(first)+1:null)};
+    return {...coach,...(current?{careerRegular:current.careerRegular,careerPlayoffs:current.careerPlayoffs,titles:current.titles,finalsYears:current.finalsYears}:{}),expansionSeasons, seasonsToFirstFinal: current?.seasonsToFirstFinal??(first&&years.includes(first)?years.indexOf(first)+1:null)};
   });
   const grades=new Map(historicalPool.map(coach=>[coach.name,window.WKNBCoachGrades.calculateCoachScores(coach,historicalPool).legacy]));
   const record=r=>r?r.wins+"–"+r.losses:"—";
   const winPct=r=>r&&r.wins+r.losses?((r.wins/(r.wins+r.losses))*100).toFixed(1)+"%":"—";
   const gradeLabel=coach=>{const grade=grades.get(coach.name);return grade?.total!=null?grade.total+" · "+grade.letter:"NR";};
-  const historicalGrade=coach=>{const g=grades.get(coach.name);return '<div class="coach-history-score"><div><small>WKTW ALL-TIME CAREER GRADE</small><strong>'+esc(gradeLabel(coach))+'</strong></div><span>'+esc(g?.total==null?'Limited sample':g.provisional?'Provisional':'Career peer grade')+'</span></div>';};
+  const historicalGrade=coach=>{const g=grades.get(coach.name);return '<div class="coach-history-score"><div><small>WKTW ALL-TIME CAREER GRADE</small><div class="coach-rating-line"><strong>'+esc(g?.total??"—")+'</strong><span class="coach-letter-grade" data-grade="'+esc(g?.letter?.charAt(0)||"N")+'">'+esc(g?.letter||"NR")+'</span></div></div><span>'+esc(g?.total==null?'Limited sample':g.provisional?'Provisional':'Career peer grade')+'</span></div>';};
   const grid=$("coachHistoryGrid"),search=$("coachHistorySearch"),teamFilter=$("coachHistoryTeam"),statusFilter=$("coachHistoryStatus"),eraFilter=$("coachHistoryEra"),sortFilter=$("coachHistorySort"),count=$("coachHistoryCount"),kpis=$("coachHistoryKpis");
   if(!grid)return;
   const yearsInEra={all:[1997,2026],nineties:[1997,1999],twoThousands:[2000,2009],twentyTens:[2010,2019],twentyTwenties:[2020,2026]};

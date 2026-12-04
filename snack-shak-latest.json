@@ -1857,7 +1857,7 @@
       "seriesLabel": "FOOD FOR THOUGHT · THE COACH’S OFFICE",
       "title": "New York vs. DeMarco: Did the Liberty Fix the Wrong Problem?",
       "published": "2026-11-03",
-      "updated": "2026-11-03",
+      "updated": "2026-12-04",
       "week": "November 3, 2026 · Liberty coaching reset",
       "dek": "Sandy Brondello led New York to its first WNBA title, then left after 2025. Chris DeMarco lasted one year. We grade both exits and the Liberty’s best replacement options.",
       "teams": [
@@ -1879,21 +1879,22 @@
       "storyImageCaption": "Sandy Brondello’s official Toronto Tempo headshot. Photo: Toronto Tempo / WNBA.",
       "storyImageSourceUrl": "https://tempo.wnba.com/roster",
       "storyLead": [
+        "Rating update · December 4, 2026: This feature now uses WKTW Coach Rating 2.0 and the completed 2026 season. The original November 3 reporting and replacement-fit analysis are preserved. The revised grades assess each coach’s WNBA career and season context, not the merits of an individual personnel decision.",
         "On September 23, 2025, the Liberty announced Sandy Brondello’s contract would not be renewed for the following season. That came one year after she led New York to its first WNBA championship, and after a first-round loss to Phoenix. Now, ESPN reports Chris DeMarco will not be retained after one season. New York is moving toward its third head coach in three years.",
         "Both chapters deserve their full context. Brondello went 107–53 in New York and raised the trophy in 2024. DeMarco’s Liberty won the 2026 Commissioner’s Cup and upset the top-seeded Minnesota Lynx before Atlanta swept them in the semifinals. The question is whether New York has found a coaching problem or keeps asking a new coach to absorb the same roster and organizational pressure."
       ],
       "coachGradeBoard": {
         "eyebrow": "WE KNOW THE W · COACH GRADES",
         "title": "The exit grades and the next-hire board",
-        "intro": "Our year-end WNBA model gives Sandy Brondello a career grade through 2025 and a separate 2026 form grade. Chris DeMarco has a 2026 form grade; his career grade is not yet rankable. Replacement scores rate fit for this Liberty opening.",
+        "intro": "Updated December 4: Career W Grades include completed 2026 results. The 2026 Form score accounts for franchise context, development and official Coach of the Year vote share. Replacement-fit scores remain a separate editorial assessment.",
         "coaches": [
           {
             "name": "Sandy Brondello",
             "role": "NEW YORK · 2022–25 / TORONTO · 2026",
-            "grade": "77 · B−",
-            "gradeLabel": "Career legacy through 2025",
-            "secondaryGrade": "2026 form: 64 · D+",
-            "note": "Her Liberty tenure: 107–53, two Finals trips and the 2024 championship. The 2026 form grade reflects Toronto’s 11–33 expansion season; it does not grade her New York exit.",
+            "grade": "73 · C",
+            "gradeLabel": "Career W Grade through 2026",
+            "secondaryGrade": "2026 Form: 63 · D",
+            "note": "Her Liberty tenure: 107–53, two Finals trips and the 2024 championship. Toronto’s 11–33 inaugural season ranks ninth of 13 expansion franchises. Her 2026 Form includes that context and does not grade her New York exit.",
             "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/101168.png",
             "imageAlt": "Official Toronto Tempo / WNBA headshot of Sandy Brondello.",
             "photoCredit": "Photo: Toronto Tempo / WNBA",
@@ -1903,9 +1904,9 @@
             "name": "Chris DeMarco",
             "role": "NEW YORK · 2026",
             "grade": "77 · B−",
-            "gradeLabel": "2026 season form",
-            "secondaryGrade": "Career legacy: NR · one WNBA season",
-            "note": "He went 26–18, won the Commissioner’s Cup, reached the semifinals and finished 2–3 in the playoffs. The Liberty were swept by Atlanta.",
+            "gradeLabel": "2026 Form",
+            "secondaryGrade": "Career W Grade: 80 · B · provisional",
+            "note": "He went 26–18, won the Commissioner’s Cup, reached the semifinals and finished 2–3 in the playoffs. His career grade is now available but remains provisional because of his one-season sample.",
             "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1627666.png",
             "imageAlt": "Official New York Liberty/WNBA headshot of Chris DeMarco.",
             "photoCredit": "Photo: New York Liberty / WNBA",
@@ -1948,7 +1949,7 @@
             "photoSourceUrl": "https://www.wnba.com/news/nine-notable-women-on-nba-coaching-staffs"
           }
         ],
-        "method": "Brondello’s legacy and 2026 form grades use the site’s WNBA peer model and published score bands. DeMarco’s one-season career sample is NR, with his 2026 season scored separately. Candidate fit grades are editorial scores for this opening—pro head-coaching readiness, WNBA fluency, roster fit and likely availability—not WNBA performance grades."
+        "method": "WKTW Coach Rating 2.0 compares the 15 current/recent WNBA coaches, using completed career records and a context-sensitive 2026 Form score. New franchises use historical franchise-age benchmarks. DeMarco’s limited career sample is provisional. Candidate-fit grades remain editorial scores for this opening: professional head-coaching readiness, WNBA fluency, roster fit and likely availability. They are not WNBA performance grades."
       },
       "sections": [
         {
@@ -2055,6 +2056,10 @@
         {
           "label": "Lawson’s Duke and USA Basketball coaching record",
           "url": "https://goduke.com/sports/womens-basketball/roster/coaches/kara-lawson/5407"
+        },
+        {
+          "label": "WKTW Coach Rating 2.0 · current methodology and coach grades",
+          "url": "https://www.weknowthew.com/coaches.html#coach-dashboard"
         }
       ]
     },

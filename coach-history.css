@@ -54,3 +54,19 @@ body[data-culture-page="coaches"] #cultureGrid .culture-card-links{margin-top:0}
 @media(min-width:1000px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:620px) and (max-width:999px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:619px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:1fr}.coach-history-card{min-height:0}}
+
+/* Rating 2.1: numeric scores are atomic, with a separate high-contrast grade chip. */
+body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard .coach-rating-mini{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.25rem;min-width:0;padding:.35rem .2rem}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-mini b{font-size:.8rem;line-height:1.3}
+.coach-rating-line{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-line strong,.coach-history-score .coach-rating-line strong{display:inline-block;font-size:clamp(1.5rem,2.5vw,1.9rem);line-height:1.1;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;flex:none;font-variant-numeric:tabular-nums}
+.coach-letter-grade{display:inline-flex!important;align-items:center;justify-content:center;min-width:2.3rem;padding:.23rem .4rem;border-radius:8px;font-size:1.18rem!important;font-weight:950;line-height:1.25;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;flex:none;background:#e2e8f0;color:#263244}
+.coach-letter-grade[data-grade="A"]{background:#c7f0d4;color:#14532d}
+.coach-letter-grade[data-grade="B"]{background:#dbeafe;color:#1e40af}
+.coach-letter-grade[data-grade="C"]{background:#fef0b5;color:#713f12}
+.coach-letter-grade[data-grade="D"]{background:#ffdfc2;color:#9a3412}
+.coach-letter-grade[data-grade="F"]{background:#ffd8df;color:#991b1b}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-mini small{font-size:.76rem;line-height:1.35;white-space:normal}
+body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard{column-gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr));padding:.75rem}
+@media(min-width:1000px) and (max-width:1150px){body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard{padding:.55rem;gap:.4rem}body[data-culture-page="coaches"] #cultureGrid .coach-rating-line{gap:.25rem}}
+@media(max-width:350px){body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard{grid-template-columns:1fr}}

@@ -12,16 +12,16 @@ var COURTSIDE_COACH_STATS = [
       "losses": 14
     },
     "seasonPlayoffs2026": {
-      "wins": 5,
-      "losses": 0
+      "wins": 8,
+      "losses": 4
     },
     "careerRegular": {
       "wins": 60,
       "losses": 28
     },
     "careerPlayoffs": {
-      "wins": 6,
-      "losses": 2
+      "wins": 9,
+      "losses": 6
     },
     "titles": [],
     "coyYears": [],
@@ -204,7 +204,21 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 2,
     "impactPoints": 2.5,
     "impactNote": "Golden State won the 2026 title in its second season. Nakase is the first Asian-American coach to win a WNBA title and had already been named 2025 Coach of the Year.",
-    "impactSource": "https://www.wnba.com/news/2026-finals-valkyries-dream-game-7-recap"
+    "impactSource": "https://www.wnba.com/news/2026-finals-valkyries-dream-game-7-recap",
+    "expansionSeasons": [
+      {
+        "year": 2025,
+        "age": 1,
+        "wins": 23,
+        "losses": 21
+      },
+      {
+        "year": 2026,
+        "age": 2,
+        "wins": 32,
+        "losses": 12
+      }
+    ]
   },
   {
     "name": "Stephanie White",
@@ -241,8 +255,7 @@ var COURTSIDE_COACH_STATS = [
     },
     "playoffStage2026": "quarterfinal",
     "finalsYears": [
-      2015,
-      2022
+      2015
     ],
     "seasonsToFirstFinal": 1,
     "impactPoints": 0,
@@ -503,7 +516,15 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": null,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "expansionSeasons": [
+      {
+        "year": 2026,
+        "age": 1,
+        "wins": 17,
+        "losses": 27
+      }
+    ]
   },
   {
     "name": "Sonia Raman",
@@ -586,7 +607,15 @@ var COURTSIDE_COACH_STATS = [
     "seasonsToFirstFinal": 5,
     "impactPoints": 0,
     "impactNote": "",
-    "impactSource": ""
+    "impactSource": "",
+    "expansionSeasons": [
+      {
+        "year": 2026,
+        "age": 1,
+        "wins": 11,
+        "losses": 33
+      }
+    ]
   },
   {
     "name": "Sydney Johnson",
@@ -627,3 +656,171 @@ var COURTSIDE_COACH_STATS = [
     "impactSource": "https://www.basketball-reference.com/wnba/years/2025_standings.html"
   }
 ];
+
+/* Expansion cohorts: original 1997 teams and relocations excluded. */
+window.WKTW_EXPANSION_HISTORY = [
+  {
+    "team": "Detroit Shock",
+    "year": 1998,
+    "coach": "Nancy Lieberman",
+    "wins": 17,
+    "losses": 13,
+    "secondCoach": "Nancy Lieberman",
+    "w2": 15,
+    "l2": 17,
+    "code": "DET"
+  },
+  {
+    "team": "Washington Mystics",
+    "year": 1998,
+    "coach": "Jim Lewis / Cathy Parson",
+    "wins": 3,
+    "losses": 27,
+    "secondCoach": "Nancy Darsch",
+    "w2": 12,
+    "l2": 20,
+    "code": "WAS"
+  },
+  {
+    "team": "Minnesota Lynx",
+    "year": 1999,
+    "coach": "Brian Agler",
+    "wins": 15,
+    "losses": 17,
+    "secondCoach": "Brian Agler",
+    "w2": 15,
+    "l2": 17,
+    "code": "MIN"
+  },
+  {
+    "team": "Orlando Miracle",
+    "year": 1999,
+    "coach": "Carolyn Peck",
+    "wins": 15,
+    "losses": 17,
+    "secondCoach": "Carolyn Peck",
+    "w2": 16,
+    "l2": 16,
+    "code": "ORL"
+  },
+  {
+    "team": "Miami Sol",
+    "year": 2000,
+    "coach": "Ron Rothstein",
+    "wins": 13,
+    "losses": 19,
+    "secondCoach": "Ron Rothstein",
+    "w2": 20,
+    "l2": 12,
+    "code": "MIA"
+  },
+  {
+    "team": "Portland Fire",
+    "year": 2000,
+    "coach": "Linda Hargrove",
+    "wins": 10,
+    "losses": 22,
+    "secondCoach": "Linda Hargrove",
+    "w2": 11,
+    "l2": 21,
+    "code": "POR"
+  },
+  {
+    "team": "Indiana Fever",
+    "year": 2000,
+    "coach": "Anne Donovan",
+    "wins": 9,
+    "losses": 23,
+    "secondCoach": "Nell Fortner",
+    "w2": 10,
+    "l2": 22,
+    "code": "IND"
+  },
+  {
+    "team": "Seattle Storm",
+    "year": 2000,
+    "coach": "Lin Dunn",
+    "wins": 6,
+    "losses": 26,
+    "secondCoach": "Lin Dunn",
+    "w2": 10,
+    "l2": 22,
+    "code": "SEA"
+  },
+  {
+    "team": "Chicago Sky",
+    "year": 2006,
+    "coach": "Dave Cowens",
+    "wins": 5,
+    "losses": 29,
+    "secondCoach": "Bo Overton",
+    "w2": 14,
+    "l2": 20,
+    "code": "CHI"
+  },
+  {
+    "team": "Atlanta Dream",
+    "year": 2008,
+    "coach": "Marynell Meadors",
+    "wins": 4,
+    "losses": 30,
+    "secondCoach": "Marynell Meadors",
+    "w2": 18,
+    "l2": 16,
+    "code": "ATL"
+  },
+  {
+    "team": "Golden State Valkyries",
+    "year": 2025,
+    "coach": "Natalie Nakase",
+    "wins": 23,
+    "losses": 21,
+    "secondCoach": "Natalie Nakase",
+    "w2": 32,
+    "l2": 12,
+    "code": "GS"
+  },
+  {
+    "team": "Portland Fire",
+    "year": 2026,
+    "coach": "Alex Sarama",
+    "wins": 17,
+    "losses": 27,
+    "secondCoach": null,
+    "w2": null,
+    "l2": null,
+    "code": "POR"
+  },
+  {
+    "team": "Toronto Tempo",
+    "year": 2026,
+    "coach": "Sandy Brondello",
+    "wins": 11,
+    "losses": 33,
+    "secondCoach": null,
+    "w2": null,
+    "l2": null,
+    "code": "TOR"
+  }
+];
+window.WKTW_COTY_BALLOTS = {
+  "2025": {
+    "total": 72,
+    "votes": {
+      "Natalie Nakase": 53,
+      "Karl Smesko": 15,
+      "Becky Hammon": 2,
+      "Cheryl Reeve": 2
+    },
+    "source": "https://www.wnba.com/news/nakase-2025-coty"
+  },
+  "2026": {
+    "total": 74,
+    "votes": {
+      "Cheryl Reeve": 40,
+      "Natalie Nakase": 20,
+      "Sydney Johnson": 14
+    },
+    "source": "https://www.wnba.com/news/reeve-named-2026-coach-of-the-year"
+  }
+};

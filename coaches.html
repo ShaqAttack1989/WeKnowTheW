@@ -42,19 +42,22 @@
             <div>
               <p class="eyebrow">INTERACTIVE COACH DASHBOARD</p>
               <h2 id="coach-dashboard-title">The bench boss scorecard</h2>
-              <p>Compare career WNBA performance and 2026 season form using the same 55–99 peer-grade scale as Playerpedia. Career accomplishments stay visible alongside the grades.</p>
+              <p>Compare completed career records and 2026 season form with the context-aware WKTW Coach Rating 2.0. Career accomplishments and component breakdowns remain visible.</p>
             </div>
             <div class="coach-dashboard-date"><span>DATA THROUGH</span><strong>Nov. 1, 2026</strong><small>Regular season and Finals complete</small></div>
           </div>
-          <details class="coach-rating-method">
-            <summary>How the WKTW career and 2026 grades are calculated</summary>
+          <details class="coach-rating-method" open>
+            <summary>WKTW Coach Rating 2.0 · How the grades are calculated</summary>
             <div class="coach-rating-method-body">
-              <p>Both grades use a 55–99 peer-percentile scale, like Playerpedia. The comparison pool is the 15 current/recent coaches in this directory; it is not a full all-time WNBA coach ranking.</p>
+              <p>Updated December 4, 2026. Grades are editorial comparisons on a 55–99 scale, not percentages of coaching ability or official WNBA ratings. The comparison pool is the 15 current/recent head coaches in this directory.</p>
               <ul>
-                <li><strong>Career W Grade (through 2025):</strong> peer percentiles for WNBA regular-season win rate (45%), playoff win rate (25%, when the coach has at least eight playoff games), title conversion among Finals trips (20%), and time to a first Finals (10%). We reweight only the metrics with enough evidence. Fewer than 88 prior WNBA regular-season games or fewer than eight playoff games is marked provisional; a coach with no prior WNBA season is NR instead of receiving a zero. Titles, Finals trips, Coach of the Year awards, and total wins remain visible as résumé facts rather than points for longevity.</li>
-                <li><strong>2026 Form:</strong> peer percentiles for regular-season win rate (35%), playoff stage (30%), team win-rate change (15%), documented culture/program impact (10%), 2026 Coach of the Year (5%), and a first-ever Finals trip in 2026 (5%). If a culture-impact source has not been coded for a coach, that component is omitted and the remaining weights are rebalanced.</li>
+                <li><strong>Career W Grade (through 2026):</strong> regular-season performance (45%), playoff win rate (25%, minimum eight playoff games), title conversion among Finals trips (20%), and time to first Finals (10%). Completed 2026 results count. For verified expansion games, half of their proportional contribution to the regular-season percentile is based on the historical franchise-age cohort rather than the career peer pool. All other games retain the ordinary career comparison.</li>
+                <li><strong>2026 Form:</strong> regular-season peer percentile (30%), postseason achievement (25%), franchise context (20%), team development (15%), official Coach of the Year vote share (5%), and documented program impact (5%). Expansion context uses the historical first- or second-season percentile; established clubs use the league regular-season percentile. A new franchise has no previous-season team record, so improvement is omitted rather than scored zero.</li>
+                <li><strong>Evidence and confidence:</strong> tied records use mid-rank percentiles. Unavailable components are omitted and remaining weights are rebalanced. Career grades with fewer than 88 games or eight playoff games are provisional; fewer than 44 games does not qualify for a regular-season career component. Full historical season-by-season career grading requires a complete season archive and is not yet included.</li>
               </ul>
-              <p>Percentiles use mid-ranks for ties and convert to 55–99. Missing or ineligible career data is not treated as poor performance. The Career W Grade is WNBA-only; college and other professional coaching records are not mixed into WNBA win rates. Current-season impact and turnaround appear in 2026 Form, while historical titles and awards remain beside the grade. These are editorial comparisons, not official WNBA statistics or a full historical coach pool ranking.</p>
+              <p>WNBA head-coaching records only; assistant, college and other league results are excluded. Award vote shares are based on the published full ballot, not an assumed vote total.</p>
+              <p><strong>Methodology changelog · December 4, 2026:</strong> Community feedback highlighted the importance of comparing expansion franchises fairly. We included the completed 2026 season, added franchise-age benchmarks and award vote shares, and corrected Atlanta’s playoff record and Stephanie White’s head-coaching Finals history. Thank you to the reader who helped improve the scorecard.</p>
+              <p><a href="https://www.wnba.com/news/nakase-2025-coty">2025 award voting</a> · <a href="https://www.wnba.com/news/reeve-named-2026-coach-of-the-year">2026 award voting</a> · <a href="https://www.wnba.com/playoffs/2026">2026 playoff bracket</a></p>
             </div>
           </details>
           <div class="coach-dashboard-kpis" id="coachDashboardKpis" aria-label="Coach dashboard totals"></div>
@@ -91,6 +94,16 @@
               <tbody id="coachDashboardTable"></tbody>
             </table>
           </div>
+          <section class="coach-tech-card" id="expansion-coaching" aria-labelledby="expansion-coaching-title">
+            <p class="eyebrow">FRANCHISE CONTEXT · 1998–2026</p>
+            <h3 id="expansion-coaching-title">Expansion coaching benchmark</h3>
+            <p>Compare all 13 inaugural expansion seasons and 11 completed second seasons. Rank is based on regular-season winning percentage, not total wins; the eight original 1997 teams and relocations are excluded. The two Portland Fire franchises are distinct.</p>
+            <div class="coach-dashboard-controls"><div class="coach-dashboard-control"><label for="expansionSeasonSelect">Rank by franchise season</label><select id="expansionSeasonSelect"><option value="1">First season · 13 franchises</option><option value="2">Second season · 11 franchises</option></select></div></div>
+            <div class="coach-dashboard-table-wrap" role="region" aria-label="Expansion franchise history" tabindex="0">
+              <table class="coach-dashboard-table"><thead><tr><th scope="col">Rank</th><th scope="col">Franchise</th><th scope="col">Season</th><th scope="col">Head coach(es)</th><th scope="col">Record</th><th scope="col">Win rate</th><th scope="col">Cohort percentile</th></tr></thead><tbody id="expansionCoachTable"></tbody></table>
+            </div>
+            <p class="coach-tech-source">Historical sources: <a href="https://vertizesports.com/blog/wnba-expansion-teams-first-season">First-year expansion records</a> · <a href="https://www.basketball-reference.com/wnba/years/1999_standings.html">1999</a> · <a href="https://www.basketball-reference.com/wnba/years/2000_standings.html">2000</a> · <a href="https://www.basketball-reference.com/wnba/years/2001_standings.html">2001</a> · <a href="https://www.basketball-reference.com/wnba/years/2007_standings.html">2007</a> · <a href="https://www.basketball-reference.com/wnba/years/2009_standings.html">2009</a> · <a href="https://www.wnba.com/standings">2026 standings</a>.</p>
+          </section>
           <section class="coach-tech-card" aria-labelledby="coach-tech-title">
             <h3 id="coach-tech-title">2026 coaching-staff technicals</h3>
             <p>Technical fouls charged to coaching staffs, listed by each team's head coach. Counts include assistants, so they should not be read as head-coach-only totals.</p>
@@ -98,7 +111,7 @@
             <p class="coach-tech-source">Source: <a href="https://hoopsjunkie.io/wnba/stats/2026/teams/coaching/technicals" target="_blank" rel="noopener">Hoops Junkie 2026 coaching technicals ↗</a></p>
           </section>
           <div class="coach-dashboard-sources">
-            <p>Career regular-season totals include games through 2026. Career playoff totals include completed 2026 WNBA Finals through Oct. 31, 2026. Career W Grade uses eligible WNBA history through 2025; limited samples are provisional and no prior WNBA record is NR. The 2026 season and playoff results are scored in 2026 Form. Lynne Roberts’ line remains for her completed 2026 season; Los Angeles has since announced a vacancy.</p>
+            <p>Career regular-season totals include games through 2026. Career playoff totals include completed 2026 WNBA Finals through Oct. 31, 2026. Career W Grade includes completed WNBA history through 2026; limited samples are provisional. The 2026 Form score separately evaluates current-season performance. Lynne Roberts’ line remains for her completed 2026 season; Los Angeles has since announced a vacancy.</p>
             <a href="https://www.wnba.com/standings" target="_blank" rel="noopener">Official 2026 standings ↗</a>
             <a href="https://www.wnba.com/playoffs/2026" target="_blank" rel="noopener">Official 2026 playoff bracket ↗</a>
             <a href="https://www.basketball-reference.com/wnba/years/2025_standings.html" target="_blank" rel="noopener">2025 standings ↗</a>
@@ -132,9 +145,9 @@
     </section>
   </main>
   <script src="/site.js?v=20261031-comprehensive-search-v1"></script>
-  <script src="/coach-dashboard-data.js?v=20261101-nakase-finals-complete-v3"></script>
-  <script src="/coach-grades.js?v=20261013-unified-v2"></script>
-  <script src="/courtside-page.js?v=20261104-coach-score-details-v1"></script>
+  <script src="/coach-dashboard-data.js?v=20261204-coach-rating-v2"></script>
+  <script src="/coach-grades.js?v=20261204-coach-rating-v2"></script>
+  <script src="/courtside-page.js?v=20261204-coach-rating-v2"></script>
   <script src="/coach-photo-fix.js?v=20261012-coach-photos-locked-v5"></script>
   <script src="/coach-history-data.js?v=20261104-coach-history-v3"></script>
   <script src="/coach-history-dashboard.js?v=20261104-coach-history-v3"></script>

@@ -30,12 +30,20 @@ const calculateCoachScores=(item,pool=global.COURTSIDE_COACH_STATS||[])=>{
  const share=p.rg?Math.min(1,expansionGames/p.rg):0;
  const exp=expansionGames?history.reduce((s,h)=>s+h.percentile*h.games,0)/expansionGames:null;
  const adjusted=raw===null?null:exp===null?raw:raw*(1-share/2)+exp*share/2;
- const legacy=makeGrade([
- {label:'Career regular-season performance · through 2026',value:p.rr,direct:adjusted,valueText:pct(p.rr)+' · '+p.rg+' games'+(history.length?' · expansion-adjusted ('+history.map(h=>'Y'+h.age+' '+h.rank+'/'+h.count).join(', ')+')':''),weight:.45,enabled:p.rg>=44,missingReason:'Requires 44 WNBA games'},
- {label:'Career playoff win rate · through 2026',value:p.pr,values:peers.filter(x=>x.pg>=8).map(x=>x.pr),valueText:pct(p.pr)+' · '+p.pg+' games',weight:.25,enabled:p.pg>=8,missingReason:'Requires eight WNBA playoff games'},
- {label:'WNBA title conversion among Finals trips',value:p.conversion,values:peers.map(x=>x.conversion),valueText:pct(p.conversion),weight:.20,missingReason:'No Finals sample'},
- {label:'Time to first WNBA Finals',value:p.pace,values:peers.map(x=>x.pace),higher:false,valueText:Number.isFinite(p.pace)?'Season '+p.pace:'No Finals sample',weight:.10,missingReason:'No Finals sample'}
- ],p.rg>0&&(p.rg<88||p.pg<8));
+ // Career 2.1: fixed achievement weights; known nonachievement is not missing evidence.
+ const titleCount=(item.titles||[]).length,finalCount=(item.finalsYears||[]).length;
+ const playoffPeer=rankPercentile(p.pr,peers.filter(x=>x.pg>=8).map(x=>x.pr));
+ const playoffEvidence=p.pg===0?0:Math.min(1,p.pg/8);
+ const playoffScore=p.pg===0?0:playoffPeer===null?p.pr*playoffEvidence:playoffPeer*playoffEvidence;
+ const achievement=(count,steps)=>steps[Math.min(count,steps.length-1)];
+ const components=[
+ {label:'Career regular-season performance · expansion-adjusted where applicable',direct:adjusted,valueText:pct(p.rr)+' · '+p.rg+' games'+(history.length?' · expansion-adjusted ('+history.map(h=>'Y'+h.age+' '+h.rank+'/'+h.count).join(', ')+')':''),weight:.40},
+ {label:'Playoff performance · sample-adjusted',direct:playoffScore,valueText:p.pg?pct(p.pr)+' · '+p.pg+' playoff games · '+Math.round(playoffEvidence*100)+'% sample weight':'No playoff appearances',weight:.30},
+ {label:'WNBA championships as head coach',direct:achievement(titleCount,[0,.55,.8,.95,1]),valueText:titleCount+' title'+(titleCount===1?'':'s'),weight:.20},
+ {label:'WNBA Finals appearances as head coach',direct:achievement(finalCount,[0,.5,.75,.9,1]),valueText:finalCount+' Finals appearance'+(finalCount===1?'':'s'),weight:.10}
+ ];
+ const eligible=p.rg>=44&&adjusted!==null;
+ const legacy=eligible?makeGrade(components,p.rg<88||p.pg<8):{total:null,letter:'NR',provisional:false,points:components.map(x=>({...x,percentile:null,missingReason:'Requires at least 44 regular-season games'}))};
  legacy.sampleGames=p.rg;legacy.playoffSampleGames=p.pg;
  const f=current(item),fps=pool.map(current),h=history.find(x=>x.year===2026),league=rankPercentile(f.rr,fps.map(x=>x.rr));
  const ballot=global.WKTW_COTY_BALLOTS?.[2026],votes=ballot?(ballot.votes[item.name]||0):null;

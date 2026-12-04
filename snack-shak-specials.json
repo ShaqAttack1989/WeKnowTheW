@@ -1076,9 +1076,9 @@
       "seriesLabel": "FOOD FOR THOUGHT",
       "title": "The Best Coaches in the W: Legends, Legacy & the 2026 Finals",
       "published": "2026-10-11",
-      "week": "Coaching legacies · 2026 WNBA Finals snapshot",
+      "week": "Coaching legacies · completed 2026 Finals · Rating 2.0",
       "dashboardUrl": "/best-womens-basketball-coaches.html",
-      "dek": "Searchable WNBA and women’s college coaching scoreboards, a Finals matchup between Karl Smesko and Natalie Nakase, and a fair answer to whether Smesko was robbed.",
+      "dek": "Searchable WNBA and college coaching scoreboards, completed Finals records for Karl Smesko and Natalie Nakase, and a context-aware look at the Coach of the Year debate.",
       "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1642743.png",
       "storyImage": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1642743.png",
       "imageAlt": "Official WNBA headshot of Atlanta Dream head coach Karl Smesko",
@@ -1104,7 +1104,9 @@
         {
           "title": "Two Finals coaches, two paths",
           "paragraphs": [
-            "Karl Smesko brings 26 college seasons and an unbeaten 5–0 2026 playoff run to Atlanta’s first Finals appearance. Natalie Nakase was the 2025 Coach of the Year after guiding an expansion team to a 23–21 record and an inaugural playoff berth; Golden State is back in the Finals after a 32–12 regular season."
+            "Originally published October 11 before the Finals; updated December 4 after the championship and Coach Rating 2.0 revision. Karl Smesko brought an unbeaten 5–0 playoff run into the Finals and finished the 2026 postseason 8–4. His career playoff record is 9–6.",
+            "Natalie Nakase led Golden State to a championship in its second season, finishing 9–4 in the 2026 playoffs and 9–6 in her career playoffs. Her inaugural 23–21 record ranks second among 13 expansion franchises, and her 32–12 second season ranks first among 11 completed second seasons.",
+            "The revised career grades are Nakase 90 (A) and Smesko 85 (B+); their 2026 Form scores are 95 (A+) and 87 (A−), respectively. These grades use the same current-coach comparison as the Coaches Hub, separate from the selected historical WNBA and college boards."
           ]
         },
         {
@@ -1142,8 +1144,17 @@
         {
           "label": "NCAA championship history",
           "url": "https://www.ncaa.com/history/basketball-women/d1"
+        },
+        {
+          "label": "Completed 2026 WNBA playoff bracket",
+          "url": "https://www.wnba.com/playoffs/2026"
+        },
+        {
+          "label": "WKTW Coach Rating 2.0 and expansion benchmarks",
+          "url": "https://www.weknowthew.com/coaches.html#expansion-coaching"
         }
-      ]
+      ],
+      "updated": "2026-12-04"
     },
     {
       "slug": "drafted-to-dominate-overlooked-to-overdeliver",

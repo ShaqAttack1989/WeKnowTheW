@@ -10,7 +10,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 17
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Richie Adubato",
@@ -27,7 +36,20 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 134,
+      "losses": 116
+    },
+    "careerPlayoffs": {
+      "wins": 14,
+      "losses": 15
+    },
+    "finalsYears": [
+      1999,
+      2000,
+      2002
+    ]
   },
   {
     "name": "Brian Agler",
@@ -57,7 +79,20 @@ window.WNBA_COACH_HISTORY = [
       2010,
       2016
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 287,
+      "losses": 258
+    },
+    "careerPlayoffs": {
+      "wins": 24,
+      "losses": 19
+    },
+    "finalsYears": [
+      2010,
+      2016,
+      2017
+    ]
   },
   {
     "name": "Sonny Allen",
@@ -69,7 +104,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 46,
+      "losses": 30
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Henry Bibby",
@@ -81,7 +125,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 13,
+      "losses": 15
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Nikki Blue",
@@ -93,7 +146,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 7,
+      "losses": 21
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Muggsy Bogues",
@@ -105,7 +167,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 14,
+      "losses": 30
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Jenny Boucek",
@@ -122,7 +193,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 76,
+      "losses": 99
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 5
+    },
+    "finalsYears": []
   },
   {
     "name": "Sandy Brondello",
@@ -152,7 +232,21 @@ window.WNBA_COACH_HISTORY = [
       2014,
       2024
     ],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 282,
+      "losses": 214
+    },
+    "careerPlayoffs": {
+      "wins": 40,
+      "losses": 32
+    },
+    "finalsYears": [
+      2014,
+      2021,
+      2023,
+      2024
+    ]
   },
   {
     "name": "Dee Brown",
@@ -169,7 +263,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 22,
+      "losses": 34
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Joe Bryant",
@@ -186,7 +289,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 40,
+      "losses": 24
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 5
+    },
+    "finalsYears": []
   },
   {
     "name": "Van Chancellor",
@@ -203,7 +315,26 @@ window.WNBA_COACH_HISTORY = [
       1999,
       2000
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 211,
+      "losses": 111
+    },
+    "careerPlayoffs": {
+      "wins": 20,
+      "losses": 14
+    },
+    "finalsYears": [
+      1997,
+      1998,
+      1999,
+      2000
+    ],
+    "photo": {
+      "image": "https://cdn.wnba.com/league/2017/09/1997COY.jpg",
+      "sourceUrl": "https://www.wnba.com/awards1997",
+      "creator": "WNBA archive"
+    }
   },
   {
     "name": "Pokey Chatman",
@@ -220,7 +351,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 134,
+      "losses": 172
+    },
+    "careerPlayoffs": {
+      "wins": 7,
+      "losses": 12
+    },
+    "finalsYears": [
+      2014
+    ]
   },
   {
     "name": "Nicki Collen",
@@ -232,7 +374,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 38,
+      "losses": 52
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Cynthia Cooper",
@@ -244,7 +395,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 19,
+      "losses": 23
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Michael Cooper",
@@ -269,7 +429,20 @@ window.WNBA_COACH_HISTORY = [
       2001,
       2002
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 230,
+      "losses": 158
+    },
+    "careerPlayoffs": {
+      "wins": 27,
+      "losses": 16
+    },
+    "finalsYears": [
+      2001,
+      2002,
+      2003
+    ]
   },
   {
     "name": "Dave Cowens",
@@ -281,7 +454,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 5,
+      "losses": 29
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Pat Coyle",
@@ -293,7 +475,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 81,
+      "losses": 90
+    },
+    "careerPlayoffs": {
+      "wins": 6,
+      "losses": 10
+    },
+    "finalsYears": []
   },
   {
     "name": "Shell Dailey",
@@ -305,7 +496,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 9,
+      "losses": 13
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Nancy Darsch",
@@ -322,7 +522,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 56,
+      "losses": 54
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 1
+    },
+    "finalsYears": [
+      1997
+    ]
   },
   {
     "name": "Anne Donovan",
@@ -356,7 +567,19 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2004
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 205,
+      "losses": 214
+    },
+    "careerPlayoffs": {
+      "wins": 14,
+      "losses": 17
+    },
+    "finalsYears": [
+      2001,
+      2004
+    ]
   },
   {
     "name": "Lin Dunn",
@@ -375,7 +598,19 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2012
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 168,
+      "losses": 166
+    },
+    "careerPlayoffs": {
+      "wins": 23,
+      "losses": 20
+    },
+    "finalsYears": [
+      2009,
+      2012
+    ]
   },
   {
     "name": "T. R. Dunn",
@@ -387,7 +622,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 8,
+      "losses": 24
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Teresa Edwards",
@@ -399,7 +643,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 2,
+      "losses": 21
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Derek Fisher",
@@ -411,7 +664,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 54,
+      "losses": 46
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 4
+    },
+    "finalsYears": []
   },
   {
     "name": "Nell Fortner",
@@ -423,7 +685,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 42,
+      "losses": 56
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Corey Gaines",
@@ -437,7 +708,18 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2009
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 90,
+      "losses": 101
+    },
+    "careerPlayoffs": {
+      "wins": 11,
+      "losses": 9
+    },
+    "finalsYears": [
+      2009
+    ]
   },
   {
     "name": "Jennifer Gillom",
@@ -454,7 +736,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 31,
+      "losses": 47
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Carrie Graf",
@@ -466,7 +757,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 33,
+      "losses": 35
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Becky Hammon",
@@ -482,7 +782,20 @@ window.WNBA_COACH_HISTORY = [
       2023,
       2025
     ],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 148,
+      "losses": 56
+    },
+    "careerPlayoffs": {
+      "wins": 30,
+      "losses": 13
+    },
+    "finalsYears": [
+      2022,
+      2023,
+      2025
+    ]
   },
   {
     "name": "Linda Hargrove",
@@ -494,7 +807,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 37,
+      "losses": 59
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Candi Harvey",
@@ -511,7 +833,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 40,
+      "losses": 33
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 5
+    },
+    "finalsYears": []
   },
   {
     "name": "Linda Hill-MacDonald",
@@ -523,7 +854,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 42,
+      "losses": 48
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Walt Hopkins",
@@ -535,7 +875,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 14,
+      "losses": 40
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 1
+    },
+    "finalsYears": []
   },
   {
     "name": "Dan Hughes",
@@ -574,7 +923,19 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2018
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 286,
+      "losses": 312
+    },
+    "careerPlayoffs": {
+      "wins": 22,
+      "losses": 28
+    },
+    "finalsYears": [
+      2008,
+      2018
+    ]
   },
   {
     "name": "Carolyn Jenkins",
@@ -586,7 +947,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 2,
+      "losses": 9
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Sydney Johnson",
@@ -598,7 +968,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 44,
+      "losses": 44
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Vickie Johnson",
@@ -615,7 +994,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 40,
+      "losses": 62
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Jessie Kenlaw",
@@ -627,7 +1015,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 2,
+      "losses": 10
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Steven Key",
@@ -639,7 +1036,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 42,
+      "losses": 60
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Gary Kloppenburg",
@@ -663,7 +1069,18 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2020
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 43,
+      "losses": 55
+    },
+    "careerPlayoffs": {
+      "wins": 6,
+      "losses": 1
+    },
+    "finalsYears": [
+      2020
+    ]
   },
   {
     "name": "Carlos Knox",
@@ -675,7 +1092,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 3,
+      "losses": 24
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Chris Koclanes",
@@ -687,7 +1113,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 10,
+      "losses": 34
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Trudi Lacey",
@@ -704,7 +1139,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 48,
+      "losses": 112
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Bill Laimbeer",
@@ -730,7 +1174,22 @@ window.WNBA_COACH_HISTORY = [
       2006,
       2008
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 306,
+      "losses": 215
+    },
+    "careerPlayoffs": {
+      "wins": 37,
+      "losses": 32
+    },
+    "finalsYears": [
+      2003,
+      2006,
+      2007,
+      2008,
+      2020
+    ]
   },
   {
     "name": "Frank Layden",
@@ -742,7 +1201,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 4,
+      "losses": 11
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Jim Lewis",
@@ -754,7 +1222,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 2,
+      "losses": 16
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Nancy Lieberman",
@@ -766,7 +1243,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 46,
+      "losses": 48
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 1
+    },
+    "finalsYears": []
   },
   {
     "name": "Tom Maher",
@@ -778,7 +1264,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 10,
+      "losses": 22
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Rick Mahorn",
@@ -790,7 +1285,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 14
+    },
+    "careerPlayoffs": {
+      "wins": 3,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Tyler Marsh",
@@ -802,7 +1306,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 26,
+      "losses": 62
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Suzie McConnell-Serio",
@@ -814,7 +1327,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 58,
+      "losses": 67
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 4
+    },
+    "finalsYears": []
   },
   {
     "name": "Maura McHugh",
@@ -826,7 +1348,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 35,
+      "losses": 35
+    },
+    "careerPlayoffs": {
+      "wins": 3,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Taj McWilliams-Franklin",
@@ -838,7 +1369,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 1,
+      "losses": 2
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 1
+    },
+    "finalsYears": []
   },
   {
     "name": "Marynell Meadors",
@@ -855,7 +1395,19 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 111,
+      "losses": 119
+    },
+    "careerPlayoffs": {
+      "wins": 8,
+      "losses": 12
+    },
+    "finalsYears": [
+      2010,
+      2011
+    ]
   },
   {
     "name": "Rachid Meziane",
@@ -867,7 +1419,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 22,
+      "losses": 66
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Cheryl Miller",
@@ -879,7 +1440,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 70,
+      "losses": 52
+    },
+    "careerPlayoffs": {
+      "wins": 3,
+      "losses": 6
+    },
+    "finalsYears": [
+      1998
+    ]
   },
   {
     "name": "Curt Miller",
@@ -896,7 +1468,19 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 165,
+      "losses": 141
+    },
+    "careerPlayoffs": {
+      "wins": 16,
+      "losses": 17
+    },
+    "finalsYears": [
+      2019,
+      2022
+    ]
   },
   {
     "name": "Mary Murphy",
@@ -908,7 +1492,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 5,
+      "losses": 10
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Natalie Nakase",
@@ -922,7 +1515,18 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2026
     ],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 55,
+      "losses": 33
+    },
+    "careerPlayoffs": {
+      "wins": 9,
+      "losses": 6
+    },
+    "finalsYears": [
+      2026
+    ]
   },
   {
     "name": "Vanessa Nygaard",
@@ -934,7 +1538,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 31
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Bo Overton",
@@ -946,7 +1559,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 14,
+      "losses": 20
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Cathy Parson",
@@ -958,7 +1580,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 1,
+      "losses": 11
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Carolyn Peck",
@@ -970,7 +1601,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 44,
+      "losses": 52
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Russ Pennell",
@@ -982,7 +1622,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 9,
+      "losses": 4
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Mike Petersen",
@@ -994,7 +1643,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 6,
+      "losses": 13
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Julie Plank",
@@ -1006,7 +1664,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 38,
+      "losses": 30
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 4
+    },
+    "finalsYears": []
   },
   {
     "name": "Noelle Quinn",
@@ -1018,7 +1685,21 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 97,
+      "losses": 89
+    },
+    "careerPlayoffs": {
+      "wins": 4,
+      "losses": 8
+    },
+    "finalsYears": [],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/201049.png",
+      "sourceUrl": "https://www.wnba.com/player/201049/noelle-quinn",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Cheryl Reeve",
@@ -1035,7 +1716,24 @@ window.WNBA_COACH_HISTORY = [
       2015,
       2017
     ],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 397,
+      "losses": 201
+    },
+    "careerPlayoffs": {
+      "wins": 52,
+      "losses": 33
+    },
+    "finalsYears": [
+      2011,
+      2012,
+      2013,
+      2015,
+      2016,
+      2017,
+      2024
+    ]
   },
   {
     "name": "Nolan Richardson",
@@ -1047,7 +1745,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 7,
+      "losses": 38
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Lynne Roberts",
@@ -1059,7 +1766,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 37,
+      "losses": 51
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Tree Rollins",
@@ -1071,7 +1787,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 24,
+      "losses": 28
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Carol Ross",
@@ -1083,7 +1808,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 58,
+      "losses": 32
+    },
+    "careerPlayoffs": {
+      "wins": 3,
+      "losses": 4
+    },
+    "finalsYears": []
   },
   {
     "name": "Ron Rothstein",
@@ -1095,7 +1829,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 48,
+      "losses": 48
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Julie Rousseau",
@@ -1107,7 +1850,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 20
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Alex Sarama",
@@ -1119,7 +1871,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 27
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Christie Sides",
@@ -1131,7 +1892,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 33,
+      "losses": 47
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Linda Sharp",
@@ -1148,7 +1918,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 9,
+      "losses": 24
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "John Shumate",
@@ -1160,7 +1939,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 8,
+      "losses": 26
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Karl Smesko",
@@ -1172,7 +1960,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 60,
+      "losses": 28
+    },
+    "careerPlayoffs": {
+      "wins": 9,
+      "losses": 6
+    },
+    "finalsYears": [
+      2026
+    ]
   },
   {
     "name": "Katie Smith",
@@ -1184,7 +1983,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 51
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Marianne Stanley",
@@ -1201,7 +2009,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 40,
+      "losses": 89
+    },
+    "careerPlayoffs": {
+      "wins": 3,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Amber Stocks",
@@ -1213,7 +2030,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 25,
+      "losses": 43
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Darius Taylor",
@@ -1225,7 +2051,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 2,
+      "losses": 11
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Denise Taylor",
@@ -1237,7 +2072,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 13,
+      "losses": 34
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Karleen Thompson",
@@ -1254,7 +2098,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 41,
+      "losses": 41
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Eric Thibault",
@@ -1266,7 +2119,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 33,
+      "losses": 47
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Mike Thibault",
@@ -1285,7 +2147,26 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2019
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 379,
+      "losses": 289
+    },
+    "careerPlayoffs": {
+      "wins": 34,
+      "losses": 38
+    },
+    "finalsYears": [
+      2004,
+      2005,
+      2018,
+      2019
+    ],
+    "photo": {
+      "image": "https://www.usab.com/imgproxy/jZ5cF6OtyAiNVBsqFSdeH2YoVZGqeCD-fMpwJtdP3rA/rs%3Afit%3A3000%3A0%3A0/g%3Ace/q%3A90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3VzYWItY29tLXByb2QvdXBsb2FkLzIwMjQvMDcvMjIvNTZiMmExMDMtOThkZi00NGNmLWE5MjktYTI4YWE5MWIxZWQxLnBuZw.png",
+      "sourceUrl": "https://www.usab.com/staff-members/mike-thibault",
+      "creator": "USA Basketball"
+    }
   },
   {
     "name": "Nate Tibbetts",
@@ -1297,7 +2178,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 62,
+      "losses": 66
+    },
+    "careerPlayoffs": {
+      "wins": 5,
+      "losses": 8
+    },
+    "finalsYears": [
+      2025
+    ]
   },
   {
     "name": "Penny Toler",
@@ -1309,7 +2201,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 6,
+      "losses": 6
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Latricia Trammell",
@@ -1321,7 +2222,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 31,
+      "losses": 49
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Heidi VanDerveer",
@@ -1338,7 +2248,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 17,
+      "losses": 39
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Emre Vatansever",
@@ -1350,7 +2269,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 11,
+      "losses": 13
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "James Wade",
@@ -1364,7 +2292,18 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2021
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 81,
+      "losses": 59
+    },
+    "careerPlayoffs": {
+      "wins": 13,
+      "losses": 8
+    },
+    "finalsYears": [
+      2021
+    ]
   },
   {
     "name": "Darrell Walker",
@@ -1376,7 +2315,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 5,
+      "losses": 7
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Teresa Weatherspoon",
@@ -1388,7 +2336,21 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 13,
+      "losses": 27
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": [],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/100101.png",
+      "sourceUrl": "https://www.wnba.com/player/100101/teresa-weatherspoon",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Paul Westhead",
@@ -1402,7 +2364,18 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2007
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 41,
+      "losses": 27
+    },
+    "careerPlayoffs": {
+      "wins": 7,
+      "losses": 2
+    },
+    "finalsYears": [
+      2007
+    ]
   },
   {
     "name": "John Whisenant",
@@ -1426,7 +2399,19 @@ window.WNBA_COACH_HISTORY = [
     "titles": [
       2005
     ],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 119,
+      "losses": 88
+    },
+    "careerPlayoffs": {
+      "wins": 20,
+      "losses": 14
+    },
+    "finalsYears": [
+      2005,
+      2006
+    ]
   },
   {
     "name": "Stephanie White",
@@ -1448,7 +2433,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 144,
+      "losses": 92
+    },
+    "careerPlayoffs": {
+      "wins": 18,
+      "losses": 19
+    },
+    "finalsYears": [
+      2015
+    ]
   },
   {
     "name": "Fred Williams",
@@ -1480,7 +2476,18 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 139,
+      "losses": 169
+    },
+    "careerPlayoffs": {
+      "wins": 5,
+      "losses": 9
+    },
+    "finalsYears": [
+      2013
+    ]
   },
   {
     "name": "Greg Williams",
@@ -1492,7 +2499,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 10,
+      "losses": 32
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Brian Winters",
@@ -1504,7 +2520,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 78,
+      "losses": 58
+    },
+    "careerPlayoffs": {
+      "wins": 5,
+      "losses": 7
+    },
+    "finalsYears": []
   },
   {
     "name": "Orlando Woolridge",
@@ -1516,7 +2541,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 25,
+      "losses": 17
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Tanisha Wright",
@@ -1528,7 +2562,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 48,
+      "losses": 68
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 4
+    },
+    "finalsYears": []
   },
   {
     "name": "Don Zierden",
@@ -1540,7 +2583,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 26,
+      "losses": 42
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   },
   {
     "name": "Chris DeMarco",
@@ -1552,7 +2604,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": false
+    "current": false,
+    "careerRegular": {
+      "wins": 26,
+      "losses": 18
+    },
+    "careerPlayoffs": {
+      "wins": 2,
+      "losses": 3
+    },
+    "finalsYears": []
   },
   {
     "name": "Jose Fernandez",
@@ -1564,7 +2625,16 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 27,
+      "losses": 17
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
   },
   {
     "name": "Sonia Raman",
@@ -1576,7 +2646,58 @@ window.WNBA_COACH_HISTORY = [
       }
     ],
     "titles": [],
-    "current": true
+    "current": true,
+    "careerRegular": {
+      "wins": 8,
+      "losses": 36
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
+  },
+  {
+    "name": "Ryan Weisenberg",
+    "stints": [
+      {
+        "team": "Los Angeles Sparks",
+        "start": 2004,
+        "end": 2004
+      }
+    ],
+    "titles": [],
+    "current": false,
+    "careerRegular": {
+      "wins": 11,
+      "losses": 3
+    },
+    "careerPlayoffs": {
+      "wins": 1,
+      "losses": 2
+    },
+    "finalsYears": []
+  },
+  {
+    "name": "Vonn Read",
+    "stints": [
+      {
+        "team": "San Antonio Silver Stars",
+        "start": 2004,
+        "end": 2004
+      }
+    ],
+    "titles": [],
+    "current": false,
+    "careerRegular": {
+      "wins": 3,
+      "losses": 7
+    },
+    "careerPlayoffs": {
+      "wins": 0,
+      "losses": 0
+    },
+    "finalsYears": []
   }
 ];
 window.WNBA_COACH_HISTORY_AS_OF = "2026-11-04";

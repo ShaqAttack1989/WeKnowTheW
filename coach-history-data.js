@@ -246,7 +246,12 @@ window.WNBA_COACH_HISTORY = [
       2021,
       2023,
       2024
-    ]
+    ],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/101168.png",
+      "sourceUrl": "https://tempo.wnba.com/roster",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Dee Brown",
@@ -579,7 +584,12 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2001,
       2004
-    ]
+    ],
+    "photo": {
+      "image": "https://edurank.org/assets/img/alumni/anne-donovan.jpg",
+      "sourceUrl": "https://edurank.org/uni/old-dominion-university/alumni/",
+      "creator": "EduRank / archival portrait"
+    }
   },
   {
     "name": "Lin Dunn",
@@ -795,7 +805,13 @@ window.WNBA_COACH_HISTORY = [
       2022,
       2023,
       2025
-    ]
+    ],
+    "photo": {
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/240529_Lynx_Aces_JohnMc039_%28cropped%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:240529_Lynx_Aces_JohnMc039_(cropped).jpg",
+      "creator": "John Mac",
+      "license": "CC BY-SA 2.0"
+    }
   },
   {
     "name": "Linda Hargrove",
@@ -1189,7 +1205,12 @@ window.WNBA_COACH_HISTORY = [
       2007,
       2008,
       2020
-    ]
+    ],
+    "photo": {
+      "image": "https://cdn.nba.com/teams/legacy/www.nba.com/pistons/sites/pistons/files/88195012_master.jpg",
+      "sourceUrl": "https://www.nba.com/pistons/gallery/bill-laimbeer-photos",
+      "creator": "Detroit Pistons / NBA"
+    }
   },
   {
     "name": "Frank Layden",
@@ -1526,7 +1547,12 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2026
-    ]
+    ],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/201089.png",
+      "sourceUrl": "https://valkyries.wnba.com/",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Vanessa Nygaard",
@@ -1971,7 +1997,12 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2026
-    ]
+    ],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1642743.png",
+      "sourceUrl": "https://dream.wnba.com/karl-smesko",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Katie Smith",
@@ -2444,7 +2475,13 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2015
-    ]
+    ],
+    "photo": {
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Stephanie_White_2024_%28cropped%29.jpg/500px-Stephanie_White_2024_%28cropped%29.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephanie_White_2024_(cropped).jpg",
+      "creator": "John Mac",
+      "license": "CC BY-SA 2.0"
+    }
   },
   {
     "name": "Fred Williams",
@@ -2613,7 +2650,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "photo": {
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1627666.png",
+      "sourceUrl": "https://liberty.wnba.com/roster",
+      "creator": "WNBA"
+    }
   },
   {
     "name": "Jose Fernandez",

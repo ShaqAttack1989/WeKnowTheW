@@ -1879,19 +1879,19 @@
       "storyImageCaption": "Sandy Brondello’s official Toronto Tempo headshot. Photo: Toronto Tempo / WNBA.",
       "storyImageSourceUrl": "https://tempo.wnba.com/roster",
       "storyLead": [
-        "Rating update · December 4, 2026: This feature now uses WKTW Coach Rating 2.1 and the completed 2026 season. The original November 3 reporting and replacement-fit analysis are preserved. The revised grades assess each coach’s WNBA career and season context, not the merits of an individual personnel decision.",
+        "Rating update · December 4, 2026: This feature now uses WKTW Coach Rating 3.0 and the completed 2026 season. The original November 3 reporting and replacement-fit analysis are preserved. The revised grades assess each coach’s WNBA career and season context, not the merits of an individual personnel decision.",
         "On September 23, 2025, the Liberty announced Sandy Brondello’s contract would not be renewed for the following season. That came one year after she led New York to its first WNBA championship, and after a first-round loss to Phoenix. Now, ESPN reports Chris DeMarco will not be retained after one season. New York is moving toward its third head coach in three years.",
         "Both chapters deserve their full context. Brondello went 107–53 in New York and raised the trophy in 2024. DeMarco’s Liberty won the 2026 Commissioner’s Cup and upset the top-seeded Minnesota Lynx before Atlanta swept them in the semifinals. The question is whether New York has found a coaching problem or keeps asking a new coach to absorb the same roster and organizational pressure."
       ],
       "coachGradeBoard": {
         "eyebrow": "WE KNOW THE W · COACH GRADES",
         "title": "The exit grades and the next-hire board",
-        "intro": "Updated December 4: Rating 2.1 uses fixed career weights for regular-season performance, playoffs, championships and Finals appearances. The 2026 Form score remains context-aware; replacement-fit scores are separate editorial assessments.",
+        "intro": "Updated December 4: Rating 3.0 adds sustained career success, era-adjusted eligibility and official Coach of the Year recognition to the fixed career achievement components. 2026 Form and replacement-fit assessments remain separate.",
         "coaches": [
           {
             "name": "Sandy Brondello",
             "role": "NEW YORK · 2022–25 / TORONTO · 2026",
-            "grade": "80 · B",
+            "grade": "82 · B",
             "gradeLabel": "Career W Grade through 2026",
             "secondaryGrade": "2026 Form: 63 · D",
             "note": "Her Liberty tenure: 107–53, two Finals trips and the 2024 championship. Toronto’s 11–33 inaugural season ranks ninth of 13 expansion franchises. Her 2026 Form includes that context and does not grade her New York exit.",
@@ -1905,7 +1905,7 @@
             "role": "NEW YORK · 2026",
             "grade": "77 · B−",
             "gradeLabel": "2026 Form",
-            "secondaryGrade": "Career W Grade: 66 · D+ · provisional",
+            "secondaryGrade": "Career W Grade: 64 · D+ · provisional",
             "note": "He went 26–18, won the Commissioner’s Cup, reached the semifinals and finished 2–3 in the playoffs. His career grade is now available but remains provisional because of his one-season sample.",
             "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1627666.png",
             "imageAlt": "Official New York Liberty/WNBA headshot of Chris DeMarco.",
@@ -1949,7 +1949,7 @@
             "photoSourceUrl": "https://www.wnba.com/news/nine-notable-women-on-nba-coaching-staffs"
           }
         ],
-        "method": "WKTW Coach Rating 2.1 compares the 15 current/recent WNBA coaches using fixed career weights (40% regular season, 30% playoff performance, 20% championships, 10% Finals appearances). Verified expansion seasons retain context adjustments. A small playoff sample reduces the playoff component rather than shifting its weight to regular-season wins. DeMarco’s limited career sample is provisional. Candidate-fit grades remain separate editorial assessments of readiness, WNBA fluency, roster fit and likely availability."
+        "method": "Rating 3.0 uses the 15 current/recent coaches as a peer pool and fixed career weights: regular season 30%, playoffs 25%, titles 20%, Finals 10%, sustained success 10% and official Coach of the Year 5%. Expansion and sample adjustments remain. Candidate-fit grades are separate editorial assessments; DeMarco’s career sample is provisional."
       },
       "sections": [
         {
@@ -2058,7 +2058,7 @@
           "url": "https://goduke.com/sports/womens-basketball/roster/coaches/kara-lawson/5407"
         },
         {
-          "label": "WKTW Coach Rating 2.1 · current methodology and coach grades",
+          "label": "WKTW Coach Rating 3.0 · current methodology and coach grades",
           "url": "https://www.weknowthew.com/coaches.html#coach-dashboard"
         }
       ]

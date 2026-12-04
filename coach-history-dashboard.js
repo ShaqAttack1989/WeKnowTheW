@@ -20,24 +20,12 @@
   const $=id=>document.getElementById(id);
   const esc=value=>String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/'/g,"&#39;");
   const yearEnd=stint=>stint.end??2026;
-  const coachedYears=coach=>{const years=new Set();coach.stints.forEach(s=>{for(let y=s.start;y<=yearEnd(s);y++)years.add(y)});return years.size};
+  const coachedYears=coach=>(coach.coachingYears||[]).length;
   const rangeText=stint=>stint.end===null?stint.start+"–present":stint.start===stint.end?String(stint.start):stint.start+"–"+stint.end;
   const initials=name=>name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase();
   // Fixed all-history comparison pool. The separate 2026 leaderboard retains its own pool.
   const currentStats=typeof COURTSIDE_COACH_STATS!=="undefined"?COURTSIDE_COACH_STATS:[];
-  const fullExpansion=(window.WKTW_EXPANSION_HISTORY||[]);
-  const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const historicalPool=data.filter(coach=>coach.careerRegular).map(coach=>{
-    const current=currentStats.find(x=>normalized(x.name)===normalized(coach.name));
-    const years=[...new Set(coach.stints.flatMap(s=>Array.from({length:Math.max(0,yearEnd(s)-s.start+1)},(_,i)=>s.start+i)))].sort((a,b)=>a-b);
-    const first=(coach.finalsYears||[])[0];
-    const expansionSeasons=[];
-    for(const row of fullExpansion){
-      if(normalized(row.coach)===normalized(coach.name))expansionSeasons.push({year:row.year,age:1,wins:row.wins,losses:row.losses});
-      if(row.w2!=null&&normalized(row.secondCoach)===normalized(coach.name))expansionSeasons.push({year:row.year+1,age:2,wins:row.w2,losses:row.l2});
-    }
-    return {...coach,...(current?{careerRegular:current.careerRegular,careerPlayoffs:current.careerPlayoffs,titles:current.titles,finalsYears:current.finalsYears}:{}),expansionSeasons, seasonsToFirstFinal: current?.seasonsToFirstFinal??(first&&years.includes(first)?years.indexOf(first)+1:null)};
-  });
+  const historicalPool=window.WKNBCoachGrades.historicalCoachPool(data,currentStats);
   const grades=new Map(historicalPool.map(coach=>[coach.name,window.WKNBCoachGrades.calculateCoachScores(coach,historicalPool).legacy]));
   const record=r=>r?r.wins+"–"+r.losses:"—";
   const winPct=r=>r&&r.wins+r.losses?((r.wins/(r.wins+r.losses))*100).toFixed(1)+"%":"—";

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/courtside-culture.css?v=20261104-text-containment-v1">
-  <link rel="stylesheet" href="/coach-history.css?v=20261104-coach-history-v3">
+  <link rel="stylesheet" href="/coach-history.css?v=20261204-historical-grades-v1">
 </head>
 <body class="section-page culture-page" data-culture-page="coaches">
   <header class="subhero">
@@ -121,18 +121,18 @@
         </section>
         <div class="culture-grid" id="cultureGrid"></div>
         <section class="coach-history-dashboard" id="coach-history-dashboard" aria-labelledby="coach-history-title">
-          <div class="coach-history-heading"><div><p class="eyebrow">WNBA COACHING HISTORY · 1997–2026</p><h2 id="coach-history-title">Thirty seasons. Every head-coach chapter.</h2><p>Search the league's head-coaching history by coach, franchise, era, or current status. Franchise moves and retired team names stay attached to the seasons they represent.</p></div></div>
+          <div class="coach-history-heading"><div><p class="eyebrow">WNBA COACHING HISTORY · 1997–2026</p><h2 id="coach-history-title">Thirty seasons. Every head-coach chapter.</h2><p>Search the league's head-coaching history by coach, franchise, era, or current status. Every available career record is shown alongside an all-time WKTW Career Grade, with expandable team history and scoring details.</p></div></div>
           <div class="coach-history-kpis" id="coachHistoryKpis" aria-label="Coach history summary"></div>
           <div class="coach-history-controls">
             <div class="coach-history-control"><label for="coachHistorySearch">Find a coach, team, or year</label><input id="coachHistorySearch" type="search" placeholder="Try Becky Hammon, Detroit Shock, or 2017" autocomplete="off"></div>
             <div class="coach-history-control"><label for="coachHistoryTeam">Franchise</label><select id="coachHistoryTeam"><option value="">All teams and franchises</option></select></div>
             <div class="coach-history-control"><label for="coachHistoryStatus">Coach status</label><select id="coachHistoryStatus"><option value="all">All coaches</option><option value="current">In place for 2027</option><option value="former">Past head coaches</option><option value="2026">Coached in 2026</option><option value="champions">Won a WNBA title</option></select></div>
             <div class="coach-history-control"><label for="coachHistoryEra">Era</label><select id="coachHistoryEra"><option value="all">All 30 seasons</option><option value="nineties">1997–1999</option><option value="twoThousands">2000–2009</option><option value="twentyTens">2010–2019</option><option value="twentyTwenties">2020–2026</option></select></div>
-            <div class="coach-history-control"><label for="coachHistorySort">Sort by</label><select id="coachHistorySort"><option value="name">Coach name</option><option value="titles">WNBA titles</option><option value="seasons">Seasons coached</option></select></div>
+            <div class="coach-history-control"><label for="coachHistorySort">Sort by</label><select id="coachHistorySort"><option value="name">Coach name</option><option value="grade">WKTW all-time career grade</option><option value="titles">WNBA titles</option><option value="seasons">Seasons coached</option></select></div>
           </div>
           <p class="coach-history-count" id="coachHistoryCount" role="status" aria-live="polite"></p>
           <div class="coach-history-grid" id="coachHistoryGrid" aria-label="WNBA head coaches from 1997 through 2026"></div>
-          <p class="coach-history-source-note">Historical coach names, team stops, and tenure years are based on the <a href="https://en.wikipedia.org/wiki/List_of_WNBA_head_coaches" target="_blank" rel="noopener">all-time WNBA head-coach index</a>; its record table is current through the 2025 season. Current roles are refreshed against the <a href="https://www.wnba.com/" target="_blank" rel="noopener">WNBA and team announcements</a> through Nov. 4, 2026. Championship years are cross-checked with the <a href="https://www.basketball-reference.com/wnba/coaches/" target="_blank" rel="noopener">Basketball-Reference WNBA Coach Index</a> and league history. Portraits are loaded only when the site can verify a real reusable image and provide its source credit; otherwise the card shows initials.</p>
+          <p class="coach-history-source-note"><strong>All-time WKTW Career Grade:</strong> Rating 2.0 career components (45% regular season, 25% playoff performance, 20% Finals conversion, 10% time to first Finals), evaluated against the historical directory rather than the 15-coach current-season pool. Verified expansion records contribute the same context adjustment. At least 44 regular-season games are needed for the regular-season component, and at least eight playoff games for playoff scoring; short samples are provisional and unavailable components are excluded. Current-coach grades above use a different peer pool and are not directly interchangeable. <a href="https://wnba.acrossthetimeline.com/coaches/" target="_blank" rel="noopener">Career records through 2026</a> · <a href="https://en.wikipedia.org/wiki/WNBA_Finals" target="_blank" rel="noopener">Finals head coaches</a>. Historical coach names, team stops, and tenure years are based on the <a href="https://en.wikipedia.org/wiki/List_of_WNBA_head_coaches" target="_blank" rel="noopener">all-time WNBA head-coach index</a>; its record table is current through the 2025 season. Current roles are refreshed against the <a href="https://www.wnba.com/" target="_blank" rel="noopener">WNBA and team announcements</a> through Nov. 4, 2026. Championship years are cross-checked with the <a href="https://www.basketball-reference.com/wnba/coaches/" target="_blank" rel="noopener">Basketball-Reference WNBA Coach Index</a> and league history. Portraits use source-linked official images where available, followed by reusable Wikimedia photographs; otherwise the card shows initials.</p>
         </section>
 
         <div class="source-banner"><p><strong>History without rollback:</strong> use the Basketball-Reference coach index for career records and official team pages for today’s bench.</p><a href="https://www.basketball-reference.com/wnba/coaches/" target="_blank" rel="noopener">Basketball-Reference coach index ↗</a></div>
@@ -149,7 +149,7 @@
   <script src="/coach-grades.js?v=20261204-coach-rating-v2"></script>
   <script src="/courtside-page.js?v=20261204-coach-rating-v2"></script>
   <script src="/coach-photo-fix.js?v=20261012-coach-photos-locked-v5"></script>
-  <script src="/coach-history-data.js?v=20261104-coach-history-v3"></script>
-  <script src="/coach-history-dashboard.js?v=20261104-coach-history-v3"></script>
+  <script src="/coach-history-data.js?v=20261204-historical-grades-v1"></script>
+  <script src="/coach-history-dashboard.js?v=20261204-historical-grades-v1"></script>
 </body>
 </html>

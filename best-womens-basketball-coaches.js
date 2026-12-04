@@ -62,7 +62,18 @@
     return games ? wins / games : 0;
   }
 
+  // Use the shared completed career record for coaches also tracked in the current directory.
   wnbaCoaches.forEach(function (coach) {
+    var current = COURTSIDE_COACH_STATS.find(function (item) { return item.name === coach.name; });
+    if (current) {
+      coach.wins = current.careerRegular.wins;
+      coach.losses = current.careerRegular.losses;
+      coach.playoffWins = current.careerPlayoffs.wins;
+      coach.playoffLosses = current.careerPlayoffs.losses;
+      coach.titles = current.titles.length;
+      coach.titleYears = current.titles.join(", ");
+      if (coach.name === "Sandy Brondello") coach.teams = "San Antonio Silver Stars · Phoenix Mercury · New York Liberty · Toronto Tempo";
+    }
     coach.regularPct = pct(coach.wins, coach.losses);
     coach.playoffPct = pct(coach.playoffWins, coach.playoffLosses);
     coach.rawScore = (coach.regularPct * 40) + (coach.playoffPct * 40) + (Math.min(coach.titles, 4) * 5);
@@ -251,7 +262,7 @@
       '<dl class="finalist-stats">' +
       '<div><dt>' + regularLabel + '</dt><dd>' + regular + '</dd></div>' +
       '<div><dt>' + playoffLabel + '</dt><dd>' + playoff + '</dd></div>' +
-      (seasonMode ? '<div><dt>Career regular season</dt><dd>' + record(coachRecord.careerRegular.wins, coachRecord.careerRegular.losses) + '</dd></div><div><dt>Career playoffs</dt><dd>' + record(coachRecord.careerPlayoffs.wins, coachRecord.careerPlayoffs.losses) + '</dd></div>' : '<div><dt>WNBA titles</dt><dd>' + coachRecord.titles.length + '</dd></div><div><dt>2026 playoff run</dt><dd>' + playoff + '</dd></div>') +
+      (seasonMode ? '<div><dt>Career regular season</dt><dd>' + record(coachRecord.careerRegular.wins, coachRecord.careerRegular.losses) + '</dd></div><div><dt>Career playoffs</dt><dd>' + record(coachRecord.careerPlayoffs.wins, coachRecord.careerPlayoffs.losses) + '</dd></div>' : '<div><dt>WNBA titles</dt><dd>' + coachRecord.titles.length + '</dd></div><div><dt>2026 playoff run</dt><dd>' + record(coachRecord.seasonPlayoffs2026.wins, coachRecord.seasonPlayoffs2026.losses) + '</dd></div>') +
       '</dl>' +
       '<p class="finalist-context">' + escapeHtml(coach.context) + '</p>' +
       '</div></article>';

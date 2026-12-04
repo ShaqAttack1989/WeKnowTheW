@@ -34,3 +34,23 @@
 @media(min-width:1000px){.coach-history-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:620px) and (max-width:999px){.coach-history-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:619px){.coach-history-grid{grid-template-columns:1fr}.coach-history-card{min-height:0}.coach-history-photo{height:220px;flex-basis:220px}.coach-history-card h3{min-height:0}}
+
+/* Current-coach tiles use the same generous grid rhythm as the historical directory. */
+body[data-culture-page="coaches"] #cultureGrid{gap:1.25rem;align-items:stretch;max-height:none;overflow:visible}
+body[data-culture-page="coaches"] #cultureGrid .culture-card{height:auto;min-width:0;min-height:0;overflow:hidden}
+body[data-culture-page="coaches"] #cultureGrid .culture-photo{height:220px;aspect-ratio:auto;flex:0 0 220px;background:color-mix(in srgb,var(--team) 12%,#f4f1f6)}
+body[data-culture-page="coaches"] #cultureGrid .culture-photo img{object-fit:contain;object-position:center}
+body[data-culture-page="coaches"] #cultureGrid .culture-card-body{padding:1.15rem;gap:.45rem;overflow:visible;max-height:none}
+body[data-culture-page="coaches"] #cultureGrid .culture-card h3{font-size:1.32rem;line-height:1.25;margin:0;min-height:1.5em}
+body[data-culture-page="coaches"] #cultureGrid .culture-card p{font-size:.93rem;line-height:1.5;margin:0}
+body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding:.8rem;margin:auto 0 .55rem;font-size:.83rem}
+body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-mini b{font-size:.75rem}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-mini strong{font-size:1.35rem}
+body[data-culture-page="coaches"] #cultureGrid .coach-rating-mini small{font-size:.74rem}
+body[data-culture-page="coaches"] #cultureGrid .coach-mini-dashboard button{font-size:.85rem;line-height:1.35;min-height:40px}
+body[data-culture-page="coaches"] #cultureGrid .culture-card-links{margin-top:0}
+.coach-history-card{min-height:600px}
+@media(min-width:1000px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:620px) and (max-width:999px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:619px){body[data-culture-page="coaches"] #cultureGrid{grid-template-columns:1fr}.coach-history-card{min-height:0}}

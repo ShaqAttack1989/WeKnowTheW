@@ -74,5 +74,17 @@ const calculateCoachScores=(item,pool=global.COURTSIDE_COACH_STATS||[])=>{
  ]);
  return {legacy,form,expansion:history};
 };
-global.WKNBCoachGrades={coachGradeLetter,peerGrade,calculateCoachScores,expansionInfo,seasonEquivalent};
+const historicalCoachPool=(history=global.WNBA_COACH_HISTORY||[],current=global.COURTSIDE_COACH_STATS||[])=>{
+ const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ return history.filter(x=>x.careerRegular).map(coach=>{
+  const active=current.find(x=>normalize(x.name)===normalize(coach.name));
+  const expansionSeasons=[];
+  for(const row of global.WKTW_EXPANSION_HISTORY||[]){
+   if(normalize(row.coach)===normalize(coach.name))expansionSeasons.push({year:row.year,age:1,wins:row.wins,losses:row.losses});
+   if(row.w2!=null&&normalize(row.secondCoach)===normalize(coach.name))expansionSeasons.push({year:row.year+1,age:2,wins:row.w2,losses:row.l2});
+  }
+  return {...coach,...(active?{careerRegular:active.careerRegular,careerPlayoffs:active.careerPlayoffs,titles:active.titles,finalsYears:active.finalsYears,coyYears:active.coyYears,coachingYears:active.coachingYears}:{}),expansionSeasons};
+ });
+};
+global.WKNBCoachGrades={coachGradeLetter,peerGrade,calculateCoachScores,expansionInfo,seasonEquivalent,historicalCoachPool};
 })(window);

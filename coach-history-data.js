@@ -19,7 +19,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004
+    ],
+    "coyYears": []
   },
   {
     "name": "Richie Adubato",
@@ -49,7 +53,19 @@ window.WNBA_COACH_HISTORY = [
       1999,
       2000,
       2002
-    ]
+    ],
+    "coachingYears": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007
+    ],
+    "coyYears": []
   },
   {
     "name": "Brian Agler",
@@ -92,6 +108,28 @@ window.WNBA_COACH_HISTORY = [
       2010,
       2016,
       2017
+    ],
+    "coachingYears": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "coyYears": [
+      2010
     ]
   },
   {
@@ -113,7 +151,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1999,
+      2000,
+      2001
+    ],
+    "coyYears": []
   },
   {
     "name": "Henry Bibby",
@@ -134,7 +178,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2005
+    ],
+    "coyYears": []
   },
   {
     "name": "Nikki Blue",
@@ -155,7 +203,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2023
+    ],
+    "coyYears": []
   },
   {
     "name": "Muggsy Bogues",
@@ -176,7 +228,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2005,
+      2006
+    ],
+    "coyYears": []
   },
   {
     "name": "Jenny Boucek",
@@ -202,7 +259,16 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 5
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2007,
+      2008,
+      2009,
+      2015,
+      2016,
+      2017
+    ],
+    "coyYears": []
   },
   {
     "name": "Sandy Brondello",
@@ -251,7 +317,26 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/101168.png",
       "sourceUrl": "https://tempo.wnba.com/roster",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2010,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "coyYears": [
+      2014
+    ]
   },
   {
     "name": "Dee Brown",
@@ -277,7 +362,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2002,
+      2004
+    ],
+    "coyYears": []
   },
   {
     "name": "Joe Bryant",
@@ -303,7 +393,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 5
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2005,
+      2006,
+      2011
+    ],
+    "coyYears": []
   },
   {
     "name": "Van Chancellor",
@@ -339,7 +435,24 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/league/2017/09/1997COY.jpg",
       "sourceUrl": "https://www.wnba.com/awards1997",
       "creator": "WNBA archive"
-    }
+    },
+    "coachingYears": [
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006
+    ],
+    "coyYears": [
+      1997,
+      1998,
+      1999
+    ]
   },
   {
     "name": "Pokey Chatman",
@@ -367,7 +480,19 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2014
-    ]
+    ],
+    "coachingYears": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "coyYears": []
   },
   {
     "name": "Nicki Collen",
@@ -388,7 +513,15 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2018,
+      2019,
+      2020
+    ],
+    "coyYears": [
+      2018
+    ]
   },
   {
     "name": "Cynthia Cooper",
@@ -409,7 +542,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "Michael Cooper",
@@ -447,6 +585,23 @@ window.WNBA_COACH_HISTORY = [
       2001,
       2002,
       2003
+    ],
+    "coachingYears": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2007,
+      2008,
+      2009,
+      2014,
+      2015,
+      2016,
+      2017
+    ],
+    "coyYears": [
+      2000
     ]
   },
   {
@@ -468,7 +623,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2006
+    ],
+    "coyYears": []
   },
   {
     "name": "Pat Coyle",
@@ -489,7 +648,16 @@ window.WNBA_COACH_HISTORY = [
       "wins": 6,
       "losses": 10
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009
+    ],
+    "coyYears": []
   },
   {
     "name": "Shell Dailey",
@@ -510,7 +678,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2003,
+      2004
+    ],
+    "coyYears": []
   },
   {
     "name": "Nancy Darsch",
@@ -538,7 +711,14 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       1997
-    ]
+    ],
+    "coachingYears": [
+      1997,
+      1998,
+      1999,
+      2000
+    ],
+    "coyYears": []
   },
   {
     "name": "Anne Donovan",
@@ -589,7 +769,23 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://edurank.org/assets/img/alumni/anne-donovan.jpg",
       "sourceUrl": "https://edurank.org/uni/old-dominion-university/alumni/",
       "creator": "EduRank / archival portrait"
-    }
+    },
+    "coachingYears": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2009,
+      2010,
+      2013,
+      2014,
+      2015
+    ],
+    "coyYears": []
   },
   {
     "name": "Lin Dunn",
@@ -620,7 +816,20 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2009,
       2012
-    ]
+    ],
+    "coachingYears": [
+      2000,
+      2001,
+      2002,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "coyYears": []
   },
   {
     "name": "T. R. Dunn",
@@ -641,7 +850,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2000
+    ],
+    "coyYears": []
   },
   {
     "name": "Teresa Edwards",
@@ -662,7 +875,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2011
+    ],
+    "coyYears": []
   },
   {
     "name": "Derek Fisher",
@@ -683,7 +900,14 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 4
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "coyYears": []
   },
   {
     "name": "Nell Fortner",
@@ -704,7 +928,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001,
+      2002,
+      2003
+    ],
+    "coyYears": []
   },
   {
     "name": "Corey Gaines",
@@ -729,7 +959,16 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2009
-    ]
+    ],
+    "coachingYears": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013
+    ],
+    "coyYears": []
   },
   {
     "name": "Jennifer Gillom",
@@ -755,7 +994,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2009,
+      2010,
+      2011
+    ],
+    "coyYears": []
   },
   {
     "name": "Carrie Graf",
@@ -776,7 +1021,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004,
+      2005
+    ],
+    "coyYears": []
   },
   {
     "name": "Becky Hammon",
@@ -811,7 +1061,17 @@ window.WNBA_COACH_HISTORY = [
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:240529_Lynx_Aces_JohnMc039_(cropped).jpg",
       "creator": "John Mac",
       "license": "CC BY-SA 2.0"
-    }
+    },
+    "coachingYears": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "coyYears": [
+      2022
+    ]
   },
   {
     "name": "Linda Hargrove",
@@ -832,7 +1092,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2000,
+      2001,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "Candi Harvey",
@@ -858,7 +1124,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 5
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001,
+      2002,
+      2003
+    ],
+    "coyYears": []
   },
   {
     "name": "Linda Hill-MacDonald",
@@ -879,7 +1151,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997,
+      1998,
+      1999
+    ],
+    "coyYears": []
   },
   {
     "name": "Walt Hopkins",
@@ -900,7 +1178,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 1
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2020,
+      2021
+    ],
+    "coyYears": []
   },
   {
     "name": "Dan Hughes",
@@ -951,6 +1234,31 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2008,
       2018
+    ],
+    "coachingYears": [
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2018,
+      2019,
+      2021
+    ],
+    "coyYears": [
+      2001,
+      2007
     ]
   },
   {
@@ -972,7 +1280,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2006
+    ],
+    "coyYears": []
   },
   {
     "name": "Sydney Johnson",
@@ -993,7 +1305,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Vickie Johnson",
@@ -1019,7 +1336,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2017,
+      2021,
+      2022
+    ],
+    "coyYears": []
   },
   {
     "name": "Jessie Kenlaw",
@@ -1040,7 +1363,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2008
+    ],
+    "coyYears": []
   },
   {
     "name": "Steven Key",
@@ -1061,7 +1388,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2008,
+      2009,
+      2010
+    ],
+    "coyYears": []
   },
   {
     "name": "Gary Kloppenburg",
@@ -1096,7 +1429,14 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2020
-    ]
+    ],
+    "coachingYears": [
+      2012,
+      2013,
+      2017,
+      2020
+    ],
+    "coyYears": []
   },
   {
     "name": "Carlos Knox",
@@ -1117,7 +1457,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2022
+    ],
+    "coyYears": []
   },
   {
     "name": "Chris Koclanes",
@@ -1138,7 +1482,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2025
+    ],
+    "coyYears": []
   },
   {
     "name": "Trudi Lacey",
@@ -1164,7 +1512,15 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2003,
+      2004,
+      2005,
+      2011,
+      2012
+    ],
+    "coyYears": []
   },
   {
     "name": "Bill Laimbeer",
@@ -1210,7 +1566,30 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.nba.com/teams/legacy/www.nba.com/pistons/sites/pistons/files/88195012_master.jpg",
       "sourceUrl": "https://www.nba.com/pistons/gallery/bill-laimbeer-photos",
       "creator": "Detroit Pistons / NBA"
-    }
+    },
+    "coachingYears": [
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "coyYears": [
+      2003,
+      2015
+    ]
   },
   {
     "name": "Frank Layden",
@@ -1231,7 +1610,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1998,
+      1999
+    ],
+    "coyYears": []
   },
   {
     "name": "Jim Lewis",
@@ -1252,7 +1636,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1998
+    ],
+    "coyYears": []
   },
   {
     "name": "Nancy Lieberman",
@@ -1273,7 +1661,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 1
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1998,
+      1999,
+      2000
+    ],
+    "coyYears": []
   },
   {
     "name": "Tom Maher",
@@ -1294,7 +1688,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001
+    ],
+    "coyYears": []
   },
   {
     "name": "Rick Mahorn",
@@ -1315,7 +1713,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 3,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2009
+    ],
+    "coyYears": []
   },
   {
     "name": "Tyler Marsh",
@@ -1336,7 +1738,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Suzie McConnell-Serio",
@@ -1357,7 +1764,16 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 4
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2003,
+      2004,
+      2005,
+      2006
+    ],
+    "coyYears": [
+      2004
+    ]
   },
   {
     "name": "Maura McHugh",
@@ -1378,7 +1794,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 3,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001,
+      2002,
+      2003
+    ],
+    "coyYears": []
   },
   {
     "name": "Taj McWilliams-Franklin",
@@ -1399,7 +1821,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 1
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2018
+    ],
+    "coyYears": []
   },
   {
     "name": "Marynell Meadors",
@@ -1428,6 +1854,19 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2010,
       2011
+    ],
+    "coachingYears": [
+      1997,
+      1998,
+      1999,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012
+    ],
+    "coyYears": [
+      2009
     ]
   },
   {
@@ -1449,7 +1888,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Cheryl Miller",
@@ -1472,7 +1916,14 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       1998
-    ]
+    ],
+    "coachingYears": [
+      1997,
+      1998,
+      1999,
+      2000
+    ],
+    "coyYears": []
   },
   {
     "name": "Curt Miller",
@@ -1501,6 +1952,21 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2019,
       2022
+    ],
+    "coachingYears": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "coyYears": [
+      2017,
+      2021
     ]
   },
   {
@@ -1522,7 +1988,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997
+    ],
+    "coyYears": []
   },
   {
     "name": "Natalie Nakase",
@@ -1552,7 +2022,14 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/201089.png",
       "sourceUrl": "https://valkyries.wnba.com/",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": [
+      2025
+    ]
   },
   {
     "name": "Vanessa Nygaard",
@@ -1573,7 +2050,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2022,
+      2023
+    ],
+    "coyYears": []
   },
   {
     "name": "Bo Overton",
@@ -1594,7 +2076,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2007
+    ],
+    "coyYears": []
   },
   {
     "name": "Cathy Parson",
@@ -1615,7 +2101,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1998
+    ],
+    "coyYears": []
   },
   {
     "name": "Carolyn Peck",
@@ -1636,7 +2126,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1999,
+      2000,
+      2001
+    ],
+    "coyYears": []
   },
   {
     "name": "Russ Pennell",
@@ -1657,7 +2153,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2013
+    ],
+    "coyYears": []
   },
   {
     "name": "Mike Petersen",
@@ -1678,7 +2178,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2021
+    ],
+    "coyYears": []
   },
   {
     "name": "Julie Plank",
@@ -1699,7 +2203,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 4
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2009,
+      2010
+    ],
+    "coyYears": []
   },
   {
     "name": "Noelle Quinn",
@@ -1725,7 +2234,15 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/201049.png",
       "sourceUrl": "https://www.wnba.com/player/201049/noelle-quinn",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "coyYears": []
   },
   {
     "name": "Cheryl Reeve",
@@ -1759,6 +2276,32 @@ window.WNBA_COACH_HISTORY = [
       2016,
       2017,
       2024
+    ],
+    "coachingYears": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "coyYears": [
+      2011,
+      2016,
+      2020,
+      2024,
+      2026
     ]
   },
   {
@@ -1780,7 +2323,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2010,
+      2011
+    ],
+    "coyYears": []
   },
   {
     "name": "Lynne Roberts",
@@ -1801,7 +2349,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Tree Rollins",
@@ -1822,7 +2375,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2007,
+      2008
+    ],
+    "coyYears": []
   },
   {
     "name": "Carol Ross",
@@ -1843,7 +2401,15 @@ window.WNBA_COACH_HISTORY = [
       "wins": 3,
       "losses": 4
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2012,
+      2013,
+      2014
+    ],
+    "coyYears": [
+      2012
+    ]
   },
   {
     "name": "Ron Rothstein",
@@ -1864,7 +2430,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2000,
+      2001,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "Julie Rousseau",
@@ -1885,7 +2457,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997,
+      1998
+    ],
+    "coyYears": []
   },
   {
     "name": "Alex Sarama",
@@ -1906,7 +2483,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Christie Sides",
@@ -1927,7 +2508,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2023,
+      2024
+    ],
+    "coyYears": []
   },
   {
     "name": "Linda Sharp",
@@ -1953,7 +2539,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "John Shumate",
@@ -1974,7 +2565,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2003
+    ],
+    "coyYears": []
   },
   {
     "name": "Karl Smesko",
@@ -2002,7 +2597,12 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1642743.png",
       "sourceUrl": "https://dream.wnba.com/karl-smesko",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Katie Smith",
@@ -2023,7 +2623,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2018,
+      2019
+    ],
+    "coyYears": []
   },
   {
     "name": "Marianne Stanley",
@@ -2049,7 +2654,17 @@ window.WNBA_COACH_HISTORY = [
       "wins": 3,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2002,
+      2003,
+      2020,
+      2021,
+      2022
+    ],
+    "coyYears": [
+      2002
+    ]
   },
   {
     "name": "Amber Stocks",
@@ -2070,7 +2685,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2017,
+      2018
+    ],
+    "coyYears": []
   },
   {
     "name": "Darius Taylor",
@@ -2091,7 +2711,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2021
+    ],
+    "coyYears": []
   },
   {
     "name": "Denise Taylor",
@@ -2112,7 +2736,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997,
+      1998
+    ],
+    "coyYears": []
   },
   {
     "name": "Karleen Thompson",
@@ -2138,7 +2767,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004,
+      2007,
+      2008
+    ],
+    "coyYears": []
   },
   {
     "name": "Eric Thibault",
@@ -2159,7 +2794,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2023,
+      2024
+    ],
+    "coyYears": []
   },
   {
     "name": "Mike Thibault",
@@ -2197,7 +2837,34 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://www.usab.com/imgproxy/jZ5cF6OtyAiNVBsqFSdeH2YoVZGqeCD-fMpwJtdP3rA/rs%3Afit%3A3000%3A0%3A0/g%3Ace/q%3A90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3VzYWItY29tLXByb2QvdXBsb2FkLzIwMjQvMDcvMjIvNTZiMmExMDMtOThkZi00NGNmLWE5MjktYTI4YWE5MWIxZWQxLnBuZw.png",
       "sourceUrl": "https://www.usab.com/staff-members/mike-thibault",
       "creator": "USA Basketball"
-    }
+    },
+    "coachingYears": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "coyYears": [
+      2006,
+      2008,
+      2013
+    ]
   },
   {
     "name": "Nate Tibbetts",
@@ -2220,7 +2887,13 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2025
-    ]
+    ],
+    "coachingYears": [
+      2024,
+      2025,
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Penny Toler",
@@ -2241,7 +2914,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2014
+    ],
+    "coyYears": []
   },
   {
     "name": "Latricia Trammell",
@@ -2262,7 +2939,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 3
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2023,
+      2024
+    ],
+    "coyYears": []
   },
   {
     "name": "Heidi VanDerveer",
@@ -2288,7 +2970,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1997,
+      1998,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "Emre Vatansever",
@@ -2309,7 +2997,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2023
+    ],
+    "coyYears": []
   },
   {
     "name": "James Wade",
@@ -2334,6 +3026,16 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2021
+    ],
+    "coachingYears": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "coyYears": [
+      2019
     ]
   },
   {
@@ -2355,7 +3057,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2000
+    ],
+    "coyYears": []
   },
   {
     "name": "Teresa Weatherspoon",
@@ -2381,7 +3087,11 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/100101.png",
       "sourceUrl": "https://www.wnba.com/player/100101/teresa-weatherspoon",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2024
+    ],
+    "coyYears": []
   },
   {
     "name": "Paul Westhead",
@@ -2406,7 +3116,12 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2007
-    ]
+    ],
+    "coachingYears": [
+      2006,
+      2007
+    ],
+    "coyYears": []
   },
   {
     "name": "John Whisenant",
@@ -2442,6 +3157,18 @@ window.WNBA_COACH_HISTORY = [
     "finalsYears": [
       2005,
       2006
+    ],
+    "coachingYears": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2009,
+      2011,
+      2012
+    ],
+    "coyYears": [
+      2005
     ]
   },
   {
@@ -2481,7 +3208,18 @@ window.WNBA_COACH_HISTORY = [
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephanie_White_2024_(cropped).jpg",
       "creator": "John Mac",
       "license": "CC BY-SA 2.0"
-    }
+    },
+    "coachingYears": [
+      2015,
+      2016,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "coyYears": [
+      2023
+    ]
   },
   {
     "name": "Fred Williams",
@@ -2524,7 +3262,21 @@ window.WNBA_COACH_HISTORY = [
     },
     "finalsYears": [
       2013
-    ]
+    ],
+    "coachingYears": [
+      1999,
+      2000,
+      2001,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2022
+    ],
+    "coyYears": []
   },
   {
     "name": "Greg Williams",
@@ -2545,7 +3297,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2001,
+      2002
+    ],
+    "coyYears": []
   },
   {
     "name": "Brian Winters",
@@ -2566,7 +3323,14 @@ window.WNBA_COACH_HISTORY = [
       "wins": 5,
       "losses": 7
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004,
+      2005,
+      2006,
+      2007
+    ],
+    "coyYears": []
   },
   {
     "name": "Orlando Woolridge",
@@ -2587,7 +3351,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 2,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      1998,
+      1999
+    ],
+    "coyYears": []
   },
   {
     "name": "Tanisha Wright",
@@ -2608,7 +3377,13 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 4
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2022,
+      2023,
+      2024
+    ],
+    "coyYears": []
   },
   {
     "name": "Don Zierden",
@@ -2629,7 +3404,12 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2007,
+      2008
+    ],
+    "coyYears": []
   },
   {
     "name": "Chris DeMarco",
@@ -2655,7 +3435,11 @@ window.WNBA_COACH_HISTORY = [
       "image": "https://cdn.wnba.com/headshots/wnba/latest/260x190/1627666.png",
       "sourceUrl": "https://liberty.wnba.com/roster",
       "creator": "WNBA"
-    }
+    },
+    "coachingYears": [
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Jose Fernandez",
@@ -2676,7 +3460,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Sonia Raman",
@@ -2697,7 +3485,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2026
+    ],
+    "coyYears": []
   },
   {
     "name": "Ryan Weisenberg",
@@ -2718,7 +3510,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 1,
       "losses": 2
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004
+    ],
+    "coyYears": []
   },
   {
     "name": "Vonn Read",
@@ -2739,7 +3535,11 @@ window.WNBA_COACH_HISTORY = [
       "wins": 0,
       "losses": 0
     },
-    "finalsYears": []
+    "finalsYears": [],
+    "coachingYears": [
+      2004
+    ],
+    "coyYears": []
   }
 ];
 window.WNBA_COACH_HISTORY_AS_OF = "2026-11-04";

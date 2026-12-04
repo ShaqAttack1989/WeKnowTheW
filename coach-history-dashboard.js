@@ -94,15 +94,26 @@
   async function loadPhoto(photo){
     const name=photo.dataset.coachPhoto;if(!name||photo.dataset.requested)return;photo.dataset.requested="true";
     const pinned=data.find(coach=>coach.name===name)?.photo;
-    let promise=photoCache.get(name);
-    if(!promise){promise=pinned?Promise.resolve({found:true,item:pinned}):fetch("/api/media?type=coach&name="+encodeURIComponent(name),{headers:{Accept:"application/json"}}).then(response=>response.ok?response.json():null).catch(()=>null);photoCache.set(name,promise)}
-    const payload=await promise,item=payload?.item;
-    if(!payload?.found||!item?.image){photo.querySelector(".coach-history-photo-status").textContent="No verified portrait available";return}
-    const img=document.createElement("img");img.src=item.image;img.alt=name+" headshot";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
-    img.addEventListener("load",()=>{photo.classList.add("has-photo");photo.querySelector(".coach-history-photo-status")?.remove()},{once:true});
-    img.addEventListener("error",()=>{img.remove();const status=photo.querySelector(".coach-history-photo-status");if(status)status.textContent="Portrait unavailable"},{once:true});
-    photo.prepend(img);
-    if(item.sourceUrl){const credit=document.createElement("a");credit.className="coach-history-photo-credit";credit.href=item.sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent=item.creator?"Photo: "+item.creator:"Photo source";credit.title=item.license||"Source-linked photograph; rights remain with owner";photo.append(credit)}
+    const fallback=()=>{
+      if(!photoCache.has(name))photoCache.set(name,fetch("/api/media?type=coach&name="+encodeURIComponent(name),{headers:{Accept:"application/json"}}).then(response=>response.ok?response.json():null).catch(()=>null));
+      return photoCache.get(name);
+    };
+    const status=()=>photo.querySelector(".coach-history-photo-status");
+    async function show(item,canFallback){
+      if(!item?.image){if(status())status().textContent="No verified portrait available";return;}
+      const img=document.createElement("img");img.alt=name+" portrait";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+      img.addEventListener("load",()=>{
+        photo.classList.add("has-photo");status()?.remove();
+        if(item.sourceUrl){const credit=document.createElement("a");credit.className="coach-history-photo-credit";credit.href=item.sourceUrl;credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent=item.creator?"Photo: "+item.creator:"Photo source";credit.title=item.license||"Source-linked photograph; rights remain with owner";photo.append(credit)}
+      },{once:true});
+      img.addEventListener("error",async()=>{
+        img.remove();if(canFallback){const payload=await fallback();await show(payload?.found?payload.item:null,false);}
+        else if(status())status().textContent="No verified portrait available";
+      },{once:true});
+      photo.prepend(img);img.src=item.image;
+    }
+    if(pinned)await show(pinned,true);
+    else {const payload=await fallback();await show(payload?.found?payload.item:null,false);}
   }
   function observePhotos(){document.querySelectorAll("#coachHistoryGrid [data-coach-photo]").forEach(node=>{if(!node.dataset.requested){if(photoObserver)photoObserver.observe(node);else loadPhoto(node)}})}
   [search,teamFilter,statusFilter,eraFilter,sortFilter].forEach(control=>control.addEventListener(control===search?"input":"change",render));

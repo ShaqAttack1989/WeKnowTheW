@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">We Know the W weekly women’s college basketball scorecard</title>
+<desc id="desc">Texas beat Louisville 84–72, Syracuse beat Oklahoma 84–76, and Virginia Tech beat Duke 69–64 during the week of November 30 through December 6, 2026.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#170b2c"/><stop offset=".6" stop-color="#35105b"/><stop offset="1" stop-color="#55239c"/></linearGradient><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".14"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#dots)"/>
+<g fill="none" stroke="#a983d4" stroke-width="2" opacity=".24"><path d="M0 90h1200M0 540h1200"/><path d="M600 0v630"/><circle cx="600" cy="315" r="110"/><path d="M0 180h95v270H0M1200 180h-95v270h95"/><path d="M0 220h155v190H0M1200 220h-155v190h155"/></g>
+<text x="76" y="78" fill="#d4ff4d" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" letter-spacing="4">WE KNOW THE W · WOMEN’S COLLEGE BASKETBALL</text>
+<text x="76" y="156" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="48" letter-spacing="-1">THE WEEKLY ROUNDUP</text>
+<text x="78" y="196" fill="#e9def6" font-family="Arial,Helvetica,sans-serif" font-size="20">NOVEMBER 30 – DECEMBER 6, 2026</text>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="76" y="244" width="330" height="230" rx="20" fill="#fff" opacity=".97"/>
+<text x="102" y="286" fill="#59239b" font-size="17" font-weight="700" letter-spacing="2">TOP-FIVE STATEMENT</text>
+<text x="102" y="342" fill="#21172d" font-size="26" font-weight="700">TEXAS</text><text x="368" y="346" fill="#21172d" font-size="36" font-weight="800" text-anchor="end">84</text>
+<path d="M102 365h264" stroke="#d9d1e1" stroke-width="2"/>
+<text x="102" y="412" fill="#21172d" font-size="23">Louisville</text><text x="368" y="414" fill="#21172d" font-size="31" font-weight="700" text-anchor="end">72</text>
+<text x="102" y="449" fill="#654584" font-size="14">BOOKER: 32 POINTS</text>
+<rect x="435" y="244" width="330" height="230" rx="20" fill="#fff" opacity=".97"/>
+<text x="461" y="286" fill="#59239b" font-size="17" font-weight="700" letter-spacing="2">THE UPSET</text>
+<text x="461" y="342" fill="#21172d" font-size="26" font-weight="700">SYRACUSE</text><text x="727" y="346" fill="#21172d" font-size="36" font-weight="800" text-anchor="end">84</text>
+<path d="M461 365h264" stroke="#d9d1e1" stroke-width="2"/>
+<text x="461" y="412" fill="#21172d" font-size="23">Oklahoma</text><text x="727" y="414" fill="#21172d" font-size="31" font-weight="700" text-anchor="end">76</text>
+<text x="461" y="449" fill="#654584" font-size="14">NO. 14 FALLS</text>
+<rect x="794" y="244" width="330" height="230" rx="20" fill="#fff" opacity=".97"/>
+<text x="820" y="286" fill="#59239b" font-size="17" font-weight="700" letter-spacing="2">AT CAMERON</text>
+<text x="820" y="342" fill="#21172d" font-size="26" font-weight="700">VIRGINIA TECH</text><text x="1086" y="346" fill="#21172d" font-size="36" font-weight="800" text-anchor="end">69</text>
+<path d="M820 365h264" stroke="#d9d1e1" stroke-width="2"/>
+<text x="820" y="412" fill="#21172d" font-size="23">Duke</text><text x="1086" y="414" fill="#21172d" font-size="31" font-weight="700" text-anchor="end">64</text>
+<text x="820" y="449" fill="#654584" font-size="14">HOKIES MOVE TO 10–0</text>
+</g>
+<text x="76" y="570" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="2">SCORES · RANKINGS · STANDINGS · PLAYER LEADERS</text>
+<text x="1124" y="570" fill="#d4ff4d" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="end">WKTW</text>
+</svg>

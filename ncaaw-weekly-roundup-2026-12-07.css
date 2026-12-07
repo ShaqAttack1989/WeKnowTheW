@@ -1,0 +1,12 @@
+.roundup-skip-link{position:absolute;left:-9999px;top:0;z-index:1000}.roundup-skip-link:focus{left:1rem;top:1rem;padding:.75rem 1rem;background:#fff;color:#21172d;border:3px solid #d6ff55;border-radius:8px}.roundup-top25{min-width:1080px}.roundup-top25 th:nth-child(1){width:70px}.roundup-top25 th:nth-child(2){width:190px}.roundup-top25 th:nth-child(3){width:100px}.roundup-top25 th:nth-child(4){min-width:470px}.roundup-top25 th:nth-child(5){width:170px}.roundup-top25 .rank-results{min-width:450px;max-width:650px;font-size:.89rem;line-height:1.5;color:#51465c}.roundup-score-pagination{margin-top:1rem}.roundup-score-pagination button{min-height:44px;padding:.65rem 1rem;border:0;border-radius:999px;background:#542596;color:#fff;font:inherit;font-weight:850;cursor:pointer}.roundup-score-pagination button:hover{background:#35105b}.roundup-score-pagination button:focus-visible{outline:3px solid #9c6ddd;outline-offset:3px}.roundup-score-pagination button[hidden]{display:none}.roundup-story-card>p{max-width:68ch}@media(max-width:620px){.roundup-top25{min-width:1000px}.roundup-score-pagination button{width:100%}}
+.roundup-photo-pending{margin:0 0 1rem;padding:1rem 1.1rem;border:1px solid #c9bed7;border-left:4px solid #6f49a1;border-radius:.75rem;background:#f8f5fb;color:#21172d}.roundup-photo-status{display:block;font-size:.72rem;letter-spacing:.1em;font-weight:900;text-transform:uppercase;color:#6e2432}.roundup-photo-pending p{margin:.55rem 0;line-height:1.5}.roundup-photo-pending a{font-weight:800;color:#4c2182;text-decoration:underline;text-underline-offset:.15em}.roundup-photo-pending a:focus-visible{outline:3px solid #7d57a9;outline-offset:3px;border-radius:2px}
+
+.roundup-scorecard-art{margin:1.2rem auto 0;max-width:1180px}
+.roundup-scorecard-art img{display:block;width:100%;height:auto;border-radius:1.1rem;box-shadow:0 16px 44px rgba(36,14,57,.16)}
+.roundup-scorecard-art figcaption{padding:.45rem .1rem 0;color:#655875;font-size:.88rem}
+.roundup-intro-copy>p:not(.kicker){max-width:74ch}
+.roundup-section-heading>p{max-width:56ch}
+.roundup-table caption{caption-side:top;text-align:left;padding:.75rem 0;color:#5d526b;font-size:.9rem}
+.roundup-sources summary{cursor:pointer}
+.roundup-poll-cutoff{border-left:4px solid #59239b;padding:.7rem 1rem;background:#f2edf8}
+@media(max-width:700px){.roundup-scorecard-art{margin-top:.6rem}.roundup-scorecard-art img{border-radius:.75rem}.roundup-scorecard-art figcaption{font-size:.8rem}}

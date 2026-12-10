@@ -2,6 +2,242 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "becky-bonner-indiana-fever-championship-window",
+      "type": "feature",
+      "priority": 104000,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · FRONT OFFICE",
+      "title": "A New Chef in Indiana’s Kitchen: Can Becky Bonner Turn the Fever Into Champions?",
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "week": "WNBA OFFSEASON",
+      "author": "Shakeema Funchess",
+      "dek": "Indiana has the star power, the fanbase, the resources and championship expectations. Becky Bonner inherits the task of turning them into a winning recipe.",
+      "teams": [
+        "Indiana Fever",
+        "New York Liberty",
+        "Las Vegas Aces"
+      ],
+      "players": [
+        "Kelsey Mitchell",
+        "Caitlin Clark",
+        "Aliyah Boston"
+      ],
+      "image": "https://www.bgca.org/wp-content/uploads/2024/01/AHOF-2018-Becky-Bonner-Gray.jpeg",
+      "storyImage": "https://www.bgca.org/wp-content/uploads/2024/01/AHOF-2018-Becky-Bonner-Gray.jpeg",
+      "imageFallback": "https://images.sidearmdev.com/resize?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoterriers.com%2Fimages%2F2026%2F12%2F9%2Fbonner.jpg&width=1080",
+      "storyImageFallback": "https://images.sidearmdev.com/resize?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoterriers.com%2Fimages%2F2026%2F12%2F9%2Fbonner.jpg&width=1080",
+      "imageAlt": "Archival professional portrait of Becky Bonner",
+      "imageFit": "contain",
+      "imageFocus": "50% 30%",
+      "imageSourceUrl": "https://www.bgca.org/about-us/alumni-hall-of-fame/becky-bonner/",
+      "storyImageSourceUrl": "https://www.bgca.org/about-us/alumni-hall-of-fame/becky-bonner/",
+      "storyImageCaption": "Becky Bonner, pictured in her Boys & Girls Clubs of America Alumni Hall of Fame profile. Archival portrait: BGCA.",
+      "storyLead": [
+        "The Indiana Fever are no longer searching for their identity. They’re searching for someone who knows what to do with it.",
+        "On December 8, Pacers Sports & Entertainment announced Becky Bonner as the franchise’s new general manager, following the initial report from ESPN’s Shams Charania and Alexa Philippou. The appointment follows the October departures of team president Kelly Krauskopf and general manager Amber Cox.",
+        "Bonner isn’t walking into a traditional rebuild. She inherits two former No. 1 draft picks, the possibility of losing an elite unrestricted free agent, uncertainty around the head coaching position and a fanbase hungry for a championship. The ingredients are there. Now somebody has to make the meal."
+      ],
+      "sections": [
+        {
+          "title": "From Orlando to Indiana: Who is Becky Bonner?",
+          "image": "https://images.sidearmdev.com/resize?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgoterriers.com%2Fimages%2F2026%2F12%2F9%2Fbonner.jpg&width=1080",
+          "imageAlt": "Becky Bonner playing for Boston University in an archival college basketball photograph",
+          "imageCaption": "Bonner during her Boston University playing career. Photo: Boston University Athletics, December 9, 2026 feature.",
+          "paragraphs": [
+            "Bonner’s basketball journey began on the court. She played at Stanford and Boston University, earning All-America East recognition at BU, and spent a season playing professionally in Sweden. She then worked in women’s basketball operations at Maryland and Louisville, where the Cardinals reached the national championship game during her tenure.",
+            "From 2011 to 2017, she worked in international basketball operations at the NBA league office. Her experience also includes USA Basketball’s men’s national team during its gold-medal run at the 2016 Rio Olympics.",
+            "In Orlando, she worked in player development and basketball operations from 2017 to 2024 before becoming director of pro personnel. She contributed to scouting, draft preparation, roster evaluation and the development of the Magic’s young core. Those responsibilities matter more than simply having an NBA logo on her résumé.",
+            "Bonner is the sister of two-time NBA champion Matt Bonner, but her own career stands on its own. Indiana is giving her a chance to move from contributing to front-office decisions to being directly accountable for them."
+          ]
+        },
+        {
+          "title": "A franchise too talented to be starting over",
+          "photos": [
+            {
+              "name": "Kelsey Mitchell",
+              "role": "24.7 PPG · 1.7 RPG · 2.8 APG",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628909.png",
+              "alt": "Official WNBA headshot of Kelsey Mitchell",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            },
+            {
+              "name": "Caitlin Clark",
+              "role": "22.3 PPG · 4.0 RPG · 8.3 APG",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1642286.png",
+              "alt": "Official WNBA headshot of Caitlin Clark",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            },
+            {
+              "name": "Aliyah Boston",
+              "role": "16.1 PPG · 8.0 RPG · 3.0 APG",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1641656.png",
+              "alt": "Official WNBA headshot of Aliyah Boston",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            }
+          ],
+          "paragraphs": [
+            "Indiana reached the 2025 semifinals despite injuries, then finished 28–16 in 2026 before losing to Las Vegas in the opening round. The franchise has made regular-season progress without establishing sustained postseason success.",
+            "Mitchell shot 50.9% from the field and 45.0% from three in 2026. Clark shot 44.5% and 36.1%, respectively; Boston shot 52.8% and 40.6%. Clark and Mitchell became the first Fever teammates named to the official All-WNBA First Team in the same season.",
+            "Accumulating individual talent and constructing a championship team are two entirely different assignments. The Fever’s stars can score; Bonner needs to build a rotation capable of winning when opponents take away the first option."
+          ]
+        },
+        {
+          "title": "The Kelsey Mitchell question: Indiana cannot afford to get this wrong",
+          "photos": [
+            {
+              "name": "Kelsey Mitchell",
+              "role": "2026 All-WNBA First Team",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628909.png",
+              "alt": "Official WNBA headshot of Kelsey Mitchell",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            }
+          ],
+          "paragraphs": [
+            "Mitchell has spent nine seasons in Indiana, from the rebuilding years to the franchise’s resurgence. Her 1,086 points and franchise-record 24.7 points per game in 2026 underline how difficult her production would be to replace. She appeared in all 44 regular-season games and finished third in MVP voting.",
+            "She is not simply an excellent complementary player. She can generate her own shot, score without monopolizing possession and alleviate the pressure on Clark. Losing her would change the entire offensive structure.",
+            "Retaining Mitchell may require more than money. The organization must demonstrate that its players are respected, supported and valued. Building a championship culture includes protecting the people expected to deliver that championship. Mitchell has given Indiana nearly a decade; the Fever must give her a compelling reason to invest more of her career there.",
+            "Bonner should prioritize retention while developing a credible contingency plan. Mitchell is an unrestricted free agent, not a guaranteed member of the 2027 roster."
+          ]
+        },
+        {
+          "title": "Caitlin Clark: Build a system, not a spectacle",
+          "photos": [
+            {
+              "name": "Caitlin Clark",
+              "role": "2026 All-WNBA First Team",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1642286.png",
+              "alt": "Official WNBA headshot of Caitlin Clark",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            }
+          ],
+          "paragraphs": [
+            "Clark’s commercial influence has transformed Indiana’s visibility, but championships are not determined by television ratings. Her 22.3 points and 8.3 assists per game show how much she can create as an offensive engine.",
+            "Opponents can disrupt Clark with physical perimeter defense, traps and pressure on ball screens. Indiana needs secondary ball handlers, intelligent cutters, versatile screeners and decision-makers who punish those strategies. It also needs defensive personnel capable of preventing its stars from having to outscore every mistake.",
+            "The objective is not to find more players who can help Clark become a superstar. She already is one. The objective is to construct a team capable of winning even when its superstar isn’t having a superstar night. Her eligible extension is another major piece of the long-term planning puzzle."
+          ]
+        },
+        {
+          "title": "Aliyah Boston must remain a foundational piece",
+          "photos": [
+            {
+              "name": "Aliyah Boston",
+              "role": "2023 Rookie of the Year",
+              "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1641656.png",
+              "alt": "Official WNBA headshot of Aliyah Boston",
+              "credit": "WNBA",
+              "sourceUrl": "https://fever.wnba.com/roster"
+            }
+          ],
+          "paragraphs": [
+            "Boston’s 16.1 points, eight rebounds and three assists in 2026 tell only part of the story. Her developing perimeter game creates possibilities for high-post facilitation, handoffs, screening and spacing. She made 40.6% of her 2.7 three-point attempts per game.",
+            "The ideal Fever roster should amplify both Boston and Clark. Boston is more than a pick-and-roll partner: she is a former No. 1 overall selection with the tools to anchor a team on both ends of the floor. Championship basketball is about creating collective advantages, not establishing a hierarchy of celebrity."
+          ]
+        },
+        {
+          "title": "Stephanie White: Does Indiana need another coaching change?",
+          "paragraphs": [
+            "White has reportedly interviewed for the New York Liberty’s head coaching opening with Indiana’s permission. As of December 9, her future remains unresolved; that is not the same as a confirmed departure.",
+            "Her 2025 semifinal appearance and 28-win 2026 season deserve consideration. Bonner must distinguish personnel limitations from coaching shortcomings when evaluating defensive consistency, lineup construction and postseason adjustments.",
+            "Replacing a coach without addressing roster deficiencies risks repeating the same mistakes under a different name. Clark has already played for Christie Sides and White. Another transition would introduce another system at a critical stage of her development. Continuity has value. So does accountability."
+          ]
+        },
+        {
+          "title": "The 2027 draft: What can Indiana find at No. 10?",
+          "paragraphs": [
+            "The WNBA’s official draft order places Indiana tenth in the April 12, 2027 draft. The Fever will have a chance to find a meaningful rotation player even without a lottery selection.",
+            "Three player archetypes deserve consideration. A two-way wing who can guard multiple positions and hit open shots; a mobile frontcourt defender who protects the rim and complements Boston; or a secondary playmaker capable of running the offense when Clark is pressured.",
+            "The tenth pick should be treated as an asset with real value, whether Indiana selects a player or includes it in a carefully considered trade. Bonner’s scouting experience will be tested here."
+          ]
+        },
+        {
+          "title": "Free agency: Stop collecting names and start building lineups",
+          "paragraphs": [
+            "Indiana should judge acquisitions by how well they fit together, not how many recognizable names appear on the press release. Can a player defend an elite perimeter scorer? Can she survive a mismatch? Can she contribute without dominating the ball? Can she be trusted in the closing minutes of a playoff game?",
+            "Priorities should include perimeter defense, frontcourt depth, secondary ball handling, shooting and veterans who strengthen locker-room cohesion. Sophie Cunningham’s unrestricted free agency also warrants an evaluation of fit, cost and available alternatives.",
+            "The Fever do not need to win the offseason press conference. They need to win four quarters when their season is on the line."
+          ]
+        },
+        {
+          "title": "The business of basketball is not the same as basketball",
+          "paragraphs": [
+            "NBA organizations offer extensive infrastructure in scouting, analytics and development. But the WNBA is not a smaller version of the NBA. Its labor agreement, roster economics, player relationships and competitive landscape require a distinct approach.",
+            "Bonner’s experience in women’s college basketball should help bridge that divide. She must adapt the lessons from Orlando to Indiana, not simply import them. The organization’s basketball operations must become as impressive as its commercial profile."
+          ]
+        },
+        {
+          "title": "Managing the Fever beyond the court",
+          "paragraphs": [
+            "The Fever operate under extraordinary public scrutiny. Every lineup change can become a debate and every personnel decision a referendum. Bonner must be willing to make unpopular basketball decisions and establish a culture in which all players are treated with respect, regardless of individual popularity.",
+            "A championship organization cannot allow social media sentiment to dictate its roster or how athletes are treated. The Fever’s popularity should be an organizational advantage, not an obstacle to team cohesion."
+          ]
+        },
+        {
+          "title": "What success looks like in year one",
+          "paragraphs": [
+            "Retain Mitchell or establish a realistic replacement strategy. Resolve the coaching question. Plan for Clark’s long-term future while developing Boston. Use the draft wisely, build a dependable postseason bench and create a defensive identity.",
+            "A championship in 2027 would be an immediate validation, but Bonner’s first offseason should also be judged by whether Indiana establishes a coherent strategy for sustained contention."
+          ]
+        }
+      ],
+      "foodSegment": {
+        "title": "The Final Bite",
+        "script": "Indiana has not won a WNBA championship since Tamika Catchings led the franchise to its first title in 2012. Fourteen years later, the Fever possess young superstars, resources and a passionate fanbase. Becky Bonner’s résumé is intriguing, but résumés don’t hang championship banners. Decisions do. Her legacy will be determined by retaining talent, building trust, finding complementary players and creating a team capable of surviving postseason basketball. Indiana has spent the last several seasons shopping for ingredients. Becky Bonner has been handed the kitchen. Let’s see what she cooks."
+      },
+      "debates": [
+        "If you were Becky Bonner, would re-signing Kelsey Mitchell or resolving the coaching future come first?",
+        "Should Indiana use the No. 10 pick on a two-way wing, a frontcourt defender, a secondary playmaker or trade it?",
+        "What would make the 2027 offseason a success even before the first game?"
+      ],
+      "sources": [
+        {
+          "label": "Indiana Fever · official hiring announcement, Dec. 8",
+          "url": "https://fever.wnba.com/news/pacers-sports-entertainment-names-becky-bonner-general-manager-of-indiana-fever"
+        },
+        {
+          "label": "ESPN · original hiring report",
+          "url": "https://www.espn.com/wnba/story/_/id/50724174/fever-hiring-magic-executive-becky-bonner-gm-sources-say"
+        },
+        {
+          "label": "Boston University Athletics · biography and archival photo",
+          "url": "https://goterriers.com/news/2026/12/9/womens-basketball-becky-bonner-com-05-named-general-manager-of-indiana-fever"
+        },
+        {
+          "label": "Boys & Girls Clubs of America · biography and portrait",
+          "url": "https://www.bgca.org/about-us/alumni-hall-of-fame/becky-bonner/"
+        },
+        {
+          "label": "Indiana Fever · official roster and statistics",
+          "url": "https://fever.wnba.com/roster"
+        },
+        {
+          "label": "Basketball-Reference · 2026 Indiana statistics",
+          "url": "https://www.basketball-reference.com/wnba/teams/IND/2026.html"
+        },
+        {
+          "label": "Indiana Fever · official All-WNBA First Team announcement",
+          "url": "https://fever.wnba.com/news/indiana-fever-guards-caitlin-clark-and-kelsey-mitchell-named-to-2026-all-wnba-first-team"
+        },
+        {
+          "label": "WNBA · 2027 draft order",
+          "url": "https://www.wnba.com/news/2027-draft-lottery-results"
+        },
+        {
+          "label": "Swish Appeal · offseason and coaching context",
+          "url": "https://www.swishappeal.com/wnba-content/91923/indiana-fever-general-manager-gm-becky-bonner-orlando-magic-stanford-nba-usa-basketball-caitlin-clark-kelsey-mitchell-aliyah-boston-roster-trade-free-agency-championsip-amber-cox-future"
+        },
+        {
+          "label": "New York Post · Stephanie White coaching status, Dec. 9",
+          "url": "https://nypost.com/2026/12/09/sports/stephanie-whites-liberty-candidacy-gets-more-interesting-after-fever-hire-gm/"
+        }
+      ]
+    },
+    {
       "slug": "womens-college-weekly-roundup-2026-12-07",
       "type": "feature",
       "priority": 103000,

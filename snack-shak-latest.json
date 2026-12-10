@@ -2,6 +2,234 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "james-wade-new-york-liberty-championship-stability",
+      "type": "feature",
+      "priority": 105000,
+      "homepageSeason": "wnba-return",
+      "seriesLabel": "FOOD FOR THOUGHT · COACHING",
+      "title": "Liberty or Bust: Can James Wade Bring Championship Stability Back to Brooklyn?",
+      "published": "2026-12-10T17:36:00-05:00",
+      "updated": "2026-12-10T17:36:00-05:00",
+      "week": "WNBA OFFSEASON",
+      "author": "Shakeema Funchess",
+      "dek": "New York has hired another championship-winning coach. James Wade inherits an expensive, talented roster and a franchise searching for stability. Is he the missing ingredient, or does the recipe itself need work?",
+      "teams": [
+        "New York Liberty",
+        "Chicago Sky",
+        "Minnesota Lynx",
+        "Indiana Fever"
+      ],
+      "players": [
+        "Breanna Stewart",
+        "Sabrina Ionescu",
+        "Jonquel Jones",
+        "Satou Sabally",
+        "Leonie Fiebich"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/James_Wade.jpg/1280px-James_Wade.jpg",
+      "storyImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/James_Wade.jpg/1280px-James_Wade.jpg",
+      "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Reeve-Wade-20170914.jpg/500px-Reeve-Wade-20170914.jpg",
+      "storyImageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Reeve-Wade-20170914.jpg/500px-Reeve-Wade-20170914.jpg",
+      "imageAlt": "James Wade wearing a navy suit on the Chicago Sky sideline in 2019",
+      "imageFit": "contain",
+      "imageFocus": "65% 35%",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:James_Wade.jpg",
+      "storyImageSourceUrl": "https://commons.wikimedia.org/wiki/File:James_Wade.jpg",
+      "storyImageCaption": "James Wade coaching Chicago against Minnesota, August 27, 2019. Archival photograph: Lorie Shaull / Wikimedia Commons, CC BY-SA 4.0; displayed at reduced size.",
+      "storyLead": [
+        "The New York Liberty are betting on championship experience. On December 10, 2026, the franchise hired James Wade as head coach, following reporting by ESPN’s Alexa Philippou and confirmation by the Associated Press and Reuters. Wade succeeds Chris DeMarco, who was dismissed after one season.",
+        "Wade is not walking into Brooklyn to teach the Liberty how to win. They already know how. The challenge is teaching a championship-caliber franchise how to sustain success without treating every postseason disappointment as a reason to start over.",
+        "New York will enter 2027 with its third head coach in three seasons. That is not a rebuild. That is a contender searching for continuity. And it raises an uncomfortable question: how many coaches does it take before the organization starts looking beyond the sidelines?"
+      ],
+      "sections": [
+        {
+          "title": "The résumé: Wade has already done the difficult part",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Reeve-Wade-20170914.jpg/500px-Reeve-Wade-20170914.jpg",
+          "imageAlt": "Minnesota Lynx head coach Cheryl Reeve speaking with assistant James Wade in 2017",
+          "imageCaption": "Wade with Cheryl Reeve during his Minnesota assistant-coaching tenure, September 2017. SusanLesch / Wikimedia Commons, CC0 1.0.",
+          "paragraphs": [
+            "Wade’s career includes assistant coaching in San Antonio and Minnesota, a championship with the Lynx in 2017 and a four-and-a-half-season tenure as Chicago’s head coach and general manager. He won WNBA Coach of the Year in 2019, led the Sky to their first championship in 2021 and earned Executive of the Year in 2022. He moved to the NBA’s Toronto Raptors in 2023.",
+            "His Chicago regular-season record was 81–59 (57.9%), with a 13–8 playoff record (61.9%). His teams reached the playoffs in each of his four completed seasons. By season: 2019, 20–14; 2020, 12–10; 2021, 16–16; 2022, 26–10; and 2023, 7–9 before his departure.",
+            "The 2021 Sky finished .500, entered as the sixth seed and won a championship. The 2022 team won ten more regular-season games but fell in the semifinals. That contrast is a useful reminder that a regular-season record is not the same thing as playoff readiness. Wade has demonstrated that he can get a team ready for the games that matter most."
+          ]
+        },
+        {
+          "title": "Three coaches in three seasons: who is really on the hot seat?",
+          "paragraphs": [
+            "Sandy Brondello coached the Liberty to the franchise’s first title in 2024. Her contract was not renewed after 2025. DeMarco arrived from Golden State’s NBA coaching staff and took New York to a 26–18 record in 2026. His team won the Commissioner’s Cup, swept top-seeded Minnesota in the first round and lost 3–0 to Atlanta in the semifinals.",
+            "New York had uneven stretches, and a semifinal sweep exposed problems that a midseason trophy could not conceal. Yet a team that reached the final four was hardly an organizational disaster. Injuries, lineup availability and the allocation of roles deserve scrutiny alongside coaching decisions.",
+            "General manager Jonathan Kolb has now made his fourth head-coaching hire since taking the position in 2019. The front office controls roster construction; the coach controls how the pieces are deployed. Both must answer for the results. If Wade encounters the same problems as his predecessors, changing the name on the office door will no longer be a sufficient explanation."
+          ]
+        },
+        {
+          "title": "A superteam still has to become a super team",
+          "photos": [
+            {
+              "name": "Breanna Stewart",
+              "role": "Franchise cornerstone",
+              "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Breanna_Stewart_WNBA_Finals_2024.jpg/1280px-Breanna_Stewart_WNBA_Finals_2024.jpg",
+              "alt": "Breanna Stewart prepares to shoot a free throw in the 2024 WNBA Finals",
+              "credit": "John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breanna_Stewart_WNBA_Finals_2024.jpg"
+            },
+            {
+              "name": "Sabrina Ionescu",
+              "role": "Offensive engine",
+              "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Sabrina_Ionescu_2024.jpg/500px-Sabrina_Ionescu_2024.jpg",
+              "alt": "Sabrina Ionescu shooting against Minnesota in May 2024",
+              "credit": "John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sabrina_Ionescu_2024.jpg"
+            },
+            {
+              "name": "Jonquel Jones",
+              "role": "2024 Finals MVP",
+              "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Jonquel_Jones_WNBA_Finals_2024.jpg/1280px-Jonquel_Jones_WNBA_Finals_2024.jpg",
+              "alt": "Jonquel Jones shooting a free throw during the 2024 WNBA Finals",
+              "credit": "John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonquel_Jones_WNBA_Finals_2024.jpg"
+            }
+          ],
+          "paragraphs": [
+            "The Liberty announced multi-year deals for Breanna Stewart, Sabrina Ionescu and Jonquel Jones in April 2026. Satou Sabally and Leonie Fiebich were also reported under contract for 2027. The three championship cornerstones alone give Wade a formidable foundation.",
+            "Stewart can score at every level and anchor defensive possessions. Wade should distribute the creative burden so she does not have to solve every difficult possession herself. Ionescu is at her most dangerous when her shooting gravity creates opportunities for teammates; off-ball movement, screening and additional ball handlers can make that gravity even more punishing.",
+            "Jones should be more than a safety valve when the perimeter attack stalls. Her post scoring, screening, rebounding and outside shooting can be central to a flexible offense. Sabally offers another dynamic creator, while Fiebich supplies spacing and defensive versatility. These are complementary strengths, provided the system makes the responsibilities clear.",
+            "The question is not which star deserves the most touches. It is whether New York can create good shots without requiring an individual star to manufacture them on demand. Against playoff defenses, a repeatable second and third option is more valuable than a spectacular first option alone."
+          ]
+        },
+        {
+          "title": "What Brooklyn can learn from the 2021 Sky",
+          "paragraphs": [
+            "Chicago’s championship team featured Candace Parker’s versatility, Courtney Vandersloot’s playmaking, Kahleah Copper’s downhill scoring and Allie Quigley’s shooting. Wade did not need those players to do identical things; he needed them to make each other more effective.",
+            "The Liberty’s roster is not a carbon copy. Stewart, Ionescu, Jones, Sabally and Fiebich have different skills and histories. But the principle remains: identify the right combinations, stagger creators, give the bench a clear job and keep enough defensive versatility on the floor to withstand difficult matchups.",
+            "New York should avoid becoming a team of five talented individuals taking turns. The goal is an offense whose next action is already developing before the defense has finished responding to the first one. That is what a championship-caliber system looks like."
+          ]
+        },
+        {
+          "title": "The cautionary tale: how Wade left Chicago",
+          "paragraphs": [
+            "In July 2023, Wade left both his head coaching and general manager positions in Chicago to join Toronto. His departure came after significant roster turnover and the costly Marina Mabrey trade. That deal involved future draft assets, including first-round selections and a swap. Chicago was left navigating the consequences of a win-now approach.",
+            "His title deserves celebration, but the ending deserves examination. The distinction in Brooklyn is important: Wade is being hired as a head coach, while Kolb leads basketball operations. Clear separation of those responsibilities can help the Liberty protect their future while pursuing another title.",
+            "The reported No. 8 pick in the 2027 draft is an opportunity to add affordable young talent or address a genuine rotation need. It should not be treated as disposable simply because a championship window is open."
+          ]
+        },
+        {
+          "title": "Representation is also about the quality of opportunity",
+          "paragraphs": [
+            "Wade’s return is significant for representation among WNBA head coaches. A Black championship-winning coach is receiving another opportunity with an established contender, rather than being asked to undertake a difficult rebuilding assignment.",
+            "That is worth celebrating, and it is possible to celebrate it while recognizing that the WNBA entered the 2026 season without a Black woman in a head coaching position. The Minnesota Spokesman-Recorder and other outlets documented that disparity. A league with such a diverse player population must continue examining who receives leadership opportunities.",
+            "Equity is not just about getting a job. It is also about access to resources, talented rosters, patience, mentorship and meaningful second chances. Wade’s appointment is a reminder that proven leadership should be valued, not an excuse to end the wider discussion."
+          ]
+        },
+        {
+          "title": "The ripple effect: Indiana and the coaching market",
+          "paragraphs": [
+            "Stephanie White was among the reported candidates for New York. With the Liberty position filled, one major potential destination for White is off the board. That does not settle every question in Indiana, where new general manager Becky Bonner faces a consequential offseason of her own.",
+            "New York’s choice also offers a contrast to its previous NBA-to-WNBA hire. Wade brings NBA experience, but his strongest credential is that he has already won as a WNBA head coach. The league has its own competitive environment and institutional knowledge; experience within it should carry meaningful weight."
+          ]
+        },
+        {
+          "title": "The WKTW hiring grade: A−",
+          "paragraphs": [
+            "Editorial assessment: A−. Wade earns high marks for WNBA experience, championship pedigree, playoff performance and his potential fit with a veteran roster. The remaining concern is long-term stability, which requires cooperation between the coach and the front office. This is a grade of the hiring decision, not the calculated WKTW historical coaching score.",
+            "Reasonable year-one benchmarks include a top-four playoff seed, a recognizable offensive and defensive identity, dependable bench contributions, clearly defined roles and a genuine championship challenge. A title would be the ideal outcome, but another automatic coaching change after a disappointing playoff series would risk reinforcing the very instability New York is trying to escape."
+          ]
+        }
+      ],
+      "foodSegment": {
+        "title": "The Final Bite",
+        "script": "The Liberty have the money, the market, the facilities, the fans and the talent. They have already won a title. What they have not proven is that they can sustain championship stability. James Wade may be the missing ingredient, but if the Liberty keep changing chefs and the meal still doesn’t come out right, somebody needs to examine the recipe. Wade has already proven that he can win a championship. Now New York must prove that it can sustain the conditions necessary for him to win another one."
+      },
+      "debates": [
+        "Was James Wade the best available candidate for New York?",
+        "Did the Liberty give Chris DeMarco enough time?",
+        "Which Liberty player stands to benefit most from Wade’s arrival?",
+        "If New York falls short again, how much responsibility should Jonathan Kolb bear?",
+        "Is anything less than a 2027 championship acceptable?"
+      ],
+      "sources": [
+        {
+          "label": "Associated Press via Sportsnet · Dec. 10 hiring confirmation",
+          "url": "https://www.sportsnet.ca/wnba/article/report-liberty-name-raptors-assistant-james-wade-head-coach/"
+        },
+        {
+          "label": "Reuters / Field Level Media · Dec. 10 appointment",
+          "url": "https://www.reuters.com/sports/liberty-name-james-wade-their-next-head-coach--flm-2026-12-10/"
+        },
+        {
+          "label": "Across the Timeline · Wade coaching record",
+          "url": "https://wnba.acrossthetimeline.com/coaches/james-wade/"
+        },
+        {
+          "label": "USA Basketball · coaching biography",
+          "url": "https://www.usab.com/staff-members/james-wade"
+        },
+        {
+          "label": "NBA Coaches Association · Toronto tenure",
+          "url": "https://nbacoaches.com/james-wade/"
+        },
+        {
+          "label": "Chicago Sky · 2023 departure announcement",
+          "url": "https://sky.wnba.com/news/chicago-sky-statement-on-james-wade"
+        },
+        {
+          "label": "WNBA · 2026 Commissioner’s Cup championship",
+          "url": "https://www.wnba.com/news/rapid-reactions-2026-commissioners-cup-championship"
+        },
+        {
+          "label": "WNBA · 2026 playoffs",
+          "url": "https://www.wnba.com/playoffs/2026"
+        },
+        {
+          "label": "Basketball Reference · 2026 Liberty results and roster",
+          "url": "https://www.basketball-reference.com/wnba/teams/NYL/2026.html"
+        },
+        {
+          "label": "WNBA · multi-year deals for Stewart, Ionescu and Jones",
+          "url": "https://www.wnba.com/news/new-york-liberty-re-sign-breanna-stewart-jonquel-jones-and-sabrina-ionescu-to-multi-year-deals"
+        },
+        {
+          "label": "New York Post · Dec. 9 coaching search and 2027 roster context",
+          "url": "https://nypost.com/2026/12/09/sports/stephanie-whites-liberty-candidacy-gets-more-interesting-after-fever-hire-gm/"
+        },
+        {
+          "label": "Minnesota Spokesman-Recorder · Black women in WNBA coaching",
+          "url": "https://spokesman-recorder.com/2026/06/13/wnba-black-female-coaches-2026/"
+        },
+        {
+          "label": "Photograph · James Wade · Lorie Shaull · CC BY-SA 4.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+          "url": "https://commons.wikimedia.org/wiki/File:James_Wade.jpg"
+        },
+        {
+          "label": "Photograph · Cheryl Reeve and James Wade · SusanLesch · CC0 1.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+          "url": "https://commons.wikimedia.org/wiki/File:Reeve-Wade-20170914.jpg"
+        },
+        {
+          "label": "Photograph · Breanna Stewart · John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+          "url": "https://commons.wikimedia.org/wiki/File:Breanna_Stewart_WNBA_Finals_2024.jpg"
+        },
+        {
+          "label": "Photograph · Sabrina Ionescu · John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+          "url": "https://commons.wikimedia.org/wiki/File:Sabrina_Ionescu_2024.jpg"
+        },
+        {
+          "label": "Photograph · Jonquel Jones · John McClellan (John Mac) · CC BY-SA 2.0 · Wikimedia Commons (original photo; displayed at reduced size)",
+          "url": "https://commons.wikimedia.org/wiki/File:Jonquel_Jones_WNBA_Finals_2024.jpg"
+        },
+        {
+          "label": "Photo license · CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "label": "Photo license · CC BY-SA 2.0",
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "label": "Photo license · CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    {
       "slug": "becky-bonner-indiana-fever-championship-window",
       "type": "feature",
       "priority": 104000,

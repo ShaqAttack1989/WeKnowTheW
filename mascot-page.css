@@ -6,3 +6,48 @@
 .retired-mascot-section{background:#17131d;color:#fff}.retired-mascot-section .page-heading p{color:#d4cad9}.retired-mascot-section .kicker{color:var(--mascot-lime)!important}.retired-mascot-section .mascot-card{background:#28212e;border-color:#403647}.retired-mascot-section .mascot-card h3{color:#fff}.retired-mascot-section .mascot-card .mascot-species,.retired-mascot-section .mascot-card p.mascot-teaser{color:#d0c7d5}.retired-mascot-section .mascot-card-actions a{background:rgba(255,255,255,.1);color:#fff}.retired-mascot-section .mascot-card-actions button{background:var(--mascot-lime);color:#17131d}.mascot-source-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:1.2rem}.mascot-source-grid a{padding:1rem;border-radius:18px;background:#f2ecf6;color:#351355;text-decoration:none}.mascot-source-grid strong,.mascot-source-grid span{display:block}.mascot-source-grid span{margin-top:.35rem;color:#746a7a;font-size:.73rem;line-height:1.4}.locker-mascot-archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.locker-mascot-card{padding:1.1rem;border:1px solid #e3d9e8;border-radius:22px;background:#fff}.locker-mascot-card span{font-size:.65rem;font-weight:950;letter-spacing:.1em;color:#6c2ad9}.locker-mascot-card h3{margin:.4rem 0}.locker-mascot-card p{margin:0;color:#6b6370;line-height:1.5}.locker-mascot-card a{display:inline-flex;margin-top:.8rem;color:#4f1e94;font-weight:900;text-decoration:none}
 @media(max-width:920px){.mascot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mascot-dialog-layout{grid-template-columns:1fr}.mascot-dialog-photo,.mascot-dialog-photo img{min-height:330px;max-height:440px}.mascot-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.locker-mascot-archive{grid-template-columns:1fr}}
 @media(max-width:620px){.mascot-grid,.mascot-note-grid,.mascot-source-grid{grid-template-columns:1fr}.mascot-toolbar{display:grid;grid-template-columns:1fr}.mascot-toolbar input,.mascot-toolbar select{width:100%;min-width:0}.mascot-fact-grid{grid-template-columns:1fr}.mascot-dialog{width:calc(100vw - 18px);border-radius:20px}.mascot-dialog-photo,.mascot-dialog-photo img{min-height:280px}}
+
+
+.mascot-awards-section{background:linear-gradient(145deg,#f4effa,#f7fbf8)}
+.mascot-award-dashboard{display:grid;gap:1rem}
+.mascot-award-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.mascot-award-metric{min-width:0;padding:1rem 1.1rem;border:1px solid #e1d7e8;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(27,16,41,.05)}
+.mascot-award-metric strong,.mascot-award-metric span,.mascot-award-metric small{display:block}
+.mascot-award-metric strong{font-size:2.1rem;line-height:1;color:#24122e;font-variant-numeric:tabular-nums}
+.mascot-award-metric span{margin:.48rem 0 .2rem;font-size:.88rem;font-weight:950;color:#3b2148}
+.mascot-award-metric small{color:#756c7b;font-size:.8rem;line-height:1.35}
+.mascot-award-campaign{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;border-radius:22px;background:#17131d;color:#fff}
+.mascot-award-campaign span,.mascot-award-campaign strong{display:block}
+.mascot-award-campaign span{font-size:.65rem;font-weight:950;letter-spacing:.11em;color:#6eceb2}
+.mascot-award-campaign strong{margin:.25rem 0;font-size:1.3rem}
+.mascot-award-campaign p{margin:0 0 .35rem;color:#ede7f1;line-height:1.4}
+.mascot-award-campaign small{color:#cfc4d6;line-height:1.45;font-size:.82rem}
+.mascot-award-campaign>a{flex:0 0 auto;padding:.75rem 1rem;border-radius:999px;background:#6eceb2;color:#101511;text-decoration:none;font-size:.78rem;font-weight:950}
+.mascot-award-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mascot-award-nominee{min-width:0;padding:1.1rem;border:1px solid #e4dae9;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(32,18,48,.06)}
+.mascot-award-nominee>header{display:flex;align-items:center;gap:.8rem;padding-bottom:.8rem;border-bottom:1px solid #eee8f1}
+.mascot-award-photo{width:68px;height:68px;flex:0 0 68px;overflow:hidden;border-radius:18px;background:#6eceb2;display:grid;place-items:center;color:#111;font-weight:950}
+.mascot-award-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.mascot-award-team{font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;font-weight:950;color:#56766a}
+.mascot-award-nominee h3{margin:.25rem 0;font-size:1.3rem}
+.mascot-award-nominee>header p{margin:0;color:#706775;font-size:.76rem;font-weight:850}
+.mascot-award-nominee section{padding-top:.8rem}
+.mascot-award-nominee h4,.mascot-award-profile-group h4{margin:0 0 .45rem;color:#4e2469;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+.mascot-award-nominee ul,.mascot-award-profile-group ul{display:grid;gap:.55rem;list-style:none;padding:0;margin:0}
+.mascot-award-nominee li,.mascot-award-profile-group li{padding:.7rem .75rem;border-radius:14px;background:#f7f3f9}
+.mascot-award-nominee li strong,.mascot-award-nominee li span,.mascot-award-profile-group li strong,.mascot-award-profile-group li span{display:block}
+.mascot-award-nominee li p,.mascot-award-profile-group li span{margin:.25rem 0;color:#6a6270;font-size:.84rem;line-height:1.45}
+.mascot-award-nominee li a,.mascot-award-profile-group li a{display:inline-block;margin-top:.28rem;color:#4c2274;font-size:.78rem;font-weight:900;text-decoration:none}
+.mascot-award-wins ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mascot-award-empty{color:#6d6472;font-size:.76rem;line-height:1.45}
+.mascot-award-method{margin:.15rem 0 0;color:#716878;font-size:.83rem;line-height:1.5}
+.mascot-award-method a{color:#4d2175;font-weight:900}
+.mascot-award-profile{margin:1rem 0;padding:1rem;border-radius:20px;background:#f4effa;border:1px solid #e3d8eb}
+.mascot-award-profile-head .eyebrow{margin:0 0 .35rem;color:#64328c;font-weight:950}
+.mascot-award-profile-head h3{margin:0 0 .3rem;font-size:1.05rem;color:#23162a}
+.mascot-award-profile-head>p:last-child{margin:0;color:#716878;font-size:.77rem;font-weight:850}
+.mascot-award-profile-group{margin-top:.8rem}
+.mascot-award-profile-note{margin:.8rem 0;color:#6a6170;font-size:.8rem;line-height:1.45}
+.mascot-award-profile-link{color:#4f2478;font-size:.75rem;font-weight:950;text-decoration:none}
+@media(max-width:900px){.mascot-award-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mascot-award-ledger{grid-template-columns:1fr}.mascot-award-campaign{align-items:flex-start;flex-direction:column}.mascot-award-campaign>a{width:100%;text-align:center}.mascot-award-wins ul{grid-template-columns:1fr}.mascot-award-profile-group li{display:grid;gap:.3rem}}

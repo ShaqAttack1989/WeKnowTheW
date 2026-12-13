@@ -1,4 +1,4 @@
-const MASCOT_UPDATED='Aug 23, 2026';
+const MASCOT_UPDATED='Dec 13, 2026';
 
 const MASCOT_TEAMS={
   'atlanta-dream':{team:'Atlanta Dream',primary:'#C8102E',secondary:'#69B3E7'},
@@ -43,7 +43,15 @@ const CURRENT_MASCOTS=[
   {
     id:'violet-raven',slug:'golden-state-valkyries',name:'Violet',displayName:'Violet the Raven',species:'Raven',debut:'Aug. 11, 2025',number:'',pronouns:'she/her',
     bio:'Violet, or Vi, is the Golden State Valkyries’ raven and captain of The Flock. The raven connects to Valkyrie lore, while Violet’s personality leans clever, playful and a little shiny-object obsessed. Her sports glasses are part fashion, part function.',
-    facts:['Nickname: Vi','Captain of The Flock','Collects shiny things','Sports glasses help her near-sighted vision','Signature pose: the V'],
+    facts:['Nickname: Vi','Captain of The Flock','Collects shiny things','Sports glasses help her near-sighted vision','2026 Mascot Awards finalist for Rising Star and Best Dance Performance','Signature pose: the V'],
+    awardTracker:{
+      campaign:{season:2026,program:'Mascot Hall of Fame Golden Reggy',status:'Voting open',deadline:'December 20, 2026 at 11:59 p.m. ET',results:'January 2027',overviewUrl:'https://mascothalloffame.com/news/2026-awards/'},
+      nominations:[
+        {season:2026,category:'Rising Star Award',detail:'Finalist in the award for mascots five years old or younger.',sourceUrl:'https://mascothalloffame.com/mascot-awards/2026-rising-star-award/',sourceLabel:'Mascot Hall of Fame · Rising Star finalists'},
+        {season:2026,category:'Best Dance Performance',detail:'Finalist through the Ellie birthday collaboration with Ellie and Skye.',sourceUrl:'https://valkyries.wnba.com/news/violet-nominated-for-two-2026-mascot-awards',sourceLabel:'Golden State Valkyries · Violet’s nominations'}
+      ],
+      wins:[]
+    },
     source:'https://valkyries.com/entertainment-teams/violet/',sourceLabel:'Golden State Valkyries · Violet',
     image:'https://cdn.wnba.com/sites/1611661331/2025/09/204_08112025_Sun_Valkyries_Graham_1769.jpg',imageCredit:'Golden State Valkyries'
   },
@@ -77,7 +85,18 @@ const CURRENT_MASCOTS=[
   {
     id:'ellie-elephant',slug:'new-york-liberty',name:'Ellie',displayName:'Ellie the Elephant',species:'Elephant',debut:'2021',number:'#00',pronouns:'she/her',
     bio:'Ellie became the Liberty’s official mascot when the franchise made Brooklyn home in 2021. Her elephant identity nods to the famous Brooklyn Bridge elephant crossing, while her name references Ellis Island. The crown, braid, fashion and dance vocabulary turned her into a culture star far beyond game night.',
-    facts:['Named for Ellis Island','Brooklyn Bridge elephant history inspired the character','Signature move: the Ellie Stomp','Known for custom fashion, braids and viral dance performances','Replaced Maddie when the Liberty moved into their Brooklyn era'],
+    facts:['Named for Ellis Island','Brooklyn Bridge elephant history inspired the character','Signature move: the Ellie Stomp','Known for custom fashion, braids and viral dance performances','2026 Mascot Awards finalist in two categories, with three Best Dance Performance entries','Replaced Maddie when the Liberty moved into their Brooklyn era'],
+    awardTracker:{
+      campaign:{season:2026,program:'Mascot Hall of Fame Golden Reggy',status:'Voting open',deadline:'December 20, 2026 at 11:59 p.m. ET',results:'January 2027',overviewUrl:'https://mascothalloffame.com/news/2026-awards/'},
+      nominations:[
+        {season:2026,category:'Major League Mascot of the Year',detail:'One of six major-league finalists.',sourceUrl:'https://mascothalloffame.com/news/2026-major-league-mascot-of-the-year/',sourceLabel:'Mascot Hall of Fame · Major League finalists'},
+        {season:2026,category:'Best Dance Performance',detail:'Three finalist entries: Whitney Houston tribute, Michael Jackson tribute, and Ellie’s birthday collaboration featuring Violet and Skye.',sourceUrl:'https://mascothalloffame.com/mascot-awards/2026-best-dance-performance/',sourceLabel:'Mascot Hall of Fame · Dance finalists'}
+      ],
+      wins:[
+        {season:2022,program:'WNBA All-Star Mascot Dance Battle',title:'Dance Battle title',sourceUrl:'https://liberty.wnba.com/ellie-the-elephant',sourceLabel:'New York Liberty · Ellie highlight reel'},
+        {season:2024,program:'WNBA All-Star Mascot Dance Battle',title:'Dance Battle title',sourceUrl:'https://liberty.wnba.com/ellie-the-elephant',sourceLabel:'New York Liberty · Ellie highlight reel'}
+      ]
+    },
     source:'https://liberty.wnba.com/ellie-the-elephant',sourceLabel:'New York Liberty · Ellie the Elephant',
     image:'https://media.them.us/photos/6633c4d6ef66672c7325c0f0/master/pass/ellie.jpg',imageCredit:'Ellie game photo'
   },

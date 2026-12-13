@@ -2,6 +2,85 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "ellie-2026-mascot-awards-nominations",
+      "type": "byte",
+      "priority": 102001,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · NEW YORK LIBERTY",
+      "title": "Big Ellie Is Up for Two 2026 Mascot Awards",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "week": "NEW YORK LIBERTY · COURTSIDE CULTURE",
+      "dek": "Ellie is a finalist for Major League Mascot of the Year and Best Dance Performance. The 2026 Golden Reggy vote is open through December 20.",
+      "teams": [
+        "New York Liberty",
+        "Golden State Valkyries",
+        "Chicago Sky"
+      ],
+      "players": [],
+      "image": "https://mascothalloffame.com/wp-content/uploads/2026/10/Ellie-1024x256.png",
+      "storyImage": "https://mascothalloffame.com/wp-content/uploads/2026/10/Ellie-1024x256.png",
+      "imageAlt": "Mascot Hall of Fame 2026 awards graphic featuring Ellie of the New York Liberty.",
+      "imageFit": "cover",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://mascothalloffame.com/news/2026-major-league-mascot-of-the-year/",
+      "storyImageSourceUrl": "https://mascothalloffame.com/news/2026-major-league-mascot-of-the-year/",
+      "storyImageCaption": "Ellie’s 2026 Mascot Awards nominee graphic. Image: Mascot Hall of Fame.",
+      "storyLead": [
+        "Big Ellie has a two-category ballot in front of her. The New York Liberty mascot is one of six finalists for Major League Mascot of the Year and is also a finalist for Best Dance Performance in the 2026 Mascot Hall of Fame Awards, known as the Golden Reggys.",
+        "The dance nomination comes with a little extra choreography: the official ballot lists three Ellie performances in the four-entry field."
+      ],
+      "sections": [
+        {
+          "title": "Three Ellie routines made the dance shortlist",
+          "paragraphs": [
+            "Ellie’s Best Dance Performance entries include a Whitney Houston tribute at the Liberty’s 2026 home opener, a Michael Jackson tribute that went viral in May, and a birthday collaboration featuring Golden State Valkyries mascot Violet and Chicago Sky mascot Skye.",
+            "The Mascot Hall of Fame says judges consider choreography, execution, creativity and crowd reaction. The nominee list gives Ellie a rare three spots in one category."
+          ]
+        },
+        {
+          "title": "Violet is nominated, too",
+          "paragraphs": [
+            "Golden State’s Violet has her own two-category campaign: Rising Star and Best Dance Performance. The Valkyries say her dance nomination came from the birthday collaboration with Ellie and Skye at Barclays Center.",
+            "The new WNBA mascot awards tracker records four 2026 category nominations across Ellie and Violet. It keeps Ellie’s WNBA All-Star Dance Battle titles from 2022 and 2024 in a separate wins ledger, so those honors do not get blended into this year’s Golden Reggy results."
+          ]
+        },
+        {
+          "title": "Voting is open through December 20",
+          "paragraphs": [
+            "Fans can vote once every 12 hours through 11:59 p.m. ET on Sunday, December 20. Fan votes count for 70% of the result, with industry votes at 20% and the Mascot Hall of Fame Committee at 10%. Winners are scheduled to be announced in January.",
+            "No 2026 Golden Reggy winners have been announced yet. Ellie’s profile, the New York Liberty team hub and the mascot-page dashboard now track the nominations and the results as they arrive."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Mascot Hall of Fame · 2026 Awards and voting rules",
+          "url": "https://mascothalloffame.com/news/2026-awards/"
+        },
+        {
+          "label": "Mascot Hall of Fame · Major League Mascot finalists",
+          "url": "https://mascothalloffame.com/news/2026-major-league-mascot-of-the-year/"
+        },
+        {
+          "label": "Mascot Hall of Fame · Best Dance Performance finalists",
+          "url": "https://mascothalloffame.com/mascot-awards/2026-best-dance-performance/"
+        },
+        {
+          "label": "Golden State Valkyries · Violet’s two nominations",
+          "url": "https://valkyries.wnba.com/news/violet-nominated-for-two-2026-mascot-awards"
+        },
+        {
+          "label": "New York Liberty · Ellie profile and All-Star dance titles",
+          "url": "https://liberty.wnba.com/ellie-the-elephant"
+        },
+        {
+          "label": "Vote in the 2026 Mascot Awards",
+          "url": "https://mascothalloffame.com/news/2026-awards/"
+        }
+      ]
+    },
+    {
       "slug": "james-wade-new-york-liberty-championship-stability",
       "type": "feature",
       "priority": 105000,

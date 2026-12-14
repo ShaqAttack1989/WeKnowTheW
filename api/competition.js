@@ -1,5 +1,8 @@
 const SCOREBOARD='https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard';
-const EAST=new Set(['Atlanta Dream','Chicago Sky','Connecticut Sun','Indiana Fever','New York Liberty','Toronto Tempo','Washington Mystics']);
+const EAST_BY_SEASON={
+  2026:new Set(['Atlanta Dream','Chicago Sky','Connecticut Sun','Indiana Fever','New York Liberty','Toronto Tempo','Washington Mystics']),
+  2027:new Set(['Atlanta Dream','Chicago Sky','Houston Comets','Indiana Fever','New York Liberty','Toronto Tempo','Washington Mystics'])
+};
 const WEST=new Set(['Dallas Wings','Golden State Valkyries','Las Vegas Aces','Los Angeles Sparks','Minnesota Lynx','Phoenix Mercury','Portland Fire','Seattle Storm']);
 
 function scoreValue(value){
@@ -38,8 +41,8 @@ async function fetchType(season,type){
   return fetchScoreboard(`${SCOREBOARD}?limit=1000&dates=${season}&seasontype=${type}`);
 }
 
-function sameConference(a,b){return (EAST.has(a)&&EAST.has(b))||(WEST.has(a)&&WEST.has(b));}
-function cupPool(g){return g.date>='2026-06-01'&&g.date<='2026-06-17'&&sameConference(g.homeTeam,g.awayTeam);}
+function sameConference(a,b,season=2026){const east=EAST_BY_SEASON[season]||EAST_BY_SEASON[2026];return (east.has(a)&&east.has(b))||(WEST.has(a)&&WEST.has(b));}
+function cupPool(g,season=2026){return g.date>=`${season}-06-01`&&g.date<=`${season}-06-17`&&sameConference(g.homeTeam,g.awayTeam,season);}
 function gameKey(g={}){return `${g.date}|${[g.homeTeam,g.awayTeam].sort().join('|')}`;}
 function mergeGames(primary=[],authoritative=[]){
   const map=new Map(primary.map(game=>[gameKey(game),game]));
@@ -114,9 +117,10 @@ function playoffRound(game={}){
   return'First Round';
 }
 
-function standings(games){
-  const map=new Map(),ensure=n=>{if(!map.has(n))map.set(n,{team:n,wins:0,losses:0,conference:EAST.has(n)?'Eastern':'Western'});return map.get(n);};
-  [...EAST,...WEST].forEach(ensure);
+function standings(games,season=2026){
+  const east=EAST_BY_SEASON[season]||EAST_BY_SEASON[2026];
+  const map=new Map(),ensure=n=>{if(!map.has(n))map.set(n,{team:n,wins:0,losses:0,conference:east.has(n)?'Eastern':'Western'});return map.get(n);};
+  [...east,...WEST].forEach(ensure);
   for(const g of games.filter(x=>x.completed&&scoreValue(x.homeScore)!==null&&scoreValue(x.awayScore)!==null&&Number(x.homeScore)!==Number(x.awayScore))){
     const h=ensure(g.homeTeam),a=ensure(g.awayTeam);
     if(Number(g.homeScore)>Number(g.awayScore)){h.wins++;a.losses++;}else{a.wins++;h.losses++;}
@@ -139,7 +143,8 @@ function series(games){
 
 module.exports=async function handler(req,res){
   if(req.method!=='GET'){res.setHeader('Allow','GET');return res.status(405).json({error:'Method not allowed'});}
-  const season=Number(req.query.season)||2026;
+  const requestedSeason=Number(req.query.season);
+  const season=Number.isInteger(requestedSeason)&&requestedSeason>=1997&&requestedSeason<=2100?requestedSeason:2027;
   res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
 
   const [regularResult,postseasonResult]=await Promise.allSettled([fetchType(season,2),fetchType(season,3)]);
@@ -157,17 +162,22 @@ module.exports=async function handler(req,res){
   if(regularResult.status==='rejected')providerErrors.push(`regular season: ${regularResult.reason?.message||'unavailable'}`);
   if(postseasonResult.status==='rejected')providerErrors.push(`postseason: ${postseasonResult.reason?.message||'unavailable'}`);
 
-  let pool=regular.filter(cupPool);
+  let pool=regular.filter(game=>cupPool(game,season));
   if(season===2026)pool=mergeGames(pool,CUP_2026_LATE_RESULTS);
-  let finals=regular.filter(g=>g.date==='2026-06-30'&&((g.homeTeam==='New York Liberty'&&g.awayTeam==='Las Vegas Aces')||(g.awayTeam==='New York Liberty'&&g.homeTeam==='Las Vegas Aces')));
+  const cupFinalDate=`${season}-06-${season===2026?'30':'29'}`;
+  let finals=regular.filter(game=>game.date===cupFinalDate);
   if(season===2026)finals=mergeGames(finals,[CUP_2026_FINAL]);
+  const playoffStart=season===2026?'2026-09-27':`${season}-09-19`;
+  const seasonPage=String(season);
 
   return res.status(200).json({
     updatedAt:new Date().toISOString(),season,
-    cup:{poolGames:pool,championshipGames:finals,standings:standings(pool),champion:season===2026?'New York Liberty':null,complete:season===2026},
-    playoffs:{games:postseason,series:series(postseason),starts:'2026-09-27',started:Date.now()>=Date.parse('2026-09-27T00:00:00-04:00')},
-    sources:{cup:'https://www.wnba.com/commissioners-cup/2026/about-the-cup',cupResults:'https://www.wnba.com/news/category/2026-commissioners-cup',cupFinal:'https://www.wnba.com/commissioners-cup/2026/leaderboard',playoffs:'https://www.wnba.com/playoffs/2026'},
+    cup:{poolGames:pool,championshipGames:finals,championshipDate:cupFinalDate,standings:standings(pool,season),champion:season===2026?'New York Liberty':null,complete:season===2026},
+    playoffs:{games:postseason,series:series(postseason),starts:playoffStart,started:Date.now()>=Date.parse(`${playoffStart}T00:00:00-04:00`)},
+    sources:{cup:`https://www.wnba.com/commissioners-cup/${seasonPage}/about-the-cup`,cupResults:`https://www.wnba.com/news/category/${seasonPage}-commissioners-cup`,cupFinal:`https://www.wnba.com/commissioners-cup/${seasonPage}/leaderboard`,playoffs:`https://www.wnba.com/playoffs/${seasonPage}`},
     providerErrors,
-    sourceVersion:'20261101-finals-complete-v1'
+    sourceVersion:'20261214-season-aware-v1'
   });
 };
+
+

@@ -1,4 +1,9 @@
-let gamesPayload=null,competitionPayload=null,gamesMode='upcoming',gamesTeam='all',gamesCompetition='playoffs',gamesRefreshActive=false,liveRefreshActive=false;
+const gamesParams=new URLSearchParams(location.search);
+const requestedSeason=Number(gamesParams.get('season'));
+let gamesSeason=requestedSeason===2026?2026:2027;
+const requestedTeam=typeof teamBySlug==='function'?teamBySlug(gamesParams.get('team')||''):null;
+let gamesTeam=requestedTeam?String(requestedTeam.name).toLowerCase().replace(/[^a-z0-9]/g,''):'all';
+let gamesPayload=null,competitionPayload=null,gamesMode=gamesSeason===2026?'past':'upcoming',gamesCompetition=['season','cup','playoffs'].includes(gamesParams.get('competition'))?gamesParams.get('competition'):'season',gamesRefreshActive=false,liveRefreshActive=false;
 
 const CUP_2026_CLIENT_FALLBACK=[
   {id:'2026-commissioners-cup-final',date:'2026-06-30',startTimeUtc:'2026-06-30T20:00:00-04:00',homeTeam:'New York Liberty',awayTeam:'Las Vegas Aces',homeScore:93,awayScore:85,status:'Final',state:'post',completed:true,officialFallback:true,broadcasts:['Prime Video']},
@@ -66,7 +71,7 @@ function withPlayoffSeries(items=[]){
 function compGames(){
   if(gamesCompetition==='cup'){
     const apiGames=[...(competitionPayload?.cup?.poolGames||[]),...(competitionPayload?.cup?.championshipGames||[])];
-    return mergeUnique(apiGames,CUP_2026_CLIENT_FALLBACK);
+    return mergeUnique(apiGames,gamesSeason===2026?CUP_2026_CLIENT_FALLBACK:[]);
   }
   if(gamesCompetition==='playoffs')return withPlayoffSeries(competitionPayload?.playoffs?.games||[]);
   return null;
@@ -97,17 +102,27 @@ function renderGames(){
   const items=WGameCards.filter(source||[],gamesTeam);
   const label=gamesCompetition==='cup'?'Commissioner’s Cup':gamesCompetition==='playoffs'?'Playoffs':'Regular Season';
   const seriesKey=document.getElementById('gamesSeriesKey');if(seriesKey)seriesKey.hidden=gamesCompetition!=='playoffs';
-  title.textContent=`${label} · ${gamesMode==='live'?'Live':gamesMode==='upcoming'?'Upcoming':'Past'} Games`;
+  title.textContent=`${gamesSeason} ${gamesSeason===2026?'Archive · ':''}${label} · ${gamesMode==='live'?'Live':gamesMode==='upcoming'?'Upcoming':'Past'} Games`;
   live?.classList.toggle('active',gamesMode==='live');past?.classList.toggle('active',gamesMode==='past');upcoming?.classList.toggle('active',gamesMode==='upcoming');
   live?.setAttribute('aria-pressed',String(gamesMode==='live'));past?.setAttribute('aria-pressed',String(gamesMode==='past'));upcoming?.setAttribute('aria-pressed',String(gamesMode==='upcoming'));
-  if(!items.length&&gamesCompetition==='playoffs'&&!competitionPayload?.playoffs?.started){list.innerHTML='<div class="schedule-empty"><strong>Playoffs begin Sept. 27.</strong><p>The postseason schedule and results will populate here as soon as they are published.</p></div>';return;}
-  list.innerHTML=WGameCards.render(items,gamesMode,{limit:60,standings:gamesPayload.standings||[]});
+  if(!items.length&&gamesCompetition==='season'&&gamesSeason===2027&&gamesMode==='upcoming'&&gamesPayload.seasonStatus==='preseason'){
+    list.innerHTML='<div class="schedule-empty"><strong>2027 games tip off May 7.</strong><p>The 50-game schedule is being loaded from the official WNBA slate. Live standings begin after the first completed game.</p><a href="/live-stats.html?season=2026">Open 2026 stats archive →</a></div>';return;
+  }
+  if(!items.length&&gamesCompetition==='playoffs'&&!competitionPayload?.playoffs?.started){
+    const start=competitionPayload?.playoffs?.starts||`${gamesSeason}-09-19`;
+    const displayDate=new Date(`${start}T12:00:00-04:00`).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+    list.innerHTML=`<div class="schedule-empty"><strong>${gamesSeason} Playoffs begin ${displayDate}.</strong><p>The postseason schedule and results will appear here when the bracket is set.</p></div>`;return;
+  }
+  if(!items.length&&gamesCompetition==='cup'&&gamesSeason===2027){
+    list.innerHTML='<div class="schedule-empty"><strong>2027 Commissioner’s Cup pool play: June 1–17.</strong><p>The championship is scheduled for June 29. Matchups and results will update here.</p></div>';return;
+  }
+  list.innerHTML=WGameCards.render(items,gamesMode,{limit:400,standings:gamesPayload.standings||[]});
 }
 function setStatus(note=''){
   const status=document.getElementById('gamesStatus');if(!status||!gamesPayload)return;
   const liveCount=gamesCompetition==='playoffs'?(competitionPayload?.playoffs?.games||[]).filter(game=>String(game.state||'').toLowerCase()==='in').length:(gamesPayload.liveGames||[]).length;
   const label=gamesCompetition==='playoffs'?'Playoff':gamesCompetition==='cup'?'Commissioner’s Cup':'Regular-season';
-  status.textContent=liveCount?`${liveCount} live now · scores refresh every 10 seconds · ${note||'where to watch synced to WNBA.com'} · Eastern Time`:`${label} slate current · ${note||'schedule connected'} · Eastern Time`;
+  status.textContent=liveCount?`${liveCount} live now · scores refresh every 10 seconds · ${note||'where to watch synced to WNBA.com'} · Eastern Time`:`${gamesSeason} ${label.toLowerCase()} slate · ${note||'schedule connected'} · Eastern Time`;
 }
 async function fetchFreshLive(cacheBust=Date.now()){
   const response=await fetch(`/api/live-games?cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}),payload=await response.json().catch(()=>({}));
@@ -119,7 +134,7 @@ function mergeVerifiedLive(current=[],payload={}){
   return fresh.length||payload.liveStatusVerified===true?fresh:(Array.isArray(current)?current:[]);
 }
 async function refreshLiveGames(){
-  if(liveRefreshActive||!gamesPayload)return;
+  if(liveRefreshActive||!gamesPayload||gamesSeason!==2027)return;
   liveRefreshActive=true;
   try{
     const payload=await fetchFreshLive();
@@ -147,13 +162,22 @@ document.getElementById('gamesLiveToggle')?.addEventListener('click',()=>{gamesM
 document.getElementById('gamesUpcomingToggle')?.addEventListener('click',()=>{gamesMode='upcoming';renderGames();});
 document.getElementById('gamesPastToggle')?.addEventListener('click',()=>{gamesMode='past';renderGames();});
 document.getElementById('gamesTeamFilter')?.addEventListener('change',e=>{gamesTeam=e.target.value||'all';renderGames();});
+document.getElementById('gamesSeasonFilter')?.addEventListener('change',event=>{
+  gamesSeason=Number(event.target.value)===2026?2026:2027;
+  gamesCompetition='season';gamesMode=gamesSeason===2026?'past':'upcoming';
+  document.querySelectorAll('[data-games-competition]').forEach(button=>{const on=button.dataset.gamesCompetition==='season';button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});
+  const note=document.getElementById('gamesCompetitionNote');
+  if(note)note.textContent=gamesSeason===2026?'2026 regular-season archive · 44 games per team':'2027 season opens May 7 · 50 games per team';
+  const next=new URL(location.href);next.searchParams.set('season',String(gamesSeason));next.searchParams.delete('competition');history.replaceState(null,'',next);
+  loadGames(true);
+});
 document.querySelectorAll('[data-games-competition]').forEach(button=>button.addEventListener('click',()=>{
   gamesCompetition=button.dataset.gamesCompetition;
   document.querySelectorAll('[data-games-competition]').forEach(b=>{const on=b===button;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
   const note=document.getElementById('gamesCompetitionNote');
-  if(gamesCompetition==='cup'){gamesMode='past';if(note)note.textContent='2026 Cup complete · New York Liberty champions · pool play June 1–17, championship June 30';}
-  else if(gamesCompetition==='playoffs'){gamesMode=bestPlayoffMode();if(note)note.textContent=gamesMode==='live'?'Playoffs live now · scores refresh automatically':gamesMode==='upcoming'?'Finals Game 4: GSV 67, ATL 62 · Series tied 2–2 · Game 5 Oct. 26, 8 p.m. ET':'Finals Game 4: GSV 67, ATL 62 · Series tied 2–2 · Game 5 Oct. 26, 8 p.m. ET';}
-  else if(note)note.textContent='Regular-season schedule · where to watch from WNBA.com';
+  if(gamesCompetition==='cup'){gamesMode=gamesSeason===2026?'past':'upcoming';if(note)note.textContent=gamesSeason===2026?'2026 Cup archive · New York Liberty champions · pool play June 1–17, final June 30':'2027 Cup pool play June 1–17 · championship June 29';}
+  else if(gamesCompetition==='playoffs'){gamesMode=gamesSeason===2026?'past':bestPlayoffMode();if(note)note.textContent=gamesSeason===2026?'2026 playoff archive · full results and series history':gamesMode==='live'?'2027 Playoffs live now · scores refresh automatically':'2027 Playoffs begin September 19';}
+  else{gamesMode=gamesSeason===2026?'past':'upcoming';if(note)note.textContent=gamesSeason===2026?'2026 regular-season archive · 44 games per team':'2027 season opens May 7 · 50 games per team';}
   renderGames();
 }));
 
@@ -164,10 +188,10 @@ async function loadGames(initial=false){
   try{
     const cacheBust=Date.now();
     const [statsResult,compResult,officialScheduleResult,liveResult]=await Promise.allSettled([
-      fetch(`/api/stats?season=2026&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok||p.error)throw new Error(p.error||'Stats unavailable');return p;}),
-      fetch(`/api/competition?season=2026&v=20260823-3&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||'Competition feed unavailable');return p;}),
-      window.WGameBroadcasts?.loadOfficialSchedule?.(initial)||Promise.resolve([]),
-      fetchFreshLive(cacheBust)
+      fetch(`/api/stats?season=${gamesSeason}&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok||p.error)throw new Error(p.error||'Stats unavailable');return p;}),
+      fetch(`/api/competition?season=${gamesSeason}&v=20261214-season-aware&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||'Competition feed unavailable');return p;}),
+      window.WGameBroadcasts?.loadOfficialSchedule?.(initial,gamesSeason)||Promise.resolve([]),
+      gamesSeason===2027?fetchFreshLive(cacheBust):Promise.resolve({games:[],todayGames:[]})
     ]);
     if(statsResult.status!=='fulfilled')throw statsResult.reason;
     let stats=statsResult.value;
@@ -188,9 +212,12 @@ async function loadGames(initial=false){
       const hasLive=gamesMode==='live',hasUpcoming=gamesMode==='upcoming';
       document.querySelectorAll('[data-games-competition]').forEach(button=>{const on=button.dataset.gamesCompetition==='playoffs';button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});
       const note=document.getElementById('gamesCompetitionNote');
-      if(note)note.textContent=hasLive?'Playoffs live now · scores refresh automatically':hasUpcoming?'Finals Game 4: GSV 67, ATL 62 · Series tied 2–2 · Game 5 Oct. 26, 8 p.m. ET':'Finals Game 4: GSV 67, ATL 62 · Series tied 2–2 · Game 5 Oct. 26, 8 p.m. ET';
+      if(note)note.textContent=gamesSeason===2026?'2026 playoff archive · full results and series history':hasLive?'2027 Playoffs live now · scores refresh automatically':hasUpcoming?'2027 Playoffs begin September 19':'2027 Playoffs begin September 19';
     }
-    WGameCards.populateFilter(document.getElementById('gamesTeamFilter'),stats);
+    const teamFilter=document.getElementById('gamesTeamFilter');
+    WGameCards.populateFilter(teamFilter,stats);
+    if(teamFilter&&gamesTeam!=='all'&&[...teamFilter.options].some(option=>option.value===gamesTeam))teamFilter.value=gamesTeam;
+    else if(teamFilter&&gamesTeam!=='all'){gamesTeam='all';teamFilter.value='all';}
     renderGames();
     setStatus(officialGames.length?'where to watch synced to official WNBA schedule':'broadcast schedule reconnecting');
     if(initial)WGameCards.loadArtwork().then(renderGames);
@@ -204,8 +231,15 @@ async function loadGames(initial=false){
   }finally{gamesRefreshActive=false;}
 }
 
+const gamesSeasonFilter=document.getElementById('gamesSeasonFilter');
+if(gamesSeasonFilter)gamesSeasonFilter.value=String(gamesSeason);
+const initialNote=document.getElementById('gamesCompetitionNote');
+if(initialNote&&gamesCompetition==='season')initialNote.textContent=gamesSeason===2026?'2026 regular-season archive · 44 games per team':'2027 season opens May 7 · 50 games per team';
 loadGames(true);
 setInterval(()=>{if(!document.hidden)refreshLiveGames();},10000);
 setInterval(()=>{if(!document.hidden)loadGames(false);},60000);
 window.addEventListener('focus',refreshLiveGames);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveGames();});
+
+
+

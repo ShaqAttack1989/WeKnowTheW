@@ -1,7 +1,7 @@
 const TEAM_GUIDES = {
   'atlanta-dream': {
     established:'2008', arena:'Gateway Center Arena', owner:'Larry Gottesdiener, Renee Montgomery & Suzanne Abair', gm:'Dan Padover', coach:'Karl Smesko',
-    intro:'Atlanta · franchise history, honors, culture, current players and the live 2026 season.',
+    intro:'Atlanta · franchise history, honors, culture, current players and the live 2027 season.',
     history:[
       ['2008','The Dream begins','Atlanta entered the WNBA as an expansion franchise and became the league’s home in the Southeast.'],
       ['2009','A cornerstone arrives','No. 1 pick Angel McCoughtry won Rookie of the Year and became the centerpiece of Atlanta’s first great era.'],
@@ -17,7 +17,7 @@ const TEAM_GUIDES = {
   },
   'chicago-sky': {
     established:'2006', arena:'Wintrust Arena', owner:'Michael Alter', gm:'Jeff Pagliocca', coach:'Tyler Marsh',
-    intro:'Chicago · the 2021 champions, current players and the live 2026 season.',
+    intro:'Chicago · the 2021 champions, current players and the live 2027 season.',
     history:[['2006','Chicago joins the W','The Sky debuted as an expansion team and built a permanent WNBA home in Chicago.'],['2014','First Finals run','A young core led Chicago to its first WNBA Finals.'],['2021','Champions at last','Candace Parker’s homecoming helped Courtney Vandersloot, Allie Quigley and the Sky win the franchise’s first title.'],['2025','Legends to the rafters','The Sky retired Candace Parker’s No. 3 and Allie Quigley’s No. 14.']],
     honors:[['1','WNBA championship','The 2021 Sky completed a memorable postseason run.'],['2015','League MVP','Elena Delle Donne won MVP while leading Chicago.'],['2','Retired numbers','Candace Parker No. 3 and Allie Quigley No. 14.'],['2×','Defensive Player of the Year','Sylvia Fowles won the award twice as a member of the Sky.']],
     uniforms:[['original','Sky blue and gold','The original palette tied the franchise name to Chicago’s open sky.'],['city','Chicago flag language','Stars, blue bands and red accents connect uniforms to the city flag.'],['rebel','Black alternate energy','Dark alternates give the bright Sky palette a tougher night-game edge.']],
@@ -34,6 +34,16 @@ const TEAM_GUIDES = {
     retired:{value:'0',title:'Sun Legends, not unavailable numbers',text:'Connecticut honors franchise greats in the rafters, but those numbers remain available for current players.'},
     people:[['OWNERSHIP','Fertitta Entertainment / Tilman J. Fertitta','The league approved the sale from the Mohegan Tribe in May 2026; the franchise becomes the Houston Comets in 2027.'],['2027 PRESIDENT OF BASKETBALL OPERATIONS','Jennifer Rizzotti','Rizzotti said she is moving with the franchise and will lead basketball operations in Houston.'],['2026 GENERAL MANAGER','Morgan Tuck','The Sun still list Tuck as general manager for the completed 2026 Connecticut season; Houston has not yet published a full 2027 basketball staff.'],['HEAD COACH','Rachid Meziane','Houston inherits the rights to existing player and coach contracts when the franchise transfers.'],['HOME COURTS','Mohegan Sun Arena → Toyota Center','Connecticut’s home through 2026; Houston begins play at Toyota Center in 2027.']],
     official:'https://www.wnba.com/team/1611661323/connecticut-sun', returnHub:'/houston-comets.html', returnHubLabel:'2027 Houston return hub'
+  },
+  'houston-comets': {
+    established:'1997', arena:'Toyota Center', owner:'Fertitta Entertainment / Tilman J. Fertitta', gm:'To be announced', coach:'To be announced',
+    intro:'Houston · the four-time champion returns in 2027 as the Connecticut franchise moves back to Space City under the Comets name.',
+    history:[['1997','One of the original eight','Houston joined the WNBA at launch and built the league’s first dynasty.'],['1997–2000','Four straight championships','The Comets won the first four WNBA titles, led by Cynthia Cooper, Sheryl Swoopes, Tina Thompson and head coach Van Chancellor.'],['1999–2026','Orlando to Connecticut','The operating franchise that becomes Houston began as the Orlando Miracle, relocated as the Connecticut Sun in 2003 and completed its final Connecticut season in 2026.'],['2027','The Comets return','The franchise moves to Houston, plays at Toyota Center and carries forward the Comets name and history.']],
+    honors:[['4×','WNBA champions','Houston won four consecutive championships from 1997 through 2000.'],['1997–2000','The league’s first dynasty','The Comets captured each of the WNBA’s first four championship series.'],['4 stars','A championship mark','The refreshed Comets primary icon honors the original four-title run.'],['2027','A new Houston chapter','The season schedule, roster and results will update as the Comets return to the floor.']],
+    uniforms:[['original','Red, blue and white','The original Comets identity remains one of the league’s most recognizable championship-era looks.'],['city','Four-star Comets return','Houston’s refreshed red, navy and silver identity links the returning name to its title history.'],['rebel','Comet in motion','The primary icon’s upward H and basketball comet point toward the franchise’s next chapter.']],
+    retired:{value:'TBA',title:'2027 honor roll',text:'The Houston return begins a new team-page chapter while preserving the original Comets championship history.'},
+    people:[['OWNERSHIP','Fertitta Entertainment / Tilman J. Fertitta','Fertitta Entertainment owns and operates the franchise relocating from Connecticut.'],['PRESIDENT OF BASKETBALL OPERATIONS','Jennifer Rizzotti','Rizzotti is moving with the franchise and will continue in a basketball-operations leadership role in Houston.'],['GENERAL MANAGER','To be announced','The 2027 Houston basketball staff will be updated when the team announces its leadership.'],['HEAD COACH','To be announced','The 2027 coaching staff will be added after an official announcement.'],['HOME COURT','Toyota Center','The Comets will play in downtown Houston.']],
+    official:'https://www.wnba.com/news/wnba-nba-approve-connecticut-sun-sale', returnHub:'/team.html?team=connecticut-sun', returnHubLabel:'2026 Connecticut Sun stats archive'
   },
   'dallas-wings': {
     established:'1998', arena:'College Park Center', owner:'Bill Cameron', gm:'Curt Miller', coach:'José Fernández',
@@ -168,3 +178,5 @@ const TEAM_GUIDES = {
 };
 
 function teamGuideBySlug(slug=''){return TEAM_GUIDES[slug]||null;}
+
+

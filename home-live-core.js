@@ -1,7 +1,7 @@
 function liveSafe(value=''){return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');}
 
 const EASTERN_TIME_ZONE='America/New_York';
-const HOME_TEAM_SLUGS={'Atlanta Dream':'atlanta-dream','Chicago Sky':'chicago-sky','Connecticut Sun':'connecticut-sun','Dallas Wings':'dallas-wings','Golden State Valkyries':'golden-state-valkyries','Indiana Fever':'indiana-fever','Las Vegas Aces':'las-vegas-aces','Los Angeles Sparks':'los-angeles-sparks','Minnesota Lynx':'minnesota-lynx','New York Liberty':'new-york-liberty','Phoenix Mercury':'phoenix-mercury','Portland Fire':'portland-fire','Seattle Storm':'seattle-storm','Toronto Tempo':'toronto-tempo','Washington Mystics':'washington-mystics'};
+const HOME_TEAM_SLUGS={'Atlanta Dream':'atlanta-dream','Chicago Sky':'chicago-sky','Houston Comets':'houston-comets','Connecticut Sun':'connecticut-sun','Dallas Wings':'dallas-wings','Golden State Valkyries':'golden-state-valkyries','Indiana Fever':'indiana-fever','Las Vegas Aces':'las-vegas-aces','Los Angeles Sparks':'los-angeles-sparks','Minnesota Lynx':'minnesota-lynx','New York Liberty':'new-york-liberty','Phoenix Mercury':'phoenix-mercury','Portland Fire':'portland-fire','Seattle Storm':'seattle-storm','Toronto Tempo':'toronto-tempo','Washington Mystics':'washington-mystics'};
 function homeTeamHref(name=''){const slug=HOME_TEAM_SLUGS[String(name).trim()]||'';return slug?`/team.html?team=${encodeURIComponent(slug)}`:'';}
 function homeTeamLink(name=''){const href=homeTeamHref(name);return href?`<a class="live-team-link" href="${href}" aria-label="Open ${liveSafe(name)} team dashboard">${liveSafe(name)}</a>`:liveSafe(name);}
 function formatPct(value){return Number.isFinite(Number(value)) ? Number(value).toFixed(3) : '—';}
@@ -68,6 +68,13 @@ function renderLiveStandings(){
   const overallButton=document.getElementById('overallToggle');
   const conferenceButton=document.getElementById('conferenceToggle');
   if(!table||!livePayload)return;
+  if(livePayload.seasonStatus==='preseason'){
+    title.textContent='Standings begin May 7';
+    table.innerHTML='<div class="page-note"><strong>The 2027 regular season opens May 7.</strong><p>View the full schedule now. Standings update after the first completed game.</p><a href="/games.html?season=2027">Open the 2027 schedule →</a> · <a href="/live-stats.html?season=2026">2026 stats archive</a></div>';
+    overallButton?.classList.add('active');conferenceButton?.classList.remove('active');
+    overallButton?.setAttribute('aria-pressed','true');conferenceButton?.setAttribute('aria-pressed','false');
+    return;
+  }
   if(liveMode==='conference'){
     title.textContent='Conference Standings';
     table.innerHTML=conferenceMarkup(livePayload.conferenceStandings);
@@ -186,9 +193,9 @@ async function loadHomeLive(initial=false){
   if(!table||!results)return;
   try{
     const [statsResult,liveResult,playoffResult]=await Promise.allSettled([
-      homeJson('/api/stats?season=2026'),
+      homeJson('/api/stats?season=2027'),
       fetchFreshHomeLive(),
-      homeJson('/api/competition?season=2026')
+      homeJson('/api/competition?season=2027')
     ]);
     if(statsResult.status!=='fulfilled')throw statsResult.reason;
     const payload=statsResult.value;
@@ -222,3 +229,5 @@ setInterval(()=>{if(!document.hidden)refreshHomeLiveGames();},10000);
 setInterval(()=>{if(!document.hidden)loadHomeLive(false);},60000);
 window.addEventListener('focus',refreshHomeLiveGames);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHomeLiveGames();});
+
+

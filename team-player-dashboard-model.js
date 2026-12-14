@@ -7,6 +7,7 @@
     atlantadream:'ATL',atl:'ATL',
     chicagosky:'CHI',chi:'CHI',
     connecticutsun:'CON',con:'CON',
+    houstoncomets:'HOU',hou:'HOU',
     dallaswings:'DAL',dal:'DAL',
     goldenstatevalkyries:'GSV',gsv:'GSV',
     indianafever:'IND',ind:'IND',
@@ -77,3 +78,4 @@
   }
   return {build,key,metric,number,percentage,perGame,searchPlayers,sortPlayers,teamCode};
 });
+

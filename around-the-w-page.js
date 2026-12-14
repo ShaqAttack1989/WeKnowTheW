@@ -18,9 +18,11 @@ function standingsMarkup(items=[]){
   return table+standingsDetails();
 }
 
+let directorySeasonStatus='preseason';
 function posterCard(team,record,href){
-  const recordText=team.recordLabel||(record?`${record.wins}-${record.losses}`:'2026');
-  const pct=record&&Number.isFinite(Number(record.win_percentage))?Number(record.win_percentage).toFixed(3):'Season';
+  const hasPlayed=Boolean(record&&(Number(record.games_played||0)>0||Number(record.wins||0)+Number(record.losses||0)>0));
+  const recordText=team.recordLabel||(hasPlayed?`${record.wins}-${record.losses}`:directorySeasonStatus==='preseason'?'2027':'—');
+  const pct=hasPlayed&&Number.isFinite(Number(record.win_percentage))?Number(record.win_percentage).toFixed(3):directorySeasonStatus==='preseason'?'Opens May 7':directorySeasonStatus==='complete'?'Season complete':'2027 season';
   const link=href||`/team.html?team=${encodeURIComponent(team.slug)}`;
   const poster=team.poster||'';
   const footNote=team.note||(record?`${pct} win percentage`:'Franchise home');
@@ -31,10 +33,11 @@ function posterCard(team,record,href){
   </a>`;
 }
 
-function houstonPreviewCard(){
-  const houston={slug:'houston-comets',name:'Houston Comets',city:'Houston',tag:'HOU',primary:'#C8102E',secondary:'#0C2340',accent:'#A7A8AA',text:'#FFFFFF',logo:'https://cdn.wnba.com/sites/1611661316/2026/10/houCOMETS-primary-icon-full-color.png',note:'New identity revealed Oct. 29 · Toyota Center',recordLabel:'2027'};
-  return `<div class="directory-expansion-label"><span>NEW IDENTITY · 2027 RETURN</span><strong>She’s back: Houston Comets</strong></div>
-  ${posterCard(houston,null,'/houston-comets.html').replace('team-directory-card approved-local-poster','team-directory-card approved-local-poster expansion-preview-card')}`;
+function connecticutArchiveCard(){
+  const team=TEAM_ARCHIVE_DATA.find(item=>item.slug==='connecticut-sun');
+  if(!team)return '';
+  return `<div class="directory-expansion-label"><span>2026 SEASON ARCHIVE</span><strong>Connecticut’s final season hub</strong></div>
+  ${posterCard({...team,recordLabel:'2026 archive',note:'Final Connecticut season'},null,'/team.html?team=connecticut-sun').replace('team-directory-card approved-local-poster','team-directory-card approved-local-poster expansion-preview-card')}`;
 }
 
 function clevelandPreviewCard(){
@@ -49,7 +52,7 @@ function renderDirectory(records=[]){
     const record=records.find(r=>norm(r.team?.full_name)===norm(team.name));
     return posterCard(team,record);
   }).join('');
-  grid.innerHTML=currentCards+houstonPreviewCard()+clevelandPreviewCard();
+  grid.innerHTML=currentCards+connecticutArchiveCard()+clevelandPreviewCard();
 }
 
 async function loadAround(){
@@ -59,13 +62,16 @@ async function loadAround(){
   renderDirectory();
 
   try{
-    const response=await fetch('/api/stats?season=2026',{headers:{Accept:'application/json'},cache:'no-store'});
+    const response=await fetch('/api/stats?season=2027',{headers:{Accept:'application/json'},cache:'no-store'});
     const payload=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(payload.error||'Live data unavailable');
     const standings=Array.isArray(payload.standings)?payload.standings:[];
-    table.innerHTML=standings.length?standingsMarkup(standings):'<div style="padding:24px"><strong>Live standings are temporarily unavailable.</strong><p>The team directory still works.</p></div>';
+    directorySeasonStatus=payload.seasonStatus||'preseason';
+    table.innerHTML=payload.seasonStatus==='preseason'
+      ? '<div style="padding:24px"><strong>2027 standings begin May 7.</strong><p>The complete schedule is ready to browse while teams prepare for opening night.</p><a href="/games.html?season=2027">Open the full schedule →</a></div>'
+      : standings.length?standingsMarkup(standings):'<div style="padding:24px"><strong>Live standings are temporarily unavailable.</strong><p>The team directory still works.</p></div>';
     renderDirectory(standings);
-    status.textContent='Live standings · custom franchise cards';
+    status.textContent=payload.seasonStatus==='preseason'?'2027 schedule · current team hubs':'2027 standings · current team hubs';
   }catch{
     table.innerHTML='<div style="padding:24px"><strong>Live standings are temporarily unavailable.</strong><p>The team directory still works.</p></div>';
     status.textContent='Team directory available · live standings retrying';
@@ -73,3 +79,5 @@ async function loadAround(){
 }
 
 loadAround();
+
+

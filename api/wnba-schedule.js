@@ -1,5 +1,5 @@
-const OFFICIAL_SCHEDULE_URL = 'https://cdn.wnba.com/static/json/staticData/scheduleLeagueV2.json';
-const OFFICIAL_PAGE_URL = 'https://www.wnba.com/schedule?season=2026&month=all';
+const OFFICIAL_SCHEDULE_URL = 'https://cdn.wnba.com/static/json/staticData/scheduleLeagueV2_10.json';
+const OFFICIAL_PAGE_URL = season => `https://www.wnba.com/schedule?season=${season}&month=all`;
 const TIME_ZONE = 'America/New_York';
 
 function teamName(team = {}) {
@@ -82,6 +82,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const requestedSeason = Number(req.query.season);
+  const season = Number.isInteger(requestedSeason) && requestedSeason >= 1997 && requestedSeason <= 2100 ? requestedSeason : 2027;
+  const sourceUrl = OFFICIAL_PAGE_URL(season);
   try {
     const response = await fetch(OFFICIAL_SCHEDULE_URL, {
       headers: {
@@ -93,12 +96,14 @@ module.exports = async function handler(req, res) {
     if (!response.ok) throw new Error(`WNBA schedule returned ${response.status}`);
     const payload = await response.json();
     const groups = Array.isArray(payload?.leagueSchedule?.gameDates) ? payload.leagueSchedule.gameDates : [];
-    const games = groups.flatMap(group => (Array.isArray(group.games) ? group.games : []).map(game => normalizeGame(game, group.gameDate))).filter(game => game.homeTeam && game.awayTeam);
+    const games = groups.flatMap(group => (Array.isArray(group.games) ? group.games : []).map(game => normalizeGame(game, group.gameDate)))
+      .filter(game => game.homeTeam && game.awayTeam && String(game.date || '').startsWith(`${season}-`));
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=900');
     return res.status(200).json({
       source: 'Official WNBA schedule',
-      sourceUrl: OFFICIAL_PAGE_URL,
+      season,
+      sourceUrl,
       scheduleDataUrl: OFFICIAL_SCHEDULE_URL,
       updatedAt: new Date().toISOString(),
       gameCount: games.length,
@@ -109,7 +114,9 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({
       error: 'Official WNBA schedule is temporarily unavailable.',
       message: error.message,
-      sourceUrl: OFFICIAL_PAGE_URL
+      sourceUrl
     });
   }
 };
+
+

@@ -45,10 +45,33 @@ function rosterPhoto(player={}){
 const params=new URLSearchParams(location.search);
 const slug=params.get('team')||'';
 const team=teamBySlug(slug);
+const TEAM_SEASON=slug==='connecticut-sun'?2026:2027;
+const TEAM_IS_ARCHIVE=TEAM_SEASON===2026;
 const guide=typeof teamGuideBySlug==='function'?teamGuideBySlug(slug):null;
 const hasFranchiseHub=Boolean(team&&guide);
+window.WTeamStatsSeason=TEAM_IS_ARCHIVE?2026:slug==='houston-comets'?2027:Number(params.get('statsSeason'))===2026?2026:2027;
+function setTeamStatsSeason(value){
+  let season=Number(value)===2026?2026:2027;
+  if(slug==='connecticut-sun')season=2026;
+  if(slug==='houston-comets')season=2027;
+  window.WTeamStatsSeason=season;
+  document.querySelectorAll('[data-team-stats-season]').forEach(select=>{select.value=String(season);});
+  const next=new URL(location.href);
+  if(season===2026&&slug!=='connecticut-sun')next.searchParams.set('statsSeason','2026');else next.searchParams.delete('statsSeason');
+  history.replaceState(null,'',next);
+  window.dispatchEvent(new CustomEvent('teamStatsSeasonChange',{detail:{season}}));
+}
+document.querySelectorAll('[data-team-stats-season]').forEach(select=>{
+  if(slug==='connecticut-sun'||slug==='houston-comets'){
+    const only=slug==='connecticut-sun'?'2026':'2027';
+    [...select.options].forEach(option=>{if(option.value!==only)option.remove();});
+    select.disabled=true;
+  }
+  select.value=String(window.WTeamStatsSeason);
+  select.addEventListener('change',event=>setTeamStatsSeason(event.target.value));
+});
 function playoffTeamNames(payload={}){return [...new Set((payload.playoffs?.games||[]).flatMap(game=>[game.homeTeam,game.awayTeam]).filter(Boolean).map(tNorm))];}
-const teamCompetitionPromise=fetch('/api/competition?season=2026&cb='+Date.now(),{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Playoff feed unavailable');return payload;}).then(payload=>{window.WTeamPlayoffTeams=playoffTeamNames(payload);return payload;});
+const teamCompetitionPromise=fetch('/api/competition?season='+TEAM_SEASON+'&cb='+Date.now(),{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Playoff feed unavailable');return payload;}).then(payload=>{window.WTeamPlayoffTeams=playoffTeamNames(payload);return payload;});
 window.WTeamCompetitionPromise=teamCompetitionPromise;
 teamCompetitionPromise.catch(()=>{window.WTeamPlayoffTeams=[];});
 
@@ -113,8 +136,8 @@ function renderFranchiseGuide(){
 
 function buildTeamSwitcher(){
   const switcher=document.getElementById('teamSwitcher');
-  const teams=[...TEAM_DATA,CLEVELAND_SIRENS].filter(item=>typeof teamGuideBySlug==='function'&&teamGuideBySlug(item.slug));
-  switcher.innerHTML=teams.map(item=>`<option value="${tSafe(item.slug)}"${item.slug===slug?' selected':''}>${tSafe(item.name)}${item.slug==='cleveland-sirens'?' · 2028':''}</option>`).join('');
+  const teams=[...TEAM_DATA,...TEAM_ARCHIVE_DATA,CLEVELAND_SIRENS].filter(item=>typeof teamGuideBySlug==='function'&&teamGuideBySlug(item.slug));
+  switcher.innerHTML=teams.map(item=>`<option value="${tSafe(item.slug)}"${item.slug===slug?' selected':''}>${tSafe(item.name)}${item.slug==='cleveland-sirens'?' · 2028':item.archiveLabel?' · 2026 Archive':''}</option>`).join('');
   switcher.addEventListener('change',()=>{location.href=`/team.html?team=${encodeURIComponent(switcher.value)}`;});
   const index=teams.findIndex(item=>item.slug===slug);
   const previous=teams[(index-1+teams.length)%teams.length];
@@ -129,13 +152,13 @@ function activateFranchiseHub(){
   document.body.classList.add('franchise-hub-page');
   document.title=`${team.name} | History, Roster, Awards & Live Updates`;
   const description=document.querySelector('meta[name="description"]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'description'}));
-  description.content=`Explore ${team.name} franchise history, titles, awards, uniforms, leadership, current players and ${guide.expansion?'the road to 2028':'automatically updated 2026 games and standings'}.`;
+  description.content=`Explore ${team.name} franchise history, titles, awards, uniforms, leadership, current players and ${guide.expansion?'the road to 2028':TEAM_IS_ARCHIVE?'the 2026 season archive':'automatically updated 2027 games and standings'}.`;
   document.getElementById('teamLocalNav').hidden=false;
   document.getElementById('teamArchive').hidden=false;
   document.getElementById('teamLiveHub').hidden=false;
   document.getElementById('teamIntro').textContent=guide.intro;
-  document.getElementById('teamNowHeading').textContent=guide.expansion?'The Sirens, on the road to 2028.':`${team.name}, right now.`;
-  document.getElementById('teamNowCopy').textContent=guide.expansion?'Leadership, roster-building and opening-night milestones will update as the expansion franchise takes shape.':'Live standings, the next tipoffs and the latest final scores update automatically with the 2026 season feed.';
+  document.getElementById('teamNowHeading').textContent=guide.expansion?'The Sirens, on the road to 2028.':TEAM_IS_ARCHIVE?`${team.name}: 2026 season archive.`:`${team.name}, right now.`;
+  document.getElementById('teamNowCopy').textContent=guide.expansion?'Leadership, roster-building and opening-night milestones will update as the expansion franchise takes shape.':TEAM_IS_ARCHIVE?'Connecticut’s 2026 standings, schedule and team statistics remain preserved here. The franchise returns as Houston in 2027.':'The 2027 standings, complete schedule and live scores update here.';
   document.getElementById('teamLocalNav').setAttribute('aria-label',`${team.name} page sections`);
   renderFranchiseGuide();
   buildTeamSwitcher();
@@ -201,22 +224,26 @@ function renderTeamPlayoffPulse(competition={}){
     detail=state.advanced?`${team.name} won the series ${state.wins}-${state.losses}.`:`${team.name} was eliminated ${state.losses}-${state.wins}.`;
   }else detail='The next playoff game is waiting on the official schedule.';
   host.className=`team-playoff-pulse is-${tone}`;
-  host.innerHTML=`<div><span>2026 PLAYOFFS · ${tSafe(state.round.toUpperCase())}</span><strong>${tSafe(status)}</strong><p>${tSafe(detail)}</p></div><div class="team-playoff-pulse-score"><span>SERIES</span><strong>${state.wins}–${state.losses}</strong><small>vs. ${opponentSlug?`<a href="/team.html?team=${encodeURIComponent(opponentSlug)}">${tSafe(state.opponent)}</a>`:tSafe(state.opponent)}</small></div><nav><a href="/#playoff-bracket">Live bracket →</a><a href="/games.html">Playoff games →</a></nav>`;
+  host.innerHTML=`<div><span>${TEAM_SEASON} PLAYOFFS · ${tSafe(state.round.toUpperCase())}</span><strong>${tSafe(status)}</strong><p>${tSafe(detail)}</p></div><div class="team-playoff-pulse-score"><span>SERIES</span><strong>${state.wins}–${state.losses}</strong><small>vs. ${opponentSlug?`<a href="/team.html?team=${encodeURIComponent(opponentSlug)}">${tSafe(state.opponent)}</a>`:tSafe(state.opponent)}</small></div><nav><a href="/#playoff-bracket">Live bracket →</a><a href="/games.html?season=${TEAM_SEASON}&team=${encodeURIComponent(slug)}">Playoff games →</a></nav>`;
 }
 
 function renderTeamSeason(payload={},competition={}){
   if(!hasFranchiseHub||guide.expansion)return;
   const standings=Array.isArray(payload.standings)?payload.standings:[];
   const record=standings.find(item=>tNorm(item.team?.full_name)===tNorm(team.name));
+  const hasPlayed=Boolean(record&&(Number(record.games_played||0)>0||Number(record.wins||0)+Number(record.losses||0)>0));
+  const waitingForSeason=TEAM_SEASON===2027&&payload.seasonStatus==='preseason';
+  const seasonComplete=TEAM_SEASON===2027&&payload.seasonStatus==='complete';
   const stats=[
-    {label:'Record',value:record?`${record.wins}-${record.losses}`:'—',note:'Live standings'},
-    {label:'Overall',value:record?ordinal(record.overall_rank):'—',note:'League position'},
-    {label:'Streak',value:record?.streak||'—',note:'Current run',tone:String(record?.streak||'').startsWith('W')?'positive':String(record?.streak||'').startsWith('L')?'negative':''},
-    {label:'Last 10',value:record?.last_ten||'—',note:'Recent form',tone:(()=>{const [wins,losses]=String(record?.last_ten||'').split('-').map(Number);return wins>losses?'positive':losses>wins?'negative':'';})()}
+    {label:'Record',value:hasPlayed?`${record.wins}-${record.losses}`:waitingForSeason?'2027':'—',note:waitingForSeason?'Season opens May 7':'Live standings'},
+    {label:'Overall',value:hasPlayed?ordinal(record.overall_rank):'—',note:hasPlayed?'League position':'Not ranked yet'},
+    {label:'Streak',value:hasPlayed?record?.streak||'—':'—',note:'Current run',tone:String(record?.streak||'').startsWith('W')?'positive':String(record?.streak||'').startsWith('L')?'negative':''},
+    {label:'Last 10',value:hasPlayed?record?.last_ten||'—':'—',note:'Recent form',tone:(()=>{const [wins,losses]=String(record?.last_ten||'').split('-').map(Number);return wins>losses?'positive':losses>wins?'negative':'';})()}
   ];
   document.getElementById('dreamStatGrid').innerHTML=stats.map(item=>`<article${item.tone?` class="${item.tone}"`:''}><span>${tSafe(item.label)}</span><strong>${tSafe(item.value)}</strong><small>${tSafe(item.note)}</small></article>`).join('');
   const playoffGames=(competition.playoffs?.games||[]).filter(game=>tNorm(game.homeTeam)===tNorm(team.name)||tNorm(game.awayTeam)===tNorm(team.name));
-  const playoffStarted=Boolean(competition.playoffs?.started)||Date.now()>=Date.parse('2026-09-27T00:00:00-04:00');
+  const playoffFallback=TEAM_SEASON===2026?'2026-09-27':'2027-09-19';
+  const playoffStarted=Boolean(competition.playoffs?.started)||Date.now()>=Date.parse(`${competition.playoffs?.starts||playoffFallback}T00:00:00-04:00`);
   const playoffUpcoming=playoffGames.filter(game=>teamPlayoffGameRank(game)<3).sort((a,b)=>teamPlayoffInstant(a)-teamPlayoffInstant(b));
   const playoffPast=playoffGames.filter(game=>teamPlayoffGameRank(game)===3).sort((a,b)=>teamPlayoffInstant(b)-teamPlayoffInstant(a));
   const upcoming=(playoffStarted?playoffUpcoming:gamesForTeam(Array.isArray(payload.upcomingGames)?payload.upcomingGames:[])).slice(0,3);
@@ -237,8 +264,16 @@ function renderTeamSeason(payload={},competition={}){
   renderTeamPlayoffPulse(competition);
   const renderGames=()=>{
     if(!window.WGameCards)return;
-    document.getElementById('dreamUpcomingGames').innerHTML=WGameCards.render(labelSeries(upcoming),'upcoming',{limit:3,standings});
-    document.getElementById('dreamRecentGames').innerHTML=WGameCards.render(labelSeries(past),'past',{limit:3,standings});
+    const fullSchedule=`/games.html?season=${TEAM_SEASON}&team=${encodeURIComponent(slug)}`;
+    const fullScheduleLink=document.getElementById('teamFullScheduleLink'),fullResultsLink=document.getElementById('teamFullResultsLink');
+    if(fullScheduleLink)fullScheduleLink.href=fullSchedule;
+    if(fullResultsLink)fullResultsLink.href=fullSchedule;
+    document.getElementById('dreamUpcomingGames').innerHTML=upcoming.length
+      ? WGameCards.render(labelSeries(upcoming),'upcoming',{limit:3,standings})
+      : `<div class="schedule-empty"><strong>${TEAM_IS_ARCHIVE?'No further 2026 games.':waitingForSeason?'The 2027 season tips off May 7.':seasonComplete?'The 2027 regular season is complete.':'No upcoming 2027 games returned yet.'}</strong><p>${TEAM_IS_ARCHIVE?'Open the archived season schedule for the complete record.':waitingForSeason?'The full 50-game schedule is available from this team hub.':seasonComplete?'Open the season schedule for the complete results.':'Check the full schedule for the next confirmed game.'}</p><a href="${fullSchedule}">Open full schedule →</a></div>`;
+    document.getElementById('dreamRecentGames').innerHTML=past.length
+      ? WGameCards.render(labelSeries(past),'past',{limit:3,standings})
+      : `<div class="schedule-empty"><strong>${TEAM_IS_ARCHIVE?'No archived results returned.':'No 2027 finals yet.'}</strong><p>Completed game results will appear here as the season unfolds.</p></div>`;
   };
   renderGames();window.WGameCards?.loadArtwork().then(renderGames);
   const updated=payload.updatedAt?new Date(payload.updatedAt):null;
@@ -285,10 +320,14 @@ async function loadTeamPage(){
     const playerButton=document.getElementById('rosterPlayerpediaLink');playerButton.href='/expansion-watch.html';playerButton.textContent='Follow the road to 2028 →';
     renderExpansionNow();return;
   }
-  const rosterRequest=fetch('/api/players?artwork=transparent-v1&roster=20260827-team-leaders',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Roster unavailable');return payload;});
+  const snapshotLabel=document.getElementById('teamSnapshotLabel');
+  if(snapshotLabel)snapshotLabel.textContent=TEAM_IS_ARCHIVE?'2026 archive':'2027 snapshot';
+  const panelSeasonLabel=document.getElementById('teamSeasonPanelLabel');
+  if(panelSeasonLabel)panelSeasonLabel.textContent=TEAM_IS_ARCHIVE?'2026 ARCHIVE':'2027 SEASON';
+  const rosterRequest=fetch('/api/players?artwork=transparent-v1&roster=20261214-team-leaders',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Roster unavailable');return payload;});
   window.WTeamRosterRequest=rosterRequest;
   const [statsResult,playersResult,teamsResult,competitionResult]=await Promise.allSettled([
-    fetch('/api/stats?season=2026',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Stats unavailable');return payload;}),
+    fetch('/api/stats?season='+TEAM_SEASON,{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Stats unavailable');return payload;}),
     rosterRequest,
     fetch('/api/teams?currentLogos=20260925',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Team artwork unavailable');return payload;}),
     teamCompetitionPromise
@@ -300,18 +339,24 @@ async function loadTeamPage(){
   if(statsResult.status==='fulfilled'){
     const standings=Array.isArray(statsResult.value.standings)?statsResult.value.standings:[];
     const record=standings.find(item=>tNorm(item.team?.full_name)===tNorm(team.name));
-    if(record){recordEl.textContent=`${record.wins}-${record.losses}`;pctEl.textContent=`${Number(record.win_percentage).toFixed(3)} win percentage`;}
-    else{recordEl.textContent='2026';pctEl.textContent='Live record not returned yet';}
+    const hasPlayed=Boolean(record&&(Number(record.games_played||0)>0||Number(record.wins||0)+Number(record.losses||0)>0));
+    if(hasPlayed){recordEl.textContent=`${record.wins}-${record.losses}`;pctEl.textContent=`${Number(record.win_percentage).toFixed(3)} win percentage · ${TEAM_SEASON}`;}
+    else{recordEl.textContent=TEAM_IS_ARCHIVE?'2026':'2027';pctEl.textContent=statsResult.value.seasonStatus==='preseason'?'Season begins May 7':TEAM_IS_ARCHIVE?'Final Connecticut season · archive':statsResult.value.seasonStatus==='complete'?'Season complete':'No completed games yet';}
+    const seasonStatus=statsResult.value.seasonStatus||'';
+    const nowCopy=document.getElementById('teamNowCopy');
+    if(nowCopy&&!TEAM_IS_ARCHIVE)nowCopy.textContent=seasonStatus==='preseason'?'The 2027 standings, complete schedule and live scores update here. Opening night is May 7.':seasonStatus==='complete'?'The 2027 regular season is complete. Standings, schedule and results remain available here.':'The 2027 standings, complete schedule and live scores update here as games are played.';
+    const seasonNote=document.getElementById('teamSeasonNote');
+    if(seasonNote)seasonNote.textContent=TEAM_IS_ARCHIVE?'Connecticut’s final 2026 schedule and results are preserved in this franchise archive.':seasonStatus==='preseason'?'The 2027 schedule is available now. Regular-season stats begin after opening night on May 7.':seasonStatus==='complete'?'The 2027 regular-season schedule and final results remain available here.':'The 2027 schedule and live scores refresh here. Team statistics update as games are completed.';
     renderTeamSeason(statsResult.value,competitionResult.status==='fulfilled'?competitionResult.value:{});
-  }else{recordEl.textContent='2026';pctEl.textContent='Live record temporarily unavailable';renderTeamSeasonError();if(competitionResult.status==='fulfilled')renderTeamPlayoffPulse(competitionResult.value);}
+  }else{recordEl.textContent=TEAM_IS_ARCHIVE?'2026':'2027';pctEl.textContent=TEAM_IS_ARCHIVE?'Archive feed temporarily unavailable':'2027 feed temporarily unavailable';renderTeamSeasonError();if(competitionResult.status==='fulfilled')renderTeamPlayoffPulse(competitionResult.value);}
   if(playersResult.status==='fulfilled'){
     const allPlayers=Array.isArray(playersResult.value.players)?playersResult.value.players:[];
     const teamPlayers=allPlayers.filter(player=>tNorm(player.team)===tNorm(team.name));
-    rosterStatus.textContent=teamPlayers.length?`${teamPlayers.length} current players loaded automatically.`:'The current roster feed did not return players for this team yet.';
+    rosterStatus.textContent=teamPlayers.length?`${teamPlayers.length} current players loaded automatically.`:team.slug==='houston-comets'?'The 2027 Comets roster will appear here as the team announces its players.':'The current roster feed did not return players for this team yet.';
     roster.innerHTML=teamPlayers.length?teamPlayers.map(player=>{
       const photo=rosterPhoto(player);const cutout=Boolean(player.officialHeadshot||player.photoCutout);
       return `<a class="team-roster-card" href="/playerpedia.html?search=${encodeURIComponent(player.name)}"><span class="team-roster-media"><span class="team-roster-number">${tSafe(player.number?`#${player.number}`:'W')}</span>${photo?`<img class="team-roster-photo${cutout?' player-cutout':''}" src="${tSafe(photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span><strong>${tSafe(player.name)}</strong><span>${tSafe(player.position||'Player')}</span></span></a>`;
-    }).join(''):'<div class="team-error">Current roster details are temporarily unavailable. Playerpedia remains accessible.</div>';
+    }).join(''):team.slug==='houston-comets'?'<div class="team-expansion-roster"><strong>Houston’s 2027 roster is still taking shape.</strong><p>Player profiles will appear here when the team’s roster feed is available.</p><a href="/player-movement.html">Follow player movement →</a></div>':'<div class="team-error">Current roster details are temporarily unavailable. Playerpedia remains accessible.</div>';
     // The combined update desk is rendered by team-availability.js; keep roster loading separate.
   }else{
     rosterStatus.textContent='Current roster temporarily unavailable.';
@@ -356,3 +401,5 @@ if(!team){
   if(hasFranchiseHub){activateFranchiseHub();loadTeamPage();}
   else{document.getElementById('genericTeamOverview').hidden=false;loadTeamPage();}
 }
+
+

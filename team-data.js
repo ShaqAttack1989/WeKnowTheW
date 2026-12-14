@@ -1,7 +1,7 @@
 const TEAM_DATA = [
   { slug:'atlanta-dream', name:'Atlanta Dream', city:'Atlanta', tag:'ATL', primary:'#C8102E', secondary:'#69B3E7', accent:'#FFFFFF', text:'#FFFFFF', skyline:'atlanta', poster:'/assets/images/17989.png' },
   { slug:'chicago-sky', name:'Chicago Sky', city:'Chicago', tag:'CHI', primary:'#F9E547', secondary:'#69B3E7', accent:'#111111', text:'#111111', skyline:'chicago', poster:'/assets/images/17990.png' },
-  { slug:'connecticut-sun', name:'Connecticut Sun', city:'Uncasville', tag:'CON', primary:'#F05023', secondary:'#003DA5', accent:'#F9E547', text:'#FFFFFF', skyline:'connecticut', poster:'/assets/images/17991.png' },
+  { slug:'houston-comets', name:'Houston Comets', city:'Houston', tag:'HOU', primary:'#C8102E', secondary:'#0C2340', accent:'#A7A8AA', text:'#FFFFFF', skyline:'houston', logo:'https://cdn.wnba.com/sites/1611661316/2026/10/houCOMETS-primary-icon-full-color.png' },
   { slug:'dallas-wings', name:'Dallas Wings', city:'Dallas', tag:'DAL', primary:'#0C2340', secondary:'#C4D600', accent:'#69B3E7', text:'#FFFFFF', skyline:'dallas', poster:'/assets/images/17992.png' },
   { slug:'golden-state-valkyries', name:'Golden State Valkyries', city:'San Francisco Bay Area', tag:'GSV', primary:'#6D35A8', secondary:'#B79BE6', accent:'#000000', text:'#FFFFFF', skyline:'san-francisco', poster:'/assets/images/17993.png' },
   { slug:'indiana-fever', name:'Indiana Fever', city:'Indianapolis', tag:'IND', primary:'#002D62', secondary:'#E03A3E', accent:'#FDBB30', text:'#FFFFFF', skyline:'indianapolis', poster:'/assets/images/17994.png' },
@@ -12,8 +12,11 @@ const TEAM_DATA = [
   { slug:'phoenix-mercury', name:'Phoenix Mercury', city:'Phoenix', tag:'PHX', primary:'#CB6015', secondary:'#201747', accent:'#F9A01B', text:'#FFFFFF', skyline:'phoenix', poster:'/assets/images/17999.png' },
   { slug:'portland-fire', name:'Portland Fire', city:'Portland', tag:'POR', primary:'#D52B1E', secondary:'#6B3F2A', accent:'#F4A7B9', text:'#FFFFFF', skyline:'portland', note:'Debut season: 2026', poster:'/assets/images/18000.png' },
   { slug:'seattle-storm', name:'Seattle Storm', city:'Seattle', tag:'SEA', primary:'#2C5234', secondary:'#FEE11A', accent:'#FFFFFF', text:'#FFFFFF', skyline:'seattle', poster:'/assets/images/18001.png' },
-  { slug:'toronto-tempo', name:'Toronto Tempo', city:'Toronto', tag:'TOR', primary:'#2477C5', secondary:'#6E1F3A', accent:'#FFFFFF', text:'#FFFFFF', skyline:'toronto', note:'Debut season: 2026', poster:'/assets/images/18174.jpg' },
+  { slug:'toronto-tempo', name:'Toronto Tempo', city:'Toronto', tag:'TOR', primary:'#2477C5', secondary:'#6E1F3A', accent:'#FFFFFF', text:'#FFFFFF', skyline:'toronto', note:'Second season: 2027', poster:'/assets/images/18174.jpg' },
   { slug:'washington-mystics', name:'Washington Mystics', city:'Washington, D.C.', tag:'WAS', primary:'#002B5C', secondary:'#E31837', accent:'#C4CED4', text:'#FFFFFF', skyline:'washington', poster:'/assets/images/18172.jpg' }
+];
+const TEAM_ARCHIVE_DATA = [
+  { slug:'connecticut-sun', name:'Connecticut Sun', city:'Uncasville', tag:'CON', primary:'#F05023', secondary:'#003DA5', accent:'#F9E547', text:'#FFFFFF', skyline:'connecticut', poster:'/assets/images/17991.png', archiveLabel:'2026 archive' }
 ];
 const CLEVELAND_SIRENS = { slug:'cleveland-sirens', name:'Cleveland Sirens', city:'Cleveland', tag:'CLE', primary:'#0D4FA3', secondary:'#06152C', accent:'#66BCEB', text:'#FFFFFF', poster:'/assets/images/18171.png', href:'/team.html?team=cleveland-sirens' };
 
@@ -26,6 +29,7 @@ function skylineSvg(kind, className='city-silhouette') {
     connecticut:`<rect x="22" y="132" width="80" height="58"/><rect x="118" y="104" width="56" height="86"/><rect x="190" y="120" width="42" height="70"/><polygon points="248,190 248,92 276,68 304,92 304,190"/><rect x="320" y="118" width="74" height="72"/><rect x="410" y="98" width="46" height="92"/><rect x="474" y="128" width="65" height="62"/><rect x="550" y="112" width="70" height="78"/>`,
     dallas:`<rect x="18" y="138" width="68" height="52"/><rect x="100" y="108" width="54" height="82"/><rect x="168" y="124" width="58" height="66"/><rect x="238" y="92" width="48" height="98"/><rect x="300" y="115" width="58" height="75"/><rect x="382" y="78" width="10" height="112"/><circle cx="387" cy="62" r="24"/><rect x="420" y="112" width="76" height="78"/><rect x="510" y="132" width="110" height="58"/>`,
     'san-francisco':`<rect x="18" y="136" width="86" height="54"/><polygon points="118,190 118,88 139,54 160,88 160,190"/><rect x="178" y="120" width="62" height="70"/><polygon points="260,190 260,40 278,14 296,40 296,190"/><rect x="310" y="92" width="55" height="98"/><rect x="382" y="126" width="70" height="64"/><path d="M468 190V105h16v85zm80 0v-85h16v85zm-64-70c18-26 46-26 64 0v8c-20-20-44-20-64 0z"/><rect x="570" y="142" width="54" height="48"/>`,
+    houston:`<rect x="18" y="140" width="78" height="50"/><rect x="110" y="122" width="66" height="68"/><polygon points="194,190 194,92 219,68 244,92 244,190"/><rect x="260" y="112" width="54" height="78"/><rect x="330" y="72" width="60" height="118"/><polygon points="330,72 360,44 390,72"/><rect x="406" y="104" width="72" height="86"/><rect x="494" y="126" width="56" height="64"/><path d="M568 190v-82h8v82zm-22-78h52v8h-52zm21-26h10v24h-10z"/>`,
     indianapolis:`<rect x="20" y="136" width="90" height="54"/><rect x="126" y="114" width="56" height="76"/><rect x="200" y="128" width="65" height="62"/><rect x="284" y="78" width="48" height="112"/><rect x="350" y="116" width="70" height="74"/><rect x="438" y="130" width="56" height="60"/><rect x="516" y="92" width="12" height="98"/><polygon points="508,92 534,92 521,60"/><circle cx="521" cy="50" r="8"/><rect x="550" y="142" width="74" height="48"/>`,
     'las-vegas':`<rect x="16" y="138" width="75" height="52"/><polygon points="110,190 110,90 132,55 154,90 154,190"/><rect x="174" y="122" width="68" height="68"/><rect x="264" y="104" width="52" height="86"/><rect x="340" y="72" width="10" height="118"/><polygon points="330,72 360,72 345,28"/><rect x="375" y="116" width="78" height="74"/><rect x="470" y="98" width="54" height="92"/><rect x="540" y="134" width="84" height="56"/>`,
     'los-angeles':`<rect x="16" y="140" width="80" height="50"/><rect x="112" y="120" width="54" height="70"/><rect x="184" y="84" width="60" height="106"/><rect x="258" y="112" width="48" height="78"/><rect x="322" y="72" width="58" height="118"/><polygon points="322,72 351,48 380,72"/><rect x="398" y="100" width="62" height="90"/><rect x="478" y="128" width="56" height="62"/><path d="M560 190v-82h8v82zm-22-84c16-6 28-20 34-38 5 22 17 35 35 40-15 3-26 10-35 22-9-12-20-20-34-24z"/>`,
@@ -41,5 +45,7 @@ function skylineSvg(kind, className='city-silhouette') {
   return `${commonStart}${skylines[kind] || skylines.atlanta}${commonEnd}`;
 }
 
-function teamBySlug(slug='') { return TEAM_DATA.find(team => team.slug === slug) || (CLEVELAND_SIRENS.slug === slug ? CLEVELAND_SIRENS : null); }
-function teamByName(name='') { const key=String(name).toLowerCase().replace(/[^a-z0-9]/g,''); return TEAM_DATA.find(team => team.name.toLowerCase().replace(/[^a-z0-9]/g,'') === key) || (CLEVELAND_SIRENS.name.toLowerCase().replace(/[^a-z0-9]/g,'') === key ? CLEVELAND_SIRENS : null); }
+function teamBySlug(slug='') { return TEAM_DATA.find(team => team.slug === slug) || TEAM_ARCHIVE_DATA.find(team => team.slug === slug) || (CLEVELAND_SIRENS.slug === slug ? CLEVELAND_SIRENS : null); }
+function teamByName(name='') { const key=String(name).toLowerCase().replace(/[^a-z0-9]/g,''); return TEAM_DATA.find(team => team.name.toLowerCase().replace(/[^a-z0-9]/g,'') === key) || TEAM_ARCHIVE_DATA.find(team => team.name.toLowerCase().replace(/[^a-z0-9]/g,'') === key) || (CLEVELAND_SIRENS.name.toLowerCase().replace(/[^a-z0-9]/g,'') === key ? CLEVELAND_SIRENS : null); }
+
+

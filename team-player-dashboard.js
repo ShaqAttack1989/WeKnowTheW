@@ -162,6 +162,12 @@
       const code=model.teamCode(club.name);
       if(club.slug==='houston-comets'&&requestedSeason===2026){section.setAttribute('aria-busy','false');showMessage('Houston has no 2026 team totals.','The franchise played its 2026 season as Connecticut; use the Connecticut Sun archive to review those player lines.');status.textContent='Houston’s statistics begin in 2027.';refresh.hidden=true;return;}
       if(!code){section.setAttribute('aria-busy','false');showMessage('Player statistics begin with the first season.','The Cleveland Sirens are building toward their 2028 debut.');status.textContent='No WNBA season stats yet.';refresh.hidden=true;return;}
+      if(requestedSeason===2027&&Date.now()<Date.parse('2027-05-07T00:00:00-04:00')){
+        section.setAttribute('aria-busy','false');
+        showMessage('2027 player statistics begin May 7.',club.slug==='houston-comets'?'The 2026 Connecticut Sun player-stat archive is preserved on the former Connecticut hub.':'Choose 2026 Archive above to review last season’s player statistics.');
+        if(club.slug==='houston-comets')empty.insertAdjacentHTML('beforeend','<p><a href="/team.html?team=connecticut-sun#team-player-dashboard">Open 2026 Connecticut player stats →</a></p>');
+        status.textContent='The 2027 regular season has not started.';return;
+      }
       const requestedPeriod=period;
       if(cache[requestedPeriod]&&!force){render(cache[requestedPeriod]);return;}
       const hadCurrentCache=Boolean(cache[requestedPeriod]);

@@ -3,7 +3,8 @@ const requestedSeason=Number(gamesParams.get('season'));
 let gamesSeason=requestedSeason===2026?2026:2027;
 const requestedTeam=typeof teamBySlug==='function'?teamBySlug(gamesParams.get('team')||''):null;
 let gamesTeam=requestedTeam?String(requestedTeam.name).toLowerCase().replace(/[^a-z0-9]/g,''):'all';
-let gamesPayload=null,competitionPayload=null,gamesMode=gamesSeason===2026?'past':'upcoming',gamesCompetition=['season','cup','playoffs'].includes(gamesParams.get('competition'))?gamesParams.get('competition'):'season',gamesRefreshActive=false,liveRefreshActive=false;
+let gamesPayload=null,competitionPayload=null,gamesMode=gamesSeason===2026?'past':'upcoming',gamesCompetition=['season','cup','playoffs'].includes(gamesParams.get('competition'))?gamesParams.get('competition'):'season',gamesRefreshActive=false,liveRefreshActive=false,gamesReloadQueued=false;
+const gamesExtrasLoading=new Set();
 
 const CUP_2026_CLIENT_FALLBACK=[
   {id:'2026-commissioners-cup-final',date:'2026-06-30',startTimeUtc:'2026-06-30T20:00:00-04:00',homeTeam:'New York Liberty',awayTeam:'Las Vegas Aces',homeScore:93,awayScore:85,status:'Final',state:'post',completed:true,officialFallback:true,broadcasts:['Prime Video']},
@@ -105,8 +106,9 @@ function renderGames(){
   title.textContent=`${gamesSeason} ${gamesSeason===2026?'Archive · ':''}${label} · ${gamesMode==='live'?'Live':gamesMode==='upcoming'?'Upcoming':'Past'} Games`;
   live?.classList.toggle('active',gamesMode==='live');past?.classList.toggle('active',gamesMode==='past');upcoming?.classList.toggle('active',gamesMode==='upcoming');
   live?.setAttribute('aria-pressed',String(gamesMode==='live'));past?.setAttribute('aria-pressed',String(gamesMode==='past'));upcoming?.setAttribute('aria-pressed',String(gamesMode==='upcoming'));
-  if(!items.length&&gamesCompetition==='season'&&gamesSeason===2027&&gamesMode==='upcoming'&&gamesPayload.seasonStatus==='preseason'){
-    list.innerHTML='<div class="schedule-empty"><strong>2027 games tip off May 7.</strong><p>The 50-game schedule is being loaded from the official WNBA slate. Live standings begin after the first completed game.</p><a href="/live-stats.html?season=2026">Open 2026 stats archive →</a></div>';return;
+  if(!items.length&&gamesCompetition==='season'&&gamesSeason===2027&&gamesPayload.seasonStatus==='preseason'){
+    const message=gamesMode==='past'?['No 2027 games have been played yet.','Results will appear after opening night on May 7.']:gamesMode==='live'?['No 2027 games are live right now.','Live scores will appear here when the season opens May 7.']:['2027 games tip off May 7.','The official 50-game schedule and live standings are available as the season begins.'];
+    list.innerHTML=`<div class="schedule-empty"><strong>${message[0]}</strong><p>${message[1]}</p><a href="/live-stats.html?season=2026">Open 2026 stats archive →</a></div>`;return;
   }
   if(!items.length&&gamesCompetition==='playoffs'&&!competitionPayload?.playoffs?.started){
     const start=competitionPayload?.playoffs?.starts||`${gamesSeason}-09-19`;
@@ -132,6 +134,38 @@ async function fetchFreshLive(cacheBust=Date.now()){
 function mergeVerifiedLive(current=[],payload={}){
   const fresh=Array.isArray(payload.games)?payload.games:[];
   return fresh.length||payload.liveStatusVerified===true?fresh:(Array.isArray(current)?current:[]);
+}
+async function gamesFetchJson(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{const response=await fetch(url,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store',signal:controller.signal}),payload=await response.json().catch(()=>({}));if(!response.ok||payload.error)throw new Error(payload.error||'Feed unavailable');return payload;}
+  finally{clearTimeout(timer);}
+}
+async function refreshGamesSupportingFeeds(season,initial,cacheBust){
+  if(gamesExtrasLoading.has(season))return;
+  gamesExtrasLoading.add(season);
+  try{
+    const [compResult,officialScheduleResult,liveResult]=await Promise.allSettled([
+      gamesFetchJson(`/api/competition?season=${season}&v=20261214-season-aware&cb=${cacheBust}`),
+      window.WGameBroadcasts?.loadOfficialSchedule?.(initial,season)||Promise.resolve([]),
+      season===2027?fetchFreshLive(cacheBust):Promise.resolve({games:[],todayGames:[]})
+    ]);
+    if(season!==gamesSeason||!gamesPayload)return;
+    const officialGames=officialScheduleResult.status==='fulfilled'&&Array.isArray(officialScheduleResult.value)?officialScheduleResult.value:[];
+    if(window.WGameBroadcasts?.enrichPayload)gamesPayload=WGameBroadcasts.enrichPayload(gamesPayload,officialGames);
+    if(liveResult.status==='fulfilled')gamesPayload.liveGames=mergeVerifiedLive(gamesPayload.liveGames,liveResult.value);
+    else {
+      const browserLive=await WGameCards.fetchLiveGames();
+      if(season!==gamesSeason)return;
+      if(Array.isArray(browserLive))gamesPayload.liveGames=browserLive;
+    }
+    if(window.WGameBroadcasts?.enrichGames)gamesPayload.liveGames=WGameBroadcasts.enrichGames(gamesPayload.liveGames||[],officialGames);
+    competitionPayload=compResult.status==='fulfilled'?compResult.value:{cup:{poolGames:[],championshipGames:[]},playoffs:{games:[],started:false}};
+    if(liveResult.status==='fulfilled'&&competitionPayload?.playoffs)competitionPayload.playoffs.games=mergePlayoffGameStates(competitionPayload.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
+    if(initial&&gamesCompetition==='playoffs')gamesMode=bestPlayoffMode(competitionPayload?.playoffs?.games||[]);
+    renderGames();
+    setStatus(officialGames.length?'where to watch synced to official WNBA schedule':'broadcast schedule reconnecting');
+  }catch{}
+  finally{gamesExtrasLoading.delete(season);}
 }
 async function refreshLiveGames(){
   if(liveRefreshActive||!gamesPayload||gamesSeason!==2027)return;
@@ -182,53 +216,32 @@ document.querySelectorAll('[data-games-competition]').forEach(button=>button.add
 }));
 
 async function loadGames(initial=false){
-  if(gamesRefreshActive)return;
+  if(gamesRefreshActive){gamesReloadQueued=true;return;}
   gamesRefreshActive=true;
   const status=document.getElementById('gamesStatus');
+  const requestedSeason=gamesSeason,cacheBust=Date.now();
+  let statsLoaded=false;
   try{
-    const cacheBust=Date.now();
-    const [statsResult,compResult,officialScheduleResult,liveResult]=await Promise.allSettled([
-      fetch(`/api/stats?season=${gamesSeason}&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok||p.error)throw new Error(p.error||'Stats unavailable');return p;}),
-      fetch(`/api/competition?season=${gamesSeason}&v=20261214-season-aware&cb=${cacheBust}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async r=>{const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||'Competition feed unavailable');return p;}),
-      window.WGameBroadcasts?.loadOfficialSchedule?.(initial,gamesSeason)||Promise.resolve([]),
-      gamesSeason===2027?fetchFreshLive(cacheBust):Promise.resolve({games:[],todayGames:[]})
-    ]);
-    if(statsResult.status!=='fulfilled')throw statsResult.reason;
-    let stats=statsResult.value;
-    const officialGames=officialScheduleResult.status==='fulfilled'&&Array.isArray(officialScheduleResult.value)?officialScheduleResult.value:[];
-    if(window.WGameBroadcasts?.enrichPayload)stats=WGameBroadcasts.enrichPayload(stats,officialGames);
-    if(liveResult.status==='fulfilled')stats.liveGames=mergeVerifiedLive(stats.liveGames,liveResult.value);
-    else {
-      const browserLive=await WGameCards.fetchLiveGames();
-      if(Array.isArray(browserLive))stats.liveGames=browserLive;
-    }
-    if(window.WGameBroadcasts?.enrichGames)stats.liveGames=WGameBroadcasts.enrichGames(stats.liveGames||[],officialGames);
-    gamesPayload=stats;
-    competitionPayload=compResult.status==='fulfilled'?compResult.value:{cup:{poolGames:[],championshipGames:[]},playoffs:{games:[],started:false}};
-    if(liveResult.status==='fulfilled'&&competitionPayload?.playoffs)competitionPayload.playoffs.games=mergePlayoffGameStates(competitionPayload.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
-    if(initial&&gamesCompetition==='playoffs'){
-      const playoffGames=competitionPayload?.playoffs?.games||[];
-      gamesMode=bestPlayoffMode(playoffGames);
-      const hasLive=gamesMode==='live',hasUpcoming=gamesMode==='upcoming';
-      document.querySelectorAll('[data-games-competition]').forEach(button=>{const on=button.dataset.gamesCompetition==='playoffs';button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});
-      const note=document.getElementById('gamesCompetitionNote');
-      if(note)note.textContent=gamesSeason===2026?'2026 playoff archive · full results and series history':hasLive?'2027 Playoffs live now · scores refresh automatically':hasUpcoming?'2027 Playoffs begin September 19':'2027 Playoffs begin September 19';
-    }
+    const stats=await gamesFetchJson(`/api/stats?season=${requestedSeason}&cb=${cacheBust}`);
+    if(requestedSeason!==gamesSeason)return;
+    statsLoaded=true;gamesPayload=stats;
+    competitionPayload={cup:{poolGames:[],championshipGames:[]},playoffs:{games:[],started:false,starts:`${requestedSeason}-09-19`}};
     const teamFilter=document.getElementById('gamesTeamFilter');
     WGameCards.populateFilter(teamFilter,stats);
     if(teamFilter&&gamesTeam!=='all'&&[...teamFilter.options].some(option=>option.value===gamesTeam))teamFilter.value=gamesTeam;
     else if(teamFilter&&gamesTeam!=='all'){gamesTeam='all';teamFilter.value='all';}
     renderGames();
-    setStatus(officialGames.length?'where to watch synced to official WNBA schedule':'broadcast schedule reconnecting');
+    setStatus(stats.scheduleComplete?'official WNBA schedule loaded · live scores update as games begin':'schedule feed connected');
     if(initial)WGameCards.loadArtwork().then(renderGames);
   }catch(error){
-    if(!gamesPayload){
+    if(!gamesPayload||requestedSeason!==gamesSeason){
       gamesPayload={liveGames:[],upcomingGames:[],pastGames:[],standings:[]};
       competitionPayload={cup:{poolGames:[],championshipGames:[]},playoffs:{games:[],started:false}};
       renderGames();
-      status.textContent='Regular-season feed temporarily unavailable · Commissioner’s Cup archive remains available';
+      status.textContent=requestedSeason===2026?'2026 season archive feed temporarily unavailable':'2027 schedule feed temporarily unavailable';
     }
-  }finally{gamesRefreshActive=false;}
+  }finally{gamesRefreshActive=false;if(gamesReloadQueued){gamesReloadQueued=false;void loadGames(true);}}
+  if(statsLoaded&&requestedSeason===gamesSeason&&gamesPayload?.seasonStatus!=='preseason')void refreshGamesSupportingFeeds(requestedSeason,initial,cacheBust);
 }
 
 const gamesSeasonFilter=document.getElementById('gamesSeasonFilter');

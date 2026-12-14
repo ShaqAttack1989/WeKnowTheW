@@ -326,16 +326,13 @@ async function loadTeamPage(){
   if(panelSeasonLabel)panelSeasonLabel.textContent=TEAM_IS_ARCHIVE?'2026 ARCHIVE':'2027 SEASON';
   const rosterRequest=fetch('/api/players?artwork=transparent-v1&roster=20261214-team-leaders',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Roster unavailable');return payload;});
   window.WTeamRosterRequest=rosterRequest;
-  const [statsResult,playersResult,teamsResult,competitionResult]=await Promise.allSettled([
-    fetch('/api/stats?season='+TEAM_SEASON,{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Stats unavailable');return payload;}),
+  const statsRequest=fetch('/api/stats?season='+TEAM_SEASON,{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Stats unavailable');return payload;});
+  const supportRequests=Promise.allSettled([
     rosterRequest,
     fetch('/api/teams?currentLogos=20260925',{headers:{Accept:'application/json'}}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Team artwork unavailable');return payload;}),
     teamCompetitionPromise
   ]);
-  if(teamsResult.status==='fulfilled'){
-    const assets=Array.isArray(teamsResult.value.teams)?teamsResult.value.teams:[];
-    const asset=assets.find(item=>tNorm(item.name)===tNorm(team.name));if(asset)applyOfficialTeamArtwork(asset);
-  }
+  const [statsResult]=await Promise.allSettled([statsRequest]);
   if(statsResult.status==='fulfilled'){
     const standings=Array.isArray(statsResult.value.standings)?statsResult.value.standings:[];
     const record=standings.find(item=>tNorm(item.team?.full_name)===tNorm(team.name));
@@ -347,8 +344,15 @@ async function loadTeamPage(){
     if(nowCopy&&!TEAM_IS_ARCHIVE)nowCopy.textContent=seasonStatus==='preseason'?'The 2027 standings, complete schedule and live scores update here. Opening night is May 7.':seasonStatus==='complete'?'The 2027 regular season is complete. Standings, schedule and results remain available here.':'The 2027 standings, complete schedule and live scores update here as games are played.';
     const seasonNote=document.getElementById('teamSeasonNote');
     if(seasonNote)seasonNote.textContent=TEAM_IS_ARCHIVE?'Connecticut’s final 2026 schedule and results are preserved in this franchise archive.':seasonStatus==='preseason'?'The 2027 schedule is available now. Regular-season stats begin after opening night on May 7.':seasonStatus==='complete'?'The 2027 regular-season schedule and final results remain available here.':'The 2027 schedule and live scores refresh here. Team statistics update as games are completed.';
-    renderTeamSeason(statsResult.value,competitionResult.status==='fulfilled'?competitionResult.value:{});
-  }else{recordEl.textContent=TEAM_IS_ARCHIVE?'2026':'2027';pctEl.textContent=TEAM_IS_ARCHIVE?'Archive feed temporarily unavailable':'2027 feed temporarily unavailable';renderTeamSeasonError();if(competitionResult.status==='fulfilled')renderTeamPlayoffPulse(competitionResult.value);}
+    renderTeamSeason(statsResult.value,{cup:{poolGames:[],standings:[]},playoffs:{games:[],started:false,starts:`${TEAM_SEASON}-09-19`}});
+  }else{recordEl.textContent=TEAM_IS_ARCHIVE?'2026':'2027';pctEl.textContent=TEAM_IS_ARCHIVE?'Archive feed temporarily unavailable':'2027 feed temporarily unavailable';renderTeamSeasonError();}
+  const [playersResult,teamsResult,competitionResult]=await supportRequests;
+  if(teamsResult.status==='fulfilled'){
+    const assets=Array.isArray(teamsResult.value.teams)?teamsResult.value.teams:[];
+    const asset=assets.find(item=>tNorm(item.name)===tNorm(team.name));if(asset)applyOfficialTeamArtwork(asset);
+  }
+  if(statsResult.status==='fulfilled'&&competitionResult.status==='fulfilled')renderTeamSeason(statsResult.value,competitionResult.value);
+  else if(statsResult.status!=='fulfilled'&&competitionResult.status==='fulfilled')renderTeamPlayoffPulse(competitionResult.value);
   if(playersResult.status==='fulfilled'){
     const allPlayers=Array.isArray(playersResult.value.players)?playersResult.value.players:[];
     const teamPlayers=allPlayers.filter(player=>tNorm(player.team)===tNorm(team.name));

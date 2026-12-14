@@ -54,6 +54,10 @@
     async function load(initial=false){
       if(loading)return;loading=true;lastAttempt=Date.now();refresh.disabled=true;
       const requestedSeason=statsSeason;
+      if(requestedSeason===2027&&Date.now()<Date.parse('2027-05-07T00:00:00-04:00')){
+        grid.innerHTML=club.slug==='houston-comets'?'<div class="team-leaders-message"><strong>Houston’s 2027 leaders begin May 7.</strong><p>The 2027 player totals will appear after the season starts. The 2026 Connecticut team leaders are preserved on the former Connecticut hub. <a href="/team.html?team=connecticut-sun#team-stat-leaders">Open that archive →</a></p></div>':`<div class="team-leaders-message"><strong>${club.name}’s 2027 leaders begin May 7.</strong><p>The 2027 player totals will appear after the season starts. Choose the 2026 Archive above for last season’s team leaders.</p></div>`;
+        status.textContent='2027 player statistics have not started.';document.getElementById('teamLeadersRules').hidden=true;lastSuccessful=true;loading=false;refresh.disabled=false;section.setAttribute('aria-busy','false');return;
+      }
       section.setAttribute('aria-busy','true');status.textContent=lastSuccessful?'Refreshing team leaders…':'Checking season statistics and the current roster…';
       try{
         const rosterRequest=initial&&root.WTeamRosterRequest?root.WTeamRosterRequest:request('/api/players?team-leaders=20260827');

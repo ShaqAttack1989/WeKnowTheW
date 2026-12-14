@@ -9,7 +9,7 @@ const LS_TEAM_SLUGS={'Atlanta Dream':'atlanta-dream','Chicago Sky':'chicago-sky'
 const LS_EASTERN='America/New_York';
 const lsParams=new URLSearchParams(location.search);
 let lsSeason=Number(lsParams.get('season'))===2026?2026:2027;
-let lsPayload=null,lsCompetition=null,lsMode='overall',lsCompMode=['season','cup','playoffs'].includes(lsParams.get('competition'))?lsParams.get('competition'):'season',lsCompPinned=Boolean(lsParams.get('competition')),lsLiveLoading=false,lsAllLoading=false;
+let lsPayload=null,lsCompetition=null,lsMode='overall',lsCompMode=['season','cup','playoffs'].includes(lsParams.get('competition'))?lsParams.get('competition'):'season',lsCompPinned=Boolean(lsParams.get('competition')),lsLiveLoading=false,lsAllLoading=false,lsReloadQueued=false;
 
 function lsTeamHref(name=''){const slug=LS_TEAM_SLUGS[String(name).trim()]||'';return slug?`/team.html?team=${encodeURIComponent(slug)}`:'';}
 function lsTeamLink(name='',className=''){const href=lsTeamHref(name);return href?`<a class="${className||'live-team-link'}" href="${href}" aria-label="Open ${lsSafe(name)} team dashboard">${lsSafe(name)}</a>`:`<span>${lsSafe(name)}</span>`;}
@@ -21,7 +21,7 @@ function lsGameKey(game={}){return `${lsGameDate(game)}|${lsGamePair(game)}`;}
 function lsGameStateRank(game={}){const state=String(game.state||'').toLowerCase();return game.completed||state==='post'||/\bfinal\b/i.test(String(game.status||''))?3:state==='in'?2:1;}
 function lsGameTime(game={}){const date=new Date(game.startTimeUtc||'');return Number.isNaN(date.getTime())?'TBD':new Intl.DateTimeFormat('en-US',{timeZone:LS_EASTERN,hour:'numeric',minute:'2-digit'}).format(date);}
 function lsGameInstant(game={}){const time=Date.parse(game.startTimeUtc||`${game.date||''}T23:59:59-04:00`);return Number.isFinite(time)?time:0;}
-function lsFetchJson(url){const joiner=url.includes('?')?'&':'?';return fetch(`${url}${joiner}cb=${Date.now()}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok||payload.error)throw new Error(payload.error||`${url} unavailable`);return payload;});}
+function lsFetchJson(url){const joiner=url.includes('?')?'&':'?';const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);return fetch(`${url}${joiner}cb=${Date.now()}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store',signal:controller.signal}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok||payload.error)throw new Error(payload.error||`${url} unavailable`);return payload;}).finally(()=>clearTimeout(timer));}
 
 function lsTable(items=[],rankKey='overall_rank'){
   if(!items.length)return '<div class="card-pad"><strong>Standings are temporarily unavailable.</strong></div>';
@@ -136,24 +136,37 @@ document.getElementById('liveStatsSeason')?.addEventListener('change',event=>{
 });
 
 async function refreshLiveStats(initial=false){
-  if(lsAllLoading)return;lsAllLoading=true;
+  if(lsAllLoading){lsReloadQueued=true;return;}lsAllLoading=true;
   const status=document.getElementById('liveStatsStatus'),box=document.getElementById('liveStatsTable');
+  const requestedSeason=lsSeason;
+  let statsLoaded=false;
   try{
-    const [statsResult,competitionResult,liveResult]=await Promise.allSettled([
-      lsFetchJson(`/api/stats?season=${lsSeason}&v=20261214-season-aware`),
-      lsFetchJson(`/api/competition?season=${lsSeason}&v=20261214-season-aware`),
-      lsSeason===2027?lsFetchJson('/api/live-games?v=20261214-live'):Promise.resolve({todayGames:[],games:[]})
-    ]);
-    if(statsResult.status!=='fulfilled')throw statsResult.reason;
-    lsPayload=statsResult.value;
-    if(competitionResult.status==='fulfilled')lsCompetition=competitionResult.value;
-    if(!lsCompetition)lsCompetition={cup:{standings:[]},playoffs:{games:[],started:false,starts:`${lsSeason}-09-19`}};
-    if(lsSeason===2027&&liveResult.status==='fulfilled')lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
+    lsPayload=await lsFetchJson(`/api/stats?season=${requestedSeason}&v=20261214-season-aware`);
+    if(requestedSeason!==lsSeason)return;
+    statsLoaded=true;
+    lsCompetition={cup:{standings:[],poolGames:[],championshipGames:[]},playoffs:{games:[],started:false,starts:`${requestedSeason}-09-19`}};
     if(initial||!lsCompPinned)lsCompMode=preferredCompetition();
     renderLiveStats();
-    setLiveStatus(liveResult.status==='fulfilled'?liveResult.value.updatedAt:lsPayload.updatedAt);
+    setLiveStatus(lsPayload.updatedAt);
   }catch(error){if(!lsPayload&&box)box.innerHTML='<div class="card-pad"><strong>Live standings could not load.</strong><p>Try again shortly.</p></div>';if(status)status.textContent='Live feed temporarily unavailable';}
-  finally{lsAllLoading=false;}
+  finally{lsAllLoading=false;if(lsReloadQueued){lsReloadQueued=false;void refreshLiveStats(true);}}
+  if(!statsLoaded||requestedSeason!==lsSeason||lsPayload?.seasonStatus==='preseason')return;
+  void refreshLiveStatsSupportingFeeds(requestedSeason);
+}
+async function refreshLiveStatsSupportingFeeds(season){
+  try{
+    const [competitionResult,liveResult]=await Promise.allSettled([
+      lsFetchJson(`/api/competition?season=${season}&v=20261214-season-aware`),
+      season===2027?lsFetchJson('/api/live-games?v=20261214-live'):Promise.resolve({todayGames:[],games:[]})
+    ]);
+    if(season!==lsSeason||!lsPayload)return;
+    if(competitionResult.status==='fulfilled')lsCompetition=competitionResult.value;
+    if(!lsCompetition)lsCompetition={cup:{standings:[],poolGames:[],championshipGames:[]},playoffs:{games:[],started:false,starts:`${season}-09-19`}};
+    if(season===2027&&liveResult.status==='fulfilled')lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
+    if(!lsCompPinned)lsCompMode=preferredCompetition();
+    renderLiveStats();
+    setLiveStatus(liveResult.status==='fulfilled'?liveResult.value.updatedAt:lsPayload.updatedAt);
+  }catch{}
 }
 async function refreshPlayoffScores(){
   if(lsLiveLoading||!lsCompetition||lsSeason!==2027)return;lsLiveLoading=true;

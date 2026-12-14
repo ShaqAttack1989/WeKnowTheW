@@ -11,38 +11,51 @@ const {
 const { getOfficialStandings } = require('../lib/wnba-official-stats');
 
 const REGULAR_SEASON_WINDOWS = {
-  2026: { start: '2026-05-08', end: '2026-09-24' }
+  2026: { start: '2026-05-08', end: '2026-09-24' },
+  2027: { start: '2027-05-07', end: '2027-09-16' }
 };
-const REGULAR_SEASON_GAME_COUNTS = { 2026: 44 };
-const REGULAR_SEASON_EVENT_COUNTS = { 2026: 330 };
+const REGULAR_SEASON_GAME_COUNTS = { 2026: 44, 2027: 50 };
+const REGULAR_SEASON_EVENT_COUNTS = { 2026: 330, 2027: 375 };
+const OFFICIAL_SCHEDULE_URL = 'https://cdn.wnba.com/static/json/staticData/scheduleLeagueV2_10.json';
 const LEAGUE_TIME_ZONE = 'America/New_York';
 const PLAYOFF_BERTHS = 8;
 const SPECIAL_EVENT_EXCLUSIONS = {
-  2026: [
-    { date: '2026-06-30', teams: ['Las Vegas Aces', 'New York Liberty'] }
-  ]
+  2026: [{ date: '2026-06-30', teams: ['Las Vegas Aces', 'New York Liberty'] }],
+  2027: [{ date: '2027-06-29' }]
 };
 
-const CONFERENCES_2026 = {
-  eastern: [
-    'Atlanta Dream', 'Chicago Sky', 'Connecticut Sun', 'Indiana Fever',
-    'New York Liberty', 'Toronto Tempo', 'Washington Mystics'
-  ],
-  western: [
-    'Dallas Wings', 'Golden State Valkyries', 'Las Vegas Aces',
-    'Los Angeles Sparks', 'Minnesota Lynx', 'Phoenix Mercury',
-    'Portland Fire', 'Seattle Storm'
-  ]
+const CONFERENCES_BY_SEASON = {
+  2026: {
+    eastern: ['Atlanta Dream', 'Chicago Sky', 'Connecticut Sun', 'Indiana Fever', 'New York Liberty', 'Toronto Tempo', 'Washington Mystics'],
+    western: ['Dallas Wings', 'Golden State Valkyries', 'Las Vegas Aces', 'Los Angeles Sparks', 'Minnesota Lynx', 'Phoenix Mercury', 'Portland Fire', 'Seattle Storm']
+  },
+  2027: {
+    eastern: ['Atlanta Dream', 'Chicago Sky', 'Houston Comets', 'Indiana Fever', 'New York Liberty', 'Toronto Tempo', 'Washington Mystics'],
+    western: ['Dallas Wings', 'Golden State Valkyries', 'Las Vegas Aces', 'Los Angeles Sparks', 'Minnesota Lynx', 'Phoenix Mercury', 'Portland Fire', 'Seattle Storm']
+  }
 };
 
 function normalizedName(value = '') {
   return String(value).toLowerCase().replace(/[^a-z0-9]/g, '');
 }
-
-const CONFERENCE_LOOKUP = new Map([
-  ...CONFERENCES_2026.eastern.map(name => [normalizedName(name), 'Eastern']),
-  ...CONFERENCES_2026.western.map(name => [normalizedName(name), 'Western'])
-]);
+function conferenceForTeam(name, season = 2026) {
+  const groups = CONFERENCES_BY_SEASON[season] || CONFERENCES_BY_SEASON[2026];
+  if (groups.eastern.some(team => normalizedName(team) === normalizedName(name))) return 'Eastern';
+  if (groups.western.some(team => normalizedName(team) === normalizedName(name))) return 'Western';
+  return 'Unknown';
+}
+function seasonTeamNames(season = 2026) {
+  const groups = CONFERENCES_BY_SEASON[season] || CONFERENCES_BY_SEASON[2026];
+  return [...groups.eastern, ...groups.western];
+}
+function standingsBelongToSeason(records = [], season = 2026) {
+  if (season < 2027) return true;
+  const actual = new Set(records.map(record => normalizedName(record.team?.full_name)).filter(Boolean));
+  return seasonTeamNames(season).every(name => actual.has(normalizedName(name)));
+}
+function hasPlayedStandings(records = []) {
+  return records.some(record => Number(record.wins || 0) + Number(record.losses || 0) > 0);
+}
 
 async function fetchJson(url, options = {}) {
   const response = await fetch(url, {
@@ -129,7 +142,7 @@ function inRegularSeason(event, season) {
   const eventTeams = [event.strHomeTeam, event.strAwayTeam].map(normalizedName).sort();
   return !(SPECIAL_EVENT_EXCLUSIONS[season] || []).some(exclusion =>
     eventDateKey === exclusion.date &&
-    exclusion.teams.map(normalizedName).sort().every((team, index) => team === eventTeams[index])
+    (!Array.isArray(exclusion.teams) || exclusion.teams.map(normalizedName).sort().every((team, index) => team === eventTeams[index]))
   );
 }
 
@@ -190,8 +203,57 @@ function teamFromEvent(event, side) {
   return { id: home ? event.idHomeTeam : event.idAwayTeam, full_name: home ? event.strHomeTeam : event.strAwayTeam };
 }
 
-function conferenceForTeam(name) {
-  return CONFERENCE_LOOKUP.get(normalizedName(name)) || 'Unknown';
+function officialTeamName(team = {}) {
+  return [team.teamCity, team.teamName].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function officialScheduleEvent(game = {}, groupDate = '') {
+  const dateTime = game.gameDateTimeUTC || game.gameDateTimeEst || game.gameDateTime || '';
+  const date = easternDate(dateTime, String(groupDate || game.gameDate || '').slice(0, 10));
+  return {
+    idEvent: String(game.gameId || game.id || ''),
+    dateEvent: date,
+    dateEventLocal: date,
+    strTimestamp: game.gameDateTimeUTC || '',
+    strHomeTeam: officialTeamName(game.homeTeam),
+    strAwayTeam: officialTeamName(game.awayTeam),
+    idHomeTeam: String(game.homeTeam?.teamId || ''),
+    idAwayTeam: String(game.awayTeam?.teamId || ''),
+    strVenue: game.arena?.arenaName || game.arenaName || '',
+    strStatus: game.gameStatusText || 'Scheduled',
+    strState: Number(game.gameStatus) === 2 ? 'in' : Number(game.gameStatus) === 3 ? 'post' : 'pre',
+    intHomeScore: null,
+    intAwayScore: null,
+    boolCompleted: false
+  };
+}
+
+async function getOfficialSeasonSchedule(season) {
+  if (season < 2027) return [];
+  const payload = await fetchJson(OFFICIAL_SCHEDULE_URL);
+  const groups = Array.isArray(payload?.leagueSchedule?.gameDates) ? payload.leagueSchedule.gameDates : [];
+  return groups.flatMap(group => (Array.isArray(group.games) ? group.games : []).map(game => officialScheduleEvent(game, group.gameDate)))
+    .filter(event => event.strHomeTeam && event.strAwayTeam && inRegularSeason(event, season));
+}
+
+function mergeScheduleEvents(primary = [], official = []) {
+  const map = new Map();
+  const keyOf = event => {
+    const teams = [event.strHomeTeam, event.strAwayTeam].map(normalizedName).sort().join('|');
+    return teams ? `${eventLeagueDate(event)}|${teams}` : '';
+  };
+  for (const event of primary) map.set(keyOf(event), event);
+  for (const event of official) {
+    const key = keyOf(event), existing = map.get(key);
+    map.set(key, existing ? {
+      ...event, ...existing,
+      strTimestamp: existing.strTimestamp || event.strTimestamp,
+      dateEventLocal: existing.dateEventLocal || event.dateEventLocal,
+      strVenue: existing.strVenue || event.strVenue,
+      strStatus: existing.strStatus || event.strStatus
+    } : event);
+  }
+  return [...map.values()].filter(Boolean);
 }
 
 function recordLabel(wins, losses) { return `${wins}-${losses}`; }
@@ -210,13 +272,13 @@ function enrichRankings(records, rankKey = 'rank') {
   return sorted.map((record, index) => ({ ...record, [rankKey]: index + 1, games_back: Number.isFinite(Number(record.games_back)) ? Number(record.games_back) : gamesBack(leader, record) }));
 }
 
-function deriveStandings(events) {
+function deriveStandings(events, season = 2026) {
   const records = new Map();
   function ensure(team) {
     if (!team?.id || !team?.full_name) return null;
     if (!records.has(team.id)) {
       records.set(team.id, {
-        team, conference: conferenceForTeam(team.full_name), wins: 0, losses: 0,
+        team, conference: conferenceForTeam(team.full_name, season), wins: 0, losses: 0,
         homeWins: 0, homeLosses: 0, roadWins: 0, roadLosses: 0,
         confWins: 0, confLosses: 0, games: []
       });
@@ -277,13 +339,24 @@ function deriveStandings(events) {
     };
   });
 
-  return standingsFromRecords(baseRecords);
+  return standingsFromRecords(baseRecords, season);
 }
 
-function standingsFromRecords(records) {
+function blankStandings(season = 2027) {
+  const records = seasonTeamNames(season).map(name => ({
+    team: { id: normalizedName(name), full_name: name },
+    conference: conferenceForTeam(name, season),
+    wins: 0, losses: 0, win_percentage: 0,
+    conference_record: '0-0', home_record: '0-0', road_record: '0-0',
+    streak: '—', last_ten: '0-0', games_played: 0, games_back: 0
+  }));
+  return standingsFromRecords(records, season);
+}
+
+function standingsFromRecords(records, season = 2026) {
   const withConference = records.map(record => ({
     ...record,
-    conference: record.conference || conferenceForTeam(record.team?.full_name)
+    conference: record.conference || conferenceForTeam(record.team?.full_name, season)
   }));
   const overall = enrichRankings(withConference, 'overall_rank').map(record => ({ ...record, playoff_seed: record.overall_rank }));
   const eastern = enrichRankings(withConference.filter(record => record.conference === 'Eastern'), 'conference_rank');
@@ -324,7 +397,7 @@ function guaranteedPlayoffStatuses(records, season) {
   }).filter(([, status]) => status));
 }
 
-function pastGames(events, limit = 64) {
+function pastGames(events, limit = 500) {
   return events.filter(event => isFinished(event) && hasFinalScore(event))
     .sort((a, b) => eventTimestamp(b) - eventTimestamp(a))
     .slice(0, limit)
@@ -354,7 +427,7 @@ function addScheduleContext(games, schedule) {
   });
 }
 
-function upcomingGames(events, limit = 64) {
+function upcomingGames(events, limit = 500) {
   const now = Date.now();
   return events
     .filter(event => !isFinished(event) && !isLive(event) && Number.isFinite(eventTimestamp(event)) && eventTimestamp(event) >= now)
@@ -370,7 +443,7 @@ module.exports = async function handler(req, res) {
   }
 
   const requestedSeason = Number(req.query.season);
-  const season = Number.isInteger(requestedSeason) && requestedSeason >= 1997 && requestedSeason <= 2100 ? requestedSeason : new Date().getFullYear();
+  const season = Number.isInteger(requestedSeason) && requestedSeason >= 1997 && requestedSeason <= 2100 ? requestedSeason : 2027;
   const productionKey = String(process.env.THESPORTSDB_API_KEY || '').trim();
   const providerErrors = [];
   let sportsDbEvents = [];
@@ -379,6 +452,7 @@ module.exports = async function handler(req, res) {
   let espnStandings = [];
   let officialStandings = [];
   let officialLiveEvents = [];
+  let officialScheduleEvents = [];
 
   try {
     const result = await getSeasonSchedule(season, productionKey);
@@ -388,11 +462,12 @@ module.exports = async function handler(req, res) {
     providerErrors.push({ source: 'TheSportsDB', message: error.message, status: error.status || null });
   }
 
-  const [scoreboardResult, standingsResult, officialStandingsResult, officialLiveResult] = await Promise.allSettled([
+  const [scoreboardResult, standingsResult, officialStandingsResult, officialLiveResult, officialScheduleResult] = await Promise.allSettled([
     getWnbaScoreboard(season),
     getWnbaStandings(season),
     getOfficialStandings(season),
-    getWnbaLiveScoreboard()
+    getWnbaLiveScoreboard(),
+    getOfficialSeasonSchedule(season)
   ]);
   if (scoreboardResult.status === 'fulfilled') espnEvents = scoreboardResult.value;
   else providerErrors.push({ source: 'SportsDataverse/WeHoop ESPN scoreboard', message: scoreboardResult.reason.message, status: scoreboardResult.reason.status || null });
@@ -402,36 +477,46 @@ module.exports = async function handler(req, res) {
   else providerErrors.push({ source: 'Official WNBA statistics standings', message: officialStandingsResult.reason.message, status: officialStandingsResult.reason.status || null });
   if (officialLiveResult.status === 'fulfilled') officialLiveEvents = officialLiveResult.value;
   else providerErrors.push({ source: 'Official WNBA live scoreboard', message: officialLiveResult.reason.message, status: officialLiveResult.reason.status || null });
+  if (officialScheduleResult.status === 'fulfilled') officialScheduleEvents = officialScheduleResult.value;
+  else if (season >= 2027) providerErrors.push({ source: 'Official WNBA schedule', message: officialScheduleResult.reason.message, status: officialScheduleResult.reason.status || null });
 
   const sportsDbRegular = sportsDbEvents.filter(event => inRegularSeason(event, season));
   const espnRegular = espnEvents.map(scoreboardToSportsDbShape).filter(event => inRegularSeason(event, season));
+  const seasonOfficialStandings = standingsBelongToSeason(officialStandings, season) ? officialStandings : [];
+  const seasonEspnStandings = standingsBelongToSeason(espnStandings, season) ? espnStandings : [];
   const expectedRegularSeasonEvents = REGULAR_SEASON_EVENT_COUNTS[season] || null;
   const completeThreshold = expectedRegularSeasonEvents || 100;
   const sportsDbComplete = sportsDbRegular.length >= completeThreshold;
   const espnComplete = espnRegular.length >= completeThreshold;
+  const officialScheduleComplete = expectedRegularSeasonEvents ? officialScheduleEvents.length >= expectedRegularSeasonEvents : false;
   const useSportsDb = sportsDbComplete || (!espnComplete && sportsDbRegular.length >= espnRegular.length);
-  const primaryEvents = useSportsDb ? sportsDbRegular : espnRegular;
-  const eventSource = useSportsDb ? 'TheSportsDB' : 'SportsDataverse/WeHoop ESPN bridge';
+  const providerEvents = useSportsDb ? sportsDbRegular : espnRegular;
+  const primaryEvents = mergeScheduleEvents(providerEvents, officialScheduleEvents);
+  const eventSource = officialScheduleComplete ? 'Official WNBA schedule + live score feeds' : useSportsDb ? 'TheSportsDB' : 'SportsDataverse/WeHoop ESPN bridge';
 
   let standingsData;
   let standingsSource;
-  if (officialStandings.length >= 12) {
-    standingsData = standingsFromOfficialRecords(officialStandings);
+  const hasSeasonResults = primaryEvents.some(isFinished) || hasPlayedStandings(seasonOfficialStandings) || hasPlayedStandings(seasonEspnStandings);
+  if (season >= 2027 && !hasSeasonResults) {
+    standingsData = blankStandings(season);
+    standingsSource = '2027 season has not started';
+  } else if (seasonOfficialStandings.length >= 12) {
+    standingsData = standingsFromOfficialRecords(seasonOfficialStandings);
     standingsSource = 'Official WNBA statistics';
   } else if (sportsDbComplete) {
-    standingsData = deriveStandings(sportsDbRegular);
+    standingsData = deriveStandings(sportsDbRegular, season);
     standingsSource = 'TheSportsDB';
-  } else if (espnStandings.length) {
-    standingsData = standingsFromRecords(espnStandings);
+  } else if (seasonEspnStandings.length) {
+    standingsData = standingsFromRecords(seasonEspnStandings, season);
     standingsSource = 'SportsDataverse/WeHoop ESPN bridge';
   } else {
-    standingsData = deriveStandings(primaryEvents);
+    standingsData = deriveStandings(primaryEvents, season);
     standingsSource = eventSource;
   }
 
   // ESPN publishes the official x/e playoff markers. Preserve them even when
   // the more complete event feed supplies the displayed standings records.
-  const playoffStatusByTeam = new Map(espnStandings
+  const playoffStatusByTeam = new Map((season >= 2027 && !hasSeasonResults ? [] : seasonEspnStandings)
     .filter(record => record.playoff_status)
     .map(record => [normalizedName(record.team?.full_name), record.playoff_status]));
   const withPlayoffStatus = record => ({
@@ -459,10 +544,11 @@ module.exports = async function handler(req, res) {
   };
 
   const completedGames = pastGames(primaryEvents);
-  const currentGames = addScheduleContext(liveGames(officialLiveEvents.length ? officialLiveEvents : espnRegular.length ? espnRegular : primaryEvents), primaryEvents);
+  const seasonLiveEvents = officialLiveEvents.filter(event => inRegularSeason(event, season));
+  const currentGames = addScheduleContext(liveGames(seasonLiveEvents.length ? seasonLiveEvents : espnRegular.length ? espnRegular : primaryEvents), primaryEvents);
   const scheduledGames = upcomingGames(primaryEvents);
-  const scheduleComplete = expectedRegularSeasonEvents ? primaryEvents.length >= expectedRegularSeasonEvents : primaryEvents.length >= 100;
-  const fullSeasonAccess = sportsDbComplete || espnComplete || standingsData.overall.length >= 10;
+  const scheduleComplete = expectedRegularSeasonEvents ? primaryEvents.length >= expectedRegularSeasonEvents || officialScheduleComplete : primaryEvents.length >= 100;
+  const fullSeasonAccess = sportsDbComplete || espnComplete || officialScheduleComplete || standingsData.overall.length >= 10;
 
   if (!primaryEvents.length && !standingsData.overall.length) {
     return res.status(502).json({
@@ -476,16 +562,19 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', currentGames.length ? 's-maxage=15, stale-while-revalidate=30' : 's-maxage=300, stale-while-revalidate=600');
   return res.status(200).json({
     configured: Boolean(productionKey),
-    source: officialStandings.length >= 12
-      ? 'Official WNBA statistics + TheSportsDB schedule + SportsDataverse/WeHoop ESPN backup'
-      : sportsDbComplete ? 'TheSportsDB + SportsDataverse/WeHoop ESPN backup' : 'SportsDataverse/WeHoop ESPN bridge + TheSportsDB backup',
-    sources: ['Official WNBA statistics', 'TheSportsDB', 'Official WNBA live scoreboard', 'SportsDataverse/WeHoop ESPN bridge'],
+    source: officialScheduleComplete
+      ? 'Official WNBA 2027 schedule + verified live score feeds'
+      : seasonOfficialStandings.length >= 12
+        ? 'Official WNBA statistics + TheSportsDB schedule + SportsDataverse/WeHoop ESPN backup'
+        : sportsDbComplete ? 'TheSportsDB + SportsDataverse/WeHoop ESPN backup' : 'SportsDataverse/WeHoop ESPN bridge + TheSportsDB backup',
+    sources: ['Official WNBA schedule', 'Official WNBA statistics', 'TheSportsDB', 'Official WNBA live scoreboard', 'SportsDataverse/WeHoop ESPN bridge'],
     eventSource,
     liveSource: officialLiveEvents.length ? 'Official WNBA live scoreboard' : espnRegular.length ? 'SportsDataverse/WeHoop ESPN bridge' : eventSource,
     standingsSource,
     wehoopFallbackActive: !sportsDbComplete && (espnRegular.length > 0 || espnStandings.length > 0),
     apiVersion,
     season,
+    seasonStatus: season === 2027 ? (new Date().toLocaleDateString('en-CA', { timeZone: LEAGUE_TIME_ZONE }) < '2027-05-07' ? 'preseason' : new Date().toLocaleDateString('en-CA', { timeZone: LEAGUE_TIME_ZONE }) > '2027-09-16' ? 'complete' : 'regular') : season < 2027 ? 'complete' : 'upcoming',
     updatedAt: new Date().toISOString(),
     eventCount: primaryEvents.length,
     regularSeasonEventCount: primaryEvents.length,
@@ -515,3 +604,5 @@ module.exports.__test = {
   gameShape,
   inRegularSeason
 };
+
+

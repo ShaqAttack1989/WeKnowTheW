@@ -5,7 +5,7 @@
   'use strict';
   const aliases={anastasiiaolairikosu:'anastasiiakosu',raquelcarreraquintana:'raquelcarrera',aliciaflorezgetino:'aliciaflorez'};
   function key(value){const n=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');return aliases[n]||n;}
-  const codes={atlantadream:'ATL',chicagosky:'CHI',connecticutsun:'CON',dallaswings:'DAL',goldenstatevalkyries:'GSV',indianafever:'IND',lasvegasaces:'LVA',losangelessparks:'LAS',minnesotalynx:'MIN',newyorkliberty:'NYL',phoenixmercury:'PHO',portlandfire:'POR',seattlestorm:'SEA',torontotempo:'TOR',washingtonmystics:'WAS'};
+  const codes={atlantadream:'ATL',chicagosky:'CHI',connecticutsun:'CON',dallaswings:'DAL',goldenstatevalkyries:'GSV',houstoncomets:'HOU',indianafever:'IND',lasvegasaces:'LVA',losangelessparks:'LAS',minnesotalynx:'MIN',newyorkliberty:'NYL',phoenixmercury:'PHO',portlandfire:'POR',seattlestorm:'SEA',torontotempo:'TOR',washingtonmystics:'WAS'};
   const categories=[
     {id:'ppg',label:'Points',unit:'PPG',total:'pts',denominator:'g'},
     {id:'rpg',label:'Rebounds',unit:'RPG',total:'trb',denominator:'g'},
@@ -45,3 +45,4 @@
   }
   return {key,codes,categories,build};
 });
+

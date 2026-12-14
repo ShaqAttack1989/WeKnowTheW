@@ -63,11 +63,11 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   const requested = Number.parseInt(String(req.query?.season || '2026'), 10);
-  if (!Number.isInteger(requested) || requested < 1997 || requested > new Date().getFullYear()) {
-    return res.status(400).json({ error: 'Choose a WNBA season from 1997 through the current season.' });
+  if (!Number.isInteger(requested) || requested < 1997 || requested > 2027) {
+    return res.status(400).json({ error: 'Choose a WNBA season from 1997 through 2027.' });
   }
   const requestedTeam = String(req.query?.team || '').trim().toUpperCase();
-  if (!/^(ATL|CHI|CON|DAL|GSV|IND|LVA|LAS|MIN|NYL|PHO|PHX|POR|SEA|TOR|WAS)$/.test(requestedTeam)) {
+  if (!/^(ATL|CHI|CON|DAL|GSV|HOU|IND|LVA|LAS|MIN|NYL|PHO|PHX|POR|SEA|TOR|WAS)$/.test(requestedTeam)) {
     return res.status(400).json({ error: 'Choose a current WNBA team code.' });
   }
   const team = requestedTeam === 'PHX' ? 'PHO' : requestedTeam;
@@ -84,3 +84,4 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports._test = { teamPlayerTotals };
+

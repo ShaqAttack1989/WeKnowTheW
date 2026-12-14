@@ -6,8 +6,9 @@
   const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const TIME_ZONE='America/New_York';
   let officialGames=[];
-  let officialLoadedAt=0;
-  let officialPromise=null;
+  let activeScheduleSeason=2027;
+  const officialScheduleCache=new Map();
+  const officialSchedulePromises=new Map();
 
   const normalizeNetwork=value=>{
     const raw=String(value||'').trim();
@@ -89,21 +90,25 @@
     };
   }
 
-  async function loadOfficialSchedule(force=false){
-    if(!force&&officialGames.length&&Date.now()-officialLoadedAt<300000)return officialGames;
-    if(officialPromise&&!force)return officialPromise;
+  async function loadOfficialSchedule(force=false,season=2027){
+    const requestedSeason=Number(season)||2027;
+    activeScheduleSeason=requestedSeason;
+    const cached=officialScheduleCache.get(requestedSeason);
+    if(!force&&cached&&Date.now()-cached.loadedAt<300000){officialGames=cached.games;return cached.games;}
+    if(officialSchedulePromises.has(requestedSeason)&&!force)return officialSchedulePromises.get(requestedSeason);
     const cb=Date.now();
-    officialPromise=fetch(`/api/wnba-schedule?season=2026&cb=${cb}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'})
+    const promise=fetch(`/api/wnba-schedule?season=${requestedSeason}&cb=${cb}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'})
       .then(async response=>{
         const payload=await response.json().catch(()=>({}));
         if(!response.ok||!Array.isArray(payload.games))throw new Error(payload.error||'Official WNBA schedule unavailable');
-        officialGames=payload.games;
-        officialLoadedAt=Date.now();
-        return officialGames;
+        officialScheduleCache.set(requestedSeason,{games:payload.games,loadedAt:Date.now()});
+        if(activeScheduleSeason===requestedSeason)officialGames=payload.games;
+        return payload.games;
       })
-      .catch(()=>officialGames)
-      .finally(()=>{officialPromise=null;});
-    return officialPromise;
+      .catch(()=>cached?.games||[])
+      .finally(()=>officialSchedulePromises.delete(requestedSeason));
+    officialSchedulePromises.set(requestedSeason,promise);
+    return promise;
   }
 
   WGameCards.render=(items=[],mode='upcoming',options={})=>{
@@ -131,3 +136,5 @@
   window.WGameBroadcasts={loadOfficialSchedule,enrichGames,enrichPayload,networks,badges};
   loadOfficialSchedule(false);
 })();
+
+

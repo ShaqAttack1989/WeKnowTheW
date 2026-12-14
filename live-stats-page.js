@@ -5,9 +5,11 @@ function lsStreakClass(value=''){return /^W/i.test(String(value))?'is-positive':
 function lsLastTenClass(value=''){const match=String(value).match(/(\d+)\s*-\s*(\d+)/);if(!match)return '';return Number(match[1])>Number(match[2])?'is-positive':Number(match[2])>Number(match[1])?'is-negative':'is-even';}
 function lsPlayoffIcon(status){if(status==='clinched')return '<span class="playoff-marker clinched" title="Clinched Playoffs Berth">✓</span>';if(status==='eliminated')return '<span class="playoff-marker eliminated" title="Eliminated">×</span>';return '';}
 
-const LS_TEAM_SLUGS={'Atlanta Dream':'atlanta-dream','Chicago Sky':'chicago-sky','Connecticut Sun':'connecticut-sun','Dallas Wings':'dallas-wings','Golden State Valkyries':'golden-state-valkyries','Indiana Fever':'indiana-fever','Las Vegas Aces':'las-vegas-aces','Los Angeles Sparks':'los-angeles-sparks','Minnesota Lynx':'minnesota-lynx','New York Liberty':'new-york-liberty','Phoenix Mercury':'phoenix-mercury','Portland Fire':'portland-fire','Seattle Storm':'seattle-storm','Toronto Tempo':'toronto-tempo','Washington Mystics':'washington-mystics'};
+const LS_TEAM_SLUGS={'Atlanta Dream':'atlanta-dream','Chicago Sky':'chicago-sky','Houston Comets':'houston-comets','Connecticut Sun':'connecticut-sun','Dallas Wings':'dallas-wings','Golden State Valkyries':'golden-state-valkyries','Indiana Fever':'indiana-fever','Las Vegas Aces':'las-vegas-aces','Los Angeles Sparks':'los-angeles-sparks','Minnesota Lynx':'minnesota-lynx','New York Liberty':'new-york-liberty','Phoenix Mercury':'phoenix-mercury','Portland Fire':'portland-fire','Seattle Storm':'seattle-storm','Toronto Tempo':'toronto-tempo','Washington Mystics':'washington-mystics'};
 const LS_EASTERN='America/New_York';
-let lsPayload=null,lsCompetition=null,lsMode='overall',lsCompMode='playoffs',lsCompPinned=false,lsLiveLoading=false,lsAllLoading=false;
+const lsParams=new URLSearchParams(location.search);
+let lsSeason=Number(lsParams.get('season'))===2026?2026:2027;
+let lsPayload=null,lsCompetition=null,lsMode='overall',lsCompMode=['season','cup','playoffs'].includes(lsParams.get('competition'))?lsParams.get('competition'):'season',lsCompPinned=Boolean(lsParams.get('competition')),lsLiveLoading=false,lsAllLoading=false;
 
 function lsTeamHref(name=''){const slug=LS_TEAM_SLUGS[String(name).trim()]||'';return slug?`/team.html?team=${encodeURIComponent(slug)}`:'';}
 function lsTeamLink(name='',className=''){const href=lsTeamHref(name);return href?`<a class="${className||'live-team-link'}" href="${href}" aria-label="Open ${lsSafe(name)} team dashboard">${lsSafe(name)}</a>`:`<span>${lsSafe(name)}</span>`;}
@@ -85,7 +87,8 @@ function playoffView(){
 function preferredCompetition(){
   const requested=new URLSearchParams(location.search).get('competition');
   if(['season','cup','playoffs'].includes(requested)){lsCompPinned=true;return requested;}
-  const playoffs=lsCompetition?.playoffs||{},start=Date.parse(`${playoffs.starts||'2026-09-27'}T00:00:00-04:00`);
+  if(lsSeason===2026)return 'season';
+  const playoffs=lsCompetition?.playoffs||{},start=Date.parse(`${playoffs.starts||`${lsSeason}-09-19`}T00:00:00-04:00`);
   return playoffs.started||Date.now()>=start?'playoffs':'season';
 }
 function activateCompetitionButtons(){
@@ -96,9 +99,24 @@ function renderLiveStats(){
   if(!box||!lsPayload)return;
   activateCompetitionButtons();
   if(regular)regular.style.display=lsCompMode==='season'?'flex':'none';
-  if(lsCompMode==='cup'){kicker.textContent='2026 COMMISSIONER’S CUP';title.textContent='Cup Standings';box.innerHTML=cupTable(lsCompetition?.cup?.standings||[]);foot.textContent='Cup pool play ran June 1–17. The June 30 championship is tracked on Games but does not alter pool standings.';return;}
-  if(lsCompMode==='playoffs'){kicker.textContent='2026 PLAYOFFS';title.textContent='Playoff Standings';box.innerHTML=playoffView();foot.textContent='The playoff table refreshes live scores and series records every 10 seconds. Select a team to open its connected dashboard.';return;}
-  kicker.textContent='2026 REGULAR SEASON';foot.textContent='Overall and conference standings refresh from the official WNBA statistics feed. Select a team to open its connected dashboard.';
+  if(lsCompMode==='cup'){
+    kicker.textContent=`${lsSeason} COMMISSIONER’S CUP`;title.textContent='Cup Standings';
+    const cupGames=lsCompetition?.cup?.poolGames||[];
+    box.innerHTML=cupGames.length?cupTable(lsCompetition?.cup?.standings||[]):`<div class="page-note"><strong>${lsSeason} Cup standings will appear when pool play begins.</strong><p>Pool play runs June 1–17; the championship is scheduled for June ${lsSeason===2026?'30':'29'}.</p></div>`;
+    foot.textContent=lsSeason===2026?'2026 Cup archive · the championship does not alter pool standings.':'2027 Cup records will update as games are completed.';return;
+  }
+  if(lsCompMode==='playoffs'){
+    kicker.textContent=`${lsSeason} PLAYOFFS`;title.textContent='Playoff Standings';
+    box.innerHTML=(lsCompetition?.playoffs?.games||[]).length?playoffView():`<div class="page-note"><strong>${lsSeason} Playoffs begin ${lsSeason===2026?'September 27':'September 19'}.</strong><p>Series records and advancement update when the postseason begins.</p></div>`;
+    foot.textContent='Playoff records and scores are kept separate from regular-season standings.';return;
+  }
+  kicker.textContent=`${lsSeason} REGULAR SEASON`;
+  if(lsSeason===2027&&lsPayload.seasonStatus==='preseason'){
+    title.textContent='Standings begin May 7';
+    box.innerHTML='<div class="page-note"><strong>The 2027 season has not tipped off yet.</strong><p>The official schedule is available now. Standings and player statistics will update after games begin May 7.</p><a href="/games.html?season=2027">Open the full 2027 schedule →</a> · <a href="/live-stats.html?season=2026">2026 archive</a></div>';
+    foot.textContent='The 2026 season remains available from the Season selector above.';return;
+  }
+  foot.textContent='Overall and conference standings refresh from the official WNBA statistics feed. Select a team to open its connected dashboard.';
   if(lsMode==='conference'){title.textContent='Conference Standings';box.innerHTML=lsConference(lsPayload.conferenceStandings);document.getElementById('liveOverallToggle')?.classList.remove('active');document.getElementById('liveConferenceToggle')?.classList.add('active');}
   else{title.textContent='Overall Standings';box.innerHTML=lsTable(lsPayload.standings);document.getElementById('liveOverallToggle')?.classList.add('active');document.getElementById('liveConferenceToggle')?.classList.remove('active');}
 }
@@ -110,17 +128,27 @@ function setLiveStatus(updatedAt=Date.now()){
 document.getElementById('liveOverallToggle')?.addEventListener('click',()=>{lsMode='overall';renderLiveStats();});
 document.getElementById('liveConferenceToggle')?.addEventListener('click',()=>{lsMode='conference';renderLiveStats();});
 document.querySelectorAll('[data-live-competition]').forEach(button=>button.addEventListener('click',()=>{lsCompPinned=true;lsCompMode=button.dataset.liveCompetition;renderLiveStats();}));
+document.getElementById('liveStatsSeason')?.addEventListener('change',event=>{
+  lsSeason=Number(event.target.value)===2026?2026:2027;lsCompMode='season';lsCompPinned=false;lsPayload=null;lsCompetition=null;
+  const next=new URL(location.href);next.searchParams.set('season',String(lsSeason));next.searchParams.delete('competition');history.replaceState(null,'',next);
+  document.querySelectorAll('[data-live-competition]').forEach(button=>{const on=button.dataset.liveCompetition==='season';button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});
+  refreshLiveStats(true);
+});
 
 async function refreshLiveStats(initial=false){
   if(lsAllLoading)return;lsAllLoading=true;
   const status=document.getElementById('liveStatsStatus'),box=document.getElementById('liveStatsTable');
   try{
-    const [statsResult,competitionResult,liveResult]=await Promise.allSettled([lsFetchJson('/api/stats?season=2026&v=20260927-playoff-board-v1'),lsFetchJson('/api/competition?season=2026&v=20260927-playoff-board-v1'),lsFetchJson('/api/live-games?v=20260927-full-slate-v1')]);
+    const [statsResult,competitionResult,liveResult]=await Promise.allSettled([
+      lsFetchJson(`/api/stats?season=${lsSeason}&v=20261214-season-aware`),
+      lsFetchJson(`/api/competition?season=${lsSeason}&v=20261214-season-aware`),
+      lsSeason===2027?lsFetchJson('/api/live-games?v=20261214-live'):Promise.resolve({todayGames:[],games:[]})
+    ]);
     if(statsResult.status!=='fulfilled')throw statsResult.reason;
     lsPayload=statsResult.value;
     if(competitionResult.status==='fulfilled')lsCompetition=competitionResult.value;
-    if(!lsCompetition)lsCompetition={cup:{standings:[]},playoffs:{games:[],started:false,starts:'2026-09-27'}};
-    if(liveResult.status==='fulfilled')lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
+    if(!lsCompetition)lsCompetition={cup:{standings:[]},playoffs:{games:[],started:false,starts:`${lsSeason}-09-19`}};
+    if(lsSeason===2027&&liveResult.status==='fulfilled')lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],liveResult.value.todayGames||liveResult.value.games||[]);
     if(initial||!lsCompPinned)lsCompMode=preferredCompetition();
     renderLiveStats();
     setLiveStatus(liveResult.status==='fulfilled'?liveResult.value.updatedAt:lsPayload.updatedAt);
@@ -128,16 +156,21 @@ async function refreshLiveStats(initial=false){
   finally{lsAllLoading=false;}
 }
 async function refreshPlayoffScores(){
-  if(lsLiveLoading||!lsCompetition)return;lsLiveLoading=true;
-  try{const payload=await lsFetchJson('/api/live-games?v=20260927-full-slate-v1');lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],payload.todayGames||payload.games||[]);if(!lsCompPinned)lsCompMode=preferredCompetition();if(lsCompMode==='playoffs')renderLiveStats();setLiveStatus(payload.updatedAt);}catch{}finally{lsLiveLoading=false;}
+  if(lsLiveLoading||!lsCompetition||lsSeason!==2027)return;lsLiveLoading=true;
+  try{const payload=await lsFetchJson('/api/live-games?v=20261214-live-2027-v1');lsCompetition.playoffs.games=mergePlayoffGames(lsCompetition.playoffs.games||[],payload.todayGames||payload.games||[]);if(!lsCompPinned)lsCompMode=preferredCompetition();if(lsCompMode==='playoffs')renderLiveStats();setLiveStatus(payload.updatedAt);}catch{}finally{lsLiveLoading=false;}
 }
 
 activateCompetitionButtons();
 document.getElementById('regularStandingsToggle')?.style.setProperty('display','none');
-if(document.getElementById('liveStatsKicker'))document.getElementById('liveStatsKicker').textContent='2026 PLAYOFFS';
-if(document.getElementById('liveStatsTitle'))document.getElementById('liveStatsTitle').textContent='Playoff Standings';
+const seasonFilter=document.getElementById('liveStatsSeason');
+if(seasonFilter)seasonFilter.value=String(lsSeason);
+if(document.getElementById('liveStatsKicker'))document.getElementById('liveStatsKicker').textContent=`${lsSeason} REGULAR SEASON`;
+if(document.getElementById('liveStatsTitle'))document.getElementById('liveStatsTitle').textContent='Overall Standings';
 refreshLiveStats(true);
 setInterval(()=>{if(!document.hidden)refreshPlayoffScores();},10000);
 setInterval(()=>{if(!document.hidden)refreshLiveStats(false);},60000);
 window.addEventListener('focus',refreshPlayoffScores);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPlayoffScores();});
+
+
+

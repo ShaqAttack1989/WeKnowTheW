@@ -415,3 +415,54 @@
     width:min(100%,340px);
   }
 }
+
+/* Interactive WNBA commissioner transition tracker */
+.snack-collection-page[data-snack-collection="feature"] .wktw-commissioner-dashboard{
+  max-width:1080px;
+  margin:clamp(1.75rem,3vw,2.5rem) auto;
+  padding:clamp(1.1rem,2.8vw,2rem);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  background:linear-gradient(145deg,#160b2d,#301449 62%,#4a1d61);
+  color:#fff;
+  box-shadow:0 18px 44px rgba(28,10,48,.18);
+}
+.snack-collection-page[data-snack-collection="feature"] .wktw-commissioner-dashboard [hidden]{display:none!important}
+.wktw-transition-head{display:flex;justify-content:space-between;align-items:flex-start;gap:22px}
+.wktw-transition-head>div{max-width:700px}
+.wktw-transition-eyebrow{color:#d8ff4f;font-size:.82rem;font-weight:1000;letter-spacing:.11em}
+.wktw-transition-head h3{margin:8px 0 9px;color:#fff;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15}
+.wktw-transition-head p{margin:0;color:rgba(255,255,255,.82);font-size:1rem;line-height:1.55}
+.wktw-transition-head aside{flex:none;padding:9px 12px;border:1px solid rgba(255,255,255,.2);border-radius:12px;color:#eee5f5;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-align:right}
+.wktw-transition-head aside strong{display:block;margin-top:4px;color:#ffb16f;font-size:.9rem}
+.wktw-transition-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:21px 0}
+.wktw-transition-stat{display:grid;align-content:start;gap:7px;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:rgba(255,255,255,.07)}
+.wktw-transition-stat>span{color:#d8ff4f;font-size:.78rem;font-weight:950;letter-spacing:.04em}
+.wktw-transition-stat strong{color:#fff;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.12;overflow-wrap:anywhere}
+.wktw-transition-stat small{color:rgba(255,255,255,.78);font-size:.9rem;line-height:1.4}
+.wktw-transition-filter-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 13px}
+.wktw-transition-filters{display:flex;flex-wrap:wrap;gap:8px}
+.wktw-transition-filters button{min-height:42px;padding:8px 13px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.9rem;font-weight:900;cursor:pointer}
+.wktw-transition-filters button[aria-pressed="true"]{border-color:#d8ff4f;background:#d8ff4f;color:#140a2f}
+.wktw-transition-filters button:focus-visible{outline:3px solid #ffb16f;outline-offset:3px}
+.wktw-transition-status-line{margin:0;color:rgba(255,255,255,.78);font-size:.9rem;line-height:1.4}
+.wktw-transition-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.wktw-transition-item{display:grid;align-content:start;gap:8px;min-width:0;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:rgba(255,255,255,.06)}
+.wktw-transition-item-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.wktw-transition-item time{color:#ffbd83;font-size:.82rem;font-weight:1000;letter-spacing:.05em}
+.wktw-transition-status{padding:4px 8px;border-radius:999px;background:rgba(216,255,79,.14);color:#e5ff9b;font-size:.72rem;font-weight:950}
+.wktw-transition-item>strong{color:#fff;font-size:1.04rem;line-height:1.3}
+.wktw-transition-item p{margin:0;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.52}
+.wktw-commissioner-dashboard>footer{margin-top:14px;color:rgba(255,255,255,.68);font-size:.82rem;line-height:1.45}
+@media(max-width:680px){
+  .wktw-transition-head{display:grid;grid-template-columns:minmax(0,1fr)}
+  .wktw-transition-head aside{justify-self:start;text-align:left}
+  .wktw-transition-stats{grid-template-columns:minmax(0,1fr);gap:8px;margin:16px 0}
+  .wktw-transition-stat{padding:14px}
+  .wktw-transition-filter-wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+  .wktw-transition-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .wktw-transition-filters button{scroll-behavior:auto}
+}

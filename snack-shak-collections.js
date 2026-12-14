@@ -657,9 +657,40 @@ function wirePayHistoryDashboard(root){
     return '<section class="state-roll-call-board snack-section" aria-label="Top WNBA players by state"><header class="state-roll-call-head"><span>'+safe(board.eyebrow||'THE W’S STATE OF PLAY')+'</span><h3>'+safe(board.title||'One flag. One player. Make your case.')+'</h3><p>'+safe(board.intro||'')+'</p></header><div class="state-roll-call-grid">'+cards+'</div>'+(board.method?'<p class="state-roll-call-method">'+safe(board.method)+'</p>':'')+'</section>';
   }
 
+  function commissionerDashboardMarkup(board={}){
+    const items=Array.isArray(board.items)?board.items:[];
+    if(!items.length)return'';
+    const metrics=Array.isArray(board.metrics)?board.metrics:[];
+    const filters=[['all','All'],['leadership','Leadership'],['cba','CBA'],['growth','League growth']];
+    const metricMarkup=metrics.map(metric=>'<article class="wktw-transition-stat"><span>'+safe(metric.label||'')+'</span><strong>'+safe(metric.value||'')+'</strong><small>'+safe(metric.note||'')+'</small></article>').join('');
+    const itemMarkup=items.map(item=>'<li class="wktw-transition-item" data-commissioner-item data-commissioner-track="'+safe(item.track||'')+'"><div class="wktw-transition-item-meta"><time>'+safe(item.date||'')+'</time><span class="wktw-transition-status">'+safe(item.status||'Update')+'</span></div><strong>'+safe(item.title||'')+'</strong><p>'+safe(item.detail||'')+'</p></li>').join('');
+    return '<section class="wktw-commissioner-dashboard" data-commissioner-dashboard aria-label="Interactive WNBA transition tracker"><header class="wktw-transition-head"><div><span class="wktw-transition-eyebrow">WNBA TRANSITION TRACKER</span><h3>'+safe(board.title||'The transition at a glance')+'</h3><p>'+safe(board.intro||'Explore the milestones ahead.')+'</p></div><aside>UPDATED <strong>'+safe(board.asOf||'')+'</strong></aside></header><div class="wktw-transition-stats">'+metricMarkup+'</div><div class="wktw-transition-filter-wrap"><div class="wktw-transition-filters" role="group" aria-label="Filter transition milestones">'+filters.map(([key,label],index)=>'<button type="button" data-commissioner-filter="'+key+'" aria-pressed="'+(index===0?'true':'false')+'">'+label+'</button>').join('')+'</div><p class="wktw-transition-status-line" data-commissioner-status aria-live="polite"></p></div><ol class="wktw-transition-list">'+itemMarkup+'</ol><footer>Milestones and schedules can change. Check the linked sources for official updates.</footer></section>';
+  }
+  function wireCommissionerDashboard(story){
+    const board=story?.querySelector('[data-commissioner-dashboard]');
+    if(!board||board.dataset.ready==='1')return;
+    board.dataset.ready='1';
+    const buttons=[...board.querySelectorAll('[data-commissioner-filter]')];
+    const items=[...board.querySelectorAll('[data-commissioner-item]')];
+    const status=board.querySelector('[data-commissioner-status]');
+    const labels={all:'all milestones',leadership:'leadership updates',cba:'CBA updates',growth:'league growth'};
+    function setFilter(filter){
+      let visible=0;
+      items.forEach(item=>{
+        const show=filter==='all'||item.dataset.commissionerTrack===filter;
+        item.hidden=!show;
+        if(show)visible++;
+      });
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.commissionerFilter===filter)));
+      status.textContent='Showing '+visible+' of '+items.length+' milestones · '+(labels[filter]||labels.all)+'.';
+    }
+    buttons.forEach(button=>button.addEventListener('click',()=>setFilter(button.dataset.commissionerFilter||'all')));
+    setFilter('all');
+  }
+
   function storyMarkup(post){
     if(post.slug==='the-playoff-watch-party-2026')return finalsWatchStoryMarkup(post);
-    return `<a class="snack-story-back" href="${pagePath}">← Back to all ${mode==='feature'?'Food for Thought articles':'Snack Shak Bytes'}</a><article class="snack-post${post.stateBoard?' state-board-story':''}"><header class="snack-post-header ${mode==='feature'?'feature-header':''}"><span class="snack-series-label">${safe(label(post))}</span><div class="meta"><span>${safe(dateLabel(post))}</span>${post.week?`<span>•</span><span>${safe(post.week)}</span>`:''}</div><h2>${safe(post.title)}</h2><p class="dek">${safe(post.dek||'')}</p></header>${post.coachGradeBoard||post.stateBoard?'':storyImageMarkup(post)}${storyLeadMarkup(post)}${videoEmbedMarkup(post.videoEmbed)}${stateBoardMarkup(post.stateBoard,post.stateBoardEntries)}${coachGradeBoardMarkup(post.coachGradeBoard)}${siblingDuosMarkup(post.siblingDuos)}${frontOfficeForecastMarkup(post.frontOfficeForecast)}${payHistoryDashboardMarkup(post.payHistoryDashboard)}${franchiseValueDashboardMarkup(post.franchiseValueDashboard)}${playoffGameOneMarkup(post.playoffGameOne)}${playoffGameOneMarkup(post.finalsGameOneSummary)}${playoffDraftBoardMarkup(post.playoffDraftBoard)}${playoffGalleryMarkup(post.finalsGraphic)}${playoffGalleryMarkup(post.gameGallery)}${playoffBoardMarkup(post)}${playoffWatchMarkup(post.playoffWatch)}${playoffAwardFalloutMarkup(post.awardFallout)}${rankingsMarkup(post.rankings)}${tableMarkup(post.storyTable)}${trioDashboardMarkup(post.trioDashboard)}${apAwardsDashboardMarkup(post.apAwardsDashboard)}${mvpLeadersDashboardMarkup(post.mvpLeadersDashboard)}${rookieSeasonDashboardMarkup(post.rookieSeasonDashboard)}${rookieHistoryDashboardMarkup(post.rookieHistoryDashboard)}${rookieSnubsMarkup(post.rookieSnubs)}${sectionsMarkup(post.sections)}${debatesMarkup(post.debates)}${foodMarkup(post.foodSegment)}${sourcesMarkup(post.sources)}</article>`;
+    return `<a class="snack-story-back" href="${pagePath}">← Back to all ${mode==='feature'?'Food for Thought articles':'Snack Shak Bytes'}</a><article class="snack-post${post.stateBoard?' state-board-story':''}"><header class="snack-post-header ${mode==='feature'?'feature-header':''}"><span class="snack-series-label">${safe(label(post))}</span><div class="meta"><span>${safe(dateLabel(post))}</span>${post.week?`<span>•</span><span>${safe(post.week)}</span>`:''}</div><h2>${safe(post.title)}</h2><p class="dek">${safe(post.dek||'')}</p></header>${post.coachGradeBoard||post.stateBoard?'':storyImageMarkup(post)}${storyLeadMarkup(post)}${commissionerDashboardMarkup(post.commissionerDashboard)}${videoEmbedMarkup(post.videoEmbed)}${stateBoardMarkup(post.stateBoard,post.stateBoardEntries)}${coachGradeBoardMarkup(post.coachGradeBoard)}${siblingDuosMarkup(post.siblingDuos)}${frontOfficeForecastMarkup(post.frontOfficeForecast)}${payHistoryDashboardMarkup(post.payHistoryDashboard)}${franchiseValueDashboardMarkup(post.franchiseValueDashboard)}${playoffGameOneMarkup(post.playoffGameOne)}${playoffGameOneMarkup(post.finalsGameOneSummary)}${playoffDraftBoardMarkup(post.playoffDraftBoard)}${playoffGalleryMarkup(post.finalsGraphic)}${playoffGalleryMarkup(post.gameGallery)}${playoffBoardMarkup(post)}${playoffWatchMarkup(post.playoffWatch)}${playoffAwardFalloutMarkup(post.awardFallout)}${rankingsMarkup(post.rankings)}${tableMarkup(post.storyTable)}${trioDashboardMarkup(post.trioDashboard)}${apAwardsDashboardMarkup(post.apAwardsDashboard)}${mvpLeadersDashboardMarkup(post.mvpLeadersDashboard)}${rookieSeasonDashboardMarkup(post.rookieSeasonDashboard)}${rookieHistoryDashboardMarkup(post.rookieHistoryDashboard)}${rookieSnubsMarkup(post.rookieSnubs)}${sectionsMarkup(post.sections)}${debatesMarkup(post.debates)}${foodMarkup(post.foodSegment)}${sourcesMarkup(post.sources)}</article>`;
   }
 
   function setCollectionArchiveMode(activeSlug=''){
@@ -682,6 +713,7 @@ function wirePayHistoryDashboard(root){
     story.hidden=false;
     story.innerHTML=storyMarkup(post);
     wirePayHistoryDashboard(story);
+    wireCommissionerDashboard(story);
     window.WKTWPlayoffBracket?.init(story);
     setCollectionArchiveMode(post.slug||'');
     if(post.slug==='the-playoff-watch-party-2026')updatePlayoffBoard();

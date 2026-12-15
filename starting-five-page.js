@@ -125,11 +125,11 @@ async function renderStartingFive(){
   const byName=new Map(roster.map(player=>[sKey(player.name),player]));
   const edition=current.edition?` · ${current.edition}`:'';
   if(summary)summary.textContent=`Week of ${sWeekLabel(current.week)}${edition} · Five roles, one playable lineup.`;
-  grid.innerHTML=picks.map(item=>sCurrentCard(item,byName)).join('')+`<article class="portal-card lime"><span class="portal-label">${sSafe(current.edition||'THIS WEEK’S FIVE')}</span><strong>Built for fit, not just fame.</strong><p>This five balances creation, defense, size, rebounding and current production.</p></article>`;
+  grid.innerHTML=picks.map(item=>sCurrentCard(item,byName)).join('')+`<article class="portal-card lime"><span class="portal-label">${sSafe(current.edition||'2026 CLOSING FIVE')}</span><strong>Built for fit, not just fame.</strong><p>This five balances creation, defense, size, rebounding and current production.</p></article>`;
   sRenderHonorable(historyPayload,byName,current.week);
   if(archive){
     const past=rotations.slice(1);
-    archive.innerHTML=past.length?past.map(rotation=>sArchiveWeek(rotation,byName,(historyPayload.honorableMention||[]).find(edition=>edition.week===rotation.week)?.picks||[])).join(''):`<div class="rotation-empty"><strong>The archive starts here.</strong><p>This five will move into Past Starting Fives when the next Monday rotation is published.</p></div>`;
+    archive.innerHTML=past.length?past.map(rotation=>sArchiveWeek(rotation,byName,(historyPayload.honorableMention||[]).find(edition=>edition.week===rotation.week)?.picks||[])).join(''):`<div class="rotation-empty"><strong>The archive starts here.</strong><p>Earlier editions will appear here when available.</p></div>`;
   }
 }
 

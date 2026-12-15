@@ -15,7 +15,6 @@
 
   const MEDIA={
     stats:'/assets/images/snack-shak/power-rankings-vs-standings-aug30.webp',
-    games:'https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628931.png',
     mockAwards:'/assets/images/snack-shak/we-know-the-w-mock-awards-2026.svg'
   };
   const PLAYER_FALLBACK_PHOTOS=new Map([
@@ -122,8 +121,6 @@
         <div class="week-hub-divider"><span>FROM AROUND THE SITE</span><b></b></div>
         <div class="week-snapshot-grid">
           <article class="week-snapshot-card" id="weekHubStat"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
-          <article class="week-snapshot-card" id="weekHubRotations"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
-          <article class="week-snapshot-card" id="weekHubLive"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
           <article class="week-snapshot-card" id="weekHubGames"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
           <article class="week-snapshot-card" id="weekHubMovement"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
           <article class="week-snapshot-card" id="weekHubAvailability"><div class="week-hub-loading week-hub-skeleton" role="status" aria-label="Loading dashboard"><span></span><span></span><span></span><span></span></div></article>
@@ -259,21 +256,6 @@
     snapshot(stat,{kicker:'STAT KITCHEN',title:'The latest numbers on the stove',copy:statCopy||'The Stat Kitchen is tracking the newest leaderboards, milestones and number-driven context from around the W.',meta:'LATEST SNAPSHOT',href:'/stat-kitchen.html',label:'Open Stat Kitchen',media:[{src:MEDIA.stats,alt:'Current WNBA standings snapshot',focus:'50% 38%',mobileFocus:'50% 38%',className:'dashboard-preview'}]});
   }
 
-  function latestRotation(payload={},keyName){return [...(payload[keyName]||[])].sort((a,b)=>String(b.week||'').localeCompare(String(a.week||'')))[0]||{};}
-  async function loadRotations(){
-    const host=document.getElementById('weekHubRotations');
-    try{
-      const data=await fetchJson('/rotation-history.json');
-      const sf=latestRotation(data,'startingFive'),bm=latestRotation(data,'benchMob');
-      const picks=Array.isArray(sf.picks)?sf.picks:[];
-      const names=picks.map(item=>item.name).filter(Boolean);
-      const week=sf.week||bm.week;
-      const rotationMedia=picks.slice(0,3).map(item=>({src:item.photo||'',alt:item.name||'Shak rotation selection',focus:'50% 20%',mobileFocus:'50% 16%',className:'player-headshot'})).filter(item=>item.src);
-      snapshot(host,{kicker:'SHAK’S MOCK ROTATIONS',title:names.length?`The five: ${names.slice(0,3).join(', ')}${names.length>3?' +2':''}`:'This week’s five is setting',copy:names.length?`Shak’s latest Starting Five is ${names.join(', ')}. The Bench Mob is refreshed on the same weekly board.`:'The newest Starting Five and Bench Mob are reconnecting.',meta:week?`WEEK OF ${fmtShortDate(week)}`:'THIS WEEK',href:'/starting-five.html',label:'See Starting Five',secondaryHref:'/bench-mob.html',secondaryLabel:'Bench Mob',media:rotationMedia});
-      return timeValue(week||data.updatedAt);
-    }catch{snapshotError(host,'SHAK’S MOCK ROTATIONS','This week’s rotation','/starting-five.html');return 0;}
-  }
-
   function standingsRows(stats={}){return Array.isArray(stats.standings)?stats.standings:(Array.isArray(stats?.standings?.overall)?stats.standings.overall:[]);}
   function gameTime(game={}){
     const raw=game.startTimeUtc||game.strTimestamp||game.timestamp||'';
@@ -292,6 +274,7 @@
   function homeName(game={}){return game.homeTeam||game.home?.name||'TBD';}
   function gameTitle(game={}){return `${awayName(game)} @ ${homeName(game)}`;}
   function gameMedia(game={}){
+    if(!game)return [];
     const away=awayName(game),home=homeName(game);
     return [
       {src:teamBadge(away),alt:`${away} official team logo`,focus:'50% 50%',className:'official-team-logo'},
@@ -301,7 +284,7 @@
 
   let liveTickerTimer=null;
   function setLiveTickerActive(active){
-    if(active&&!liveTickerTimer)liveTickerTimer=setInterval(()=>{if(!document.hidden)runModule('live',true);},30000);
+    if(active&&!liveTickerTimer)liveTickerTimer=setInterval(()=>{if(!document.hidden)runModule('games',true);},30000);
     if(!active&&liveTickerTimer){clearInterval(liveTickerTimer);liveTickerTimer=null;}
   }
   function gameIsLive(game={}){
@@ -321,40 +304,28 @@
     return {game,live:Boolean(playoffLive||live),playoff:Boolean(game&&(playoffGames.includes(game)||game.playoff))};
   }
 
-  async function loadLeagueData(){
-    const liveHost=document.getElementById('weekHubLive');
-    try{
-      const feed=await fetchJson('/api/live-games',{ttl:15000});
-      const {game,live}=selectGame(feed);setLiveTickerActive(live);
-      const score=game&&Number.isFinite(Number(game.awayScore))&&Number.isFinite(Number(game.homeScore))?`${awayName(game)} ${game.awayScore} · ${homeName(game)} ${game.homeScore}`:'';
-      const state=game?(game.status|| (game.completed?'Final':gameTime(game))):'';
-      snapshot(liveHost,{kicker:'WNBA GAME TICKER',title:game?gameTitle(game):'No game is live',copy:game?`${live?'Happening now':game.completed?'Latest final':'Next tip'} · ${state}${score?` · ${score}`:''}`:'The WNBA is between games. Open the game board for the season schedule and recent results.',meta:live?'LIVE NOW':game?.completed?'LATEST FINAL':'UP NEXT',href:'/games.html',label:'Open Game Board',media:game&&gameMedia(game).length?gameMedia(game):[{src:MEDIA.games,alt:'WNBA game board',focus:'50% 18%',mobileFocus:'50% 15%',fit:'contain',className:'player-headshot'}]});
-      return timeValue(feed.updatedAt);
-    }catch{
-      snapshotError(liveHost,'WNBA GAME TICKER','Current game board','/games.html');
-      return 0;
-    }
-  }
-
   async function loadGamesData(){
     const gamesHost=document.getElementById('weekHubGames');
     try{
-      const [feedResult,competitionResult]=await Promise.allSettled([
+      const [feedResult,competitionResult,teamsResult]=await Promise.allSettled([
         fetchJson('/api/live-games',{ttl:15000}),
-        fetchJson('/api/competition?season=2026',{ttl:300000})
+        fetchJson('/api/competition?season=2026',{ttl:300000}),
+        fetchJson('/api/teams?currentLogos=20260925',{ttl:300000})
       ]);
+      if(teamsResult.status==='fulfilled'){storeTeamBadges(teamsResult.value);hydrateHeaderBadges();}
       const feed=feedResult.status==='fulfilled'?feedResult.value:{};
       const competition=competitionResult.status==='fulfilled'?competitionResult.value:{};
       if(feedResult.status!=='fulfilled'&&competitionResult.status!=='fulfilled')throw new Error('Game data unavailable');
       const playoffGames=Array.isArray(competition.playoffs?.games)?competition.playoffs.games:[];
       const selection=selectGame(feed,playoffGames);
       const game=selection.game;
-      const score=game&&Number.isFinite(Number(game.awayScore))&&Number.isFinite(Number(game.homeScore))?`${awayName(game)} ${game.awayScore} · ${homeName(game)} ${game.homeScore}`:'';
+      setLiveTickerActive(selection.live);
+      const score=game&&(selection.live||game.completed)&&game.awayScore!=null&&game.homeScore!=null&&Number.isFinite(Number(game.awayScore))&&Number.isFinite(Number(game.homeScore))?`${awayName(game)} ${game.awayScore} · ${homeName(game)} ${game.homeScore}`:'';
       const state=game?(game.status|| (game.completed?'Final':gameTime(game))):'';
-      snapshot(gamesHost,{kicker:selection.playoff?'PLAYOFF GAMES':'GAMES',title:game?gameTitle(game):'No game is on deck',copy:game?`${selection.live?'Happening now':game.completed?'Latest final':selection.playoff?'Next playoff game':'Next on the schedule'} · ${state}${score?` · ${score}`:''}`:'The full game board keeps recent results, the postseason bracket and the next scheduled tip together.',meta:selection.live?'LIVE':selection.playoff?'PLAYOFFS':game?.completed?'LATEST FINAL':'UP NEXT',href:'/games.html',label:'Open Games',media:gameMedia(game).length?gameMedia(game):[{src:MEDIA.games,alt:'Official WNBA player media',focus:'50% 18%',mobileFocus:'50% 15%',fit:'contain',className:'player-headshot'}]});
+      snapshot(gamesHost,{kicker:selection.playoff?'PLAYOFF GAMES':'GAMES',title:game?gameTitle(game):'No game is on deck',copy:game?`${selection.live?'Happening now':game.completed?'Latest final':selection.playoff?'Next playoff game':'Next on the schedule'} · ${state}${score?` · ${score}`:''}`:'The full game board keeps recent results, the postseason bracket and the next scheduled tip together.',meta:selection.live?'LIVE':selection.playoff?'PLAYOFFS':game?.completed?'LATEST FINAL':'UP NEXT',href:'/games.html',label:'Open Games',media:gameMedia(game)});
       return Math.max(timeValue(feed.updatedAt),timeValue(competition.updatedAt));
     }catch{
-      snapshot(gamesHost,{kicker:'GAMES',title:'The game board is available',copy:'Open the full game page for results, playoff context and the next scheduled tip.',meta:'WNBA',href:'/games.html',label:'Open Games',media:[{src:MEDIA.games,alt:'Official WNBA player media',focus:'50% 18%',mobileFocus:'50% 15%',fit:'contain',className:'player-headshot'}]});
+      snapshot(gamesHost,{kicker:'GAMES',title:'The game board is available',copy:'Open the full game page for results, playoff context and the next scheduled tip.',meta:'WNBA',href:'/games.html',label:'Open Games',media:[]});
       return 0;
     }
   }
@@ -405,8 +376,6 @@
   const modules={
     editorial:{targets:['weekStories'],run:loadEditorial},
     kitchen:{targets:['weekHubStat'],run:loadStaticSnapshots},
-    rotations:{targets:['weekHubRotations'],run:loadRotations},
-    live:{targets:['weekHubLive'],run:loadLeagueData},
     games:{targets:['weekHubGames'],run:loadGamesData},
     playerWire:{targets:['weekHubMovement','weekHubAvailability'],run:loadPlayerWire}
   };
@@ -432,17 +401,16 @@
   window.addEventListener('wktw:data-updated',event=>{
     const path=String(event.detail?.url||'').split('?')[0];
     const affected=path.startsWith('/snack-shak-')?['editorial']:
-      path==='/rotation-history.json'?['rotations']:
       path==='/stat-kitchen.html'?['kitchen']:
-      path.startsWith('/api/live-games')?['live','games']:path.startsWith('/api/stats')?['live','games']:
-      path.startsWith('/api/competition')?['games']:
+      path.startsWith('/api/live-games')?['games']:path.startsWith('/api/stats')?['games']:
+      path.startsWith('/api/competition')||path.startsWith('/api/teams')?['games']:
       ['/api/player-movement','/api/availability','/api/players'].includes(path)?['playerWire']:[];
     affected.forEach(name=>{if(moduleState[name]?.started)runModule(name,true);});
   });
   function init(){
     if(!buildShell())return;
     wireTileNavigation();
-    runModule('live');
+    runModule('games');
     const targetMap=new Map();
     Object.entries(modules).forEach(([name,module])=>module.targets.forEach(id=>targetMap.set(id,name)));
     const startTarget=target=>{

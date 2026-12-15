@@ -179,7 +179,7 @@
       "seriesLabel": "SNACK SHAK BYTE · NEW YORK LIBERTY",
       "title": "Big Ellie Is Up for Two 2026 Mascot Awards",
       "published": "2026-12-13",
-      "updated": "2026-12-13",
+      "updated": "2026-12-14",
       "week": "NEW YORK LIBERTY · COURTSIDE CULTURE",
       "dek": "Ellie is a finalist for Major League Mascot of the Year and Best Dance Performance. The 2026 Golden Reggy vote is open through December 20.",
       "teams": [
@@ -248,7 +248,11 @@
           "label": "Vote in the 2026 Mascot Awards",
           "url": "https://mascothalloffame.com/news/2026-awards/"
         }
-      ]
+      ],
+      "votingLink": {
+        "label": "Vote for Ellie in the 2026 Mascot Awards",
+        "url": "https://mascothalloffame.com/news/2026-awards/"
+      }
     },
     {
       "slug": "james-wade-new-york-liberty-championship-stability",

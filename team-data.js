@@ -1,7 +1,7 @@
 const TEAM_DATA = [
   { slug:'atlanta-dream', name:'Atlanta Dream', city:'Atlanta', tag:'ATL', primary:'#C8102E', secondary:'#69B3E7', accent:'#FFFFFF', text:'#FFFFFF', skyline:'atlanta', poster:'/assets/images/17989.png' },
   { slug:'chicago-sky', name:'Chicago Sky', city:'Chicago', tag:'CHI', primary:'#F9E547', secondary:'#69B3E7', accent:'#111111', text:'#111111', skyline:'chicago', poster:'/assets/images/17990.png' },
-  { slug:'houston-comets', name:'Houston Comets', city:'Houston', tag:'HOU', primary:'#C8102E', secondary:'#0C2340', accent:'#A7A8AA', text:'#FFFFFF', skyline:'houston', poster:'/assets/images/houston-comets-2027.svg', logo:'https://cdn.wnba.com/sites/1611661316/2026/10/houCOMETS-primary-icon-full-color.png' },
+  { slug:'houston-comets', name:'Houston Comets', city:'Houston', tag:'HOU', primary:'#C8102E', secondary:'#0C2340', accent:'#A7A8AA', text:'#FFFFFF', skyline:'houston', poster:'/assets/images/houston-comets-2027.svg?v=2', logo:'https://cdn.wnba.com/sites/1611661316/2026/10/houCOMETS-primary-icon-full-color.png' },
   { slug:'dallas-wings', name:'Dallas Wings', city:'Dallas', tag:'DAL', primary:'#0C2340', secondary:'#C4D600', accent:'#69B3E7', text:'#FFFFFF', skyline:'dallas', poster:'/assets/images/17992.png' },
   { slug:'golden-state-valkyries', name:'Golden State Valkyries', city:'San Francisco Bay Area', tag:'GSV', primary:'#6D35A8', secondary:'#B79BE6', accent:'#000000', text:'#FFFFFF', skyline:'san-francisco', poster:'/assets/images/17993.png' },
   { slug:'indiana-fever', name:'Indiana Fever', city:'Indianapolis', tag:'IND', primary:'#002D62', secondary:'#E03A3E', accent:'#FDBB30', text:'#FFFFFF', skyline:'indianapolis', poster:'/assets/images/17994.png' },

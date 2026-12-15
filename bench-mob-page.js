@@ -102,29 +102,23 @@ async function loadBenchMob(){
     let rotations=Array.isArray(history.benchMob)?[...history.benchMob]:[];
     rotations.sort((a,b)=>String(b.week).localeCompare(String(a.week)));
     let current=rotations[0];
-    if(!current||!Array.isArray(current.picks)||!current.picks.length){
-      const boardRes=await fetch(`/api/bench-mob?season=2026&rev=${revision}`,{headers:{Accept:'application/json'}});
-      const board=await boardRes.json().catch(()=>({}));
-      if(!boardRes.ok||!Array.isArray(board.picks))throw new Error(board.error||'Bench Mob data unavailable');
-      current={week:new Date().toISOString().slice(0,10),picks:board.picks};
-      rotations=[current];
-    }
+    if(!current||!Array.isArray(current.picks)||!current.picks.length)throw new Error('The 2026 archive is temporarily unavailable');
     const edition=current.edition?` · ${current.edition}`:'';
     if(status)status.textContent=`Week of ${weekLabel(current.week)}${edition} · Six roles built for the job`;
     grid.innerHTML=bCurrentCards(current.picks,byName);
     if(methodology){
       methodology.textContent=current.edition==='ALL FIBA WORLD CUP'
-        ?'Special World Cup edition built from official FIBA tournament production, awards, defense, playmaking and role fit. Player imagery is official FIBA imagery. No AI images are used.'
-        :'A weekly snapshot of scoring, efficiency, defense, playmaking and role fit. Each edition remains unchanged until the next rotation.';
+        ?'Special World Cup edition built from official FIBA tournament production, awards, defense, playmaking and role fit. Player imagery is from FIBA.'
+        :'The 2026 editions reflect scoring, efficiency, defense, playmaking and role fit.';
     }
     if(archive){
       const past=rotations.slice(1);
-      archive.innerHTML=past.length?past.map(rotation=>bArchiveWeek(rotation,byName)).join(''):`<div class="rotation-empty"><strong>The archive starts here.</strong><p>This board will move into Past Bench Mobs after the next Monday rotation.</p></div>`;
+      archive.innerHTML=past.length?past.map(rotation=>bArchiveWeek(rotation,byName)).join(''):`<div class="rotation-empty"><strong>The archive starts here.</strong><p>Earlier editions will appear here when available.</p></div>`;
     }
   }catch(error){
-    grid.innerHTML=`<article class="portal-card"><span class="portal-label">BENCH MOB</span><strong>The rotation is warming up.</strong><p>${bSafe(error.message||'The weekly board is temporarily unavailable.')}</p></article>`;
-    if(status)status.textContent='The weekly rotation could not be loaded.';
-    if(methodology)methodology.textContent='The page will retry automatically the next time it loads.';
+    grid.innerHTML=`<article class="portal-card"><span class="portal-label">BENCH MOB</span><strong>The archive is unavailable.</strong><p>${bSafe(error.message||'The weekly board is temporarily unavailable.')}</p></article>`;
+    if(status)status.textContent='The 2026 archive could not be loaded.';
+    if(methodology)methodology.textContent='Please try again later.';
   }
 }
 

@@ -9,14 +9,15 @@
       "seriesLabel": "SNACK SHAK BYTE · COACHING CAROUSEL",
       "title": "Roneeka Hodges Withdraws From the Sparks’ Head Coaching Search",
       "published": "2026-12-15",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "author": "Shakeema Funchess",
       "week": "LOS ANGELES SPARKS · COACHING NEWS",
-      "dek": "The Houston Comets associate head coach has taken her name out of the Los Angeles search to explore other opportunities, USA TODAY Sports reports.",
+      "dek": "Roneeka Hodges has reportedly joined the Chicago Sky as associate head coach after withdrawing from the Los Angeles Sparks’ head coaching search.",
       "teams": [
         "Los Angeles Sparks",
         "Houston Comets",
-        "New York Liberty"
+        "New York Liberty",
+        "Chicago Sky"
       ],
       "players": [],
       "image": "https://pub-ad8cc693759b4b55a181a76af041efa0.r2.dev/staff/roneeka-hodges/images/headshot.jpg",
@@ -43,7 +44,7 @@
           "title": "What Los Angeles is still looking for",
           "paragraphs": [
             "The Sparks announced their split with Lynne Roberts on September 25 after a 16–28 season. USA TODAY Sports reported that the search has included candidates from the NBA, WNBA and women’s college basketball.",
-            "Hodges’ next move remains unannounced in the report. For Los Angeles, the search continues under general manager Ariana Andonian."
+            "At the time of the December 15 report, Hodges’ next move had not been identified. The Sparks’ search continues under general manager Ariana Andonian."
           ]
         }
       ],
@@ -51,6 +52,10 @@
         "Who should the Sparks prioritize as they continue their head coaching search?"
       ],
       "sources": [
+        {
+          "label": "The Athletic · Annie Costabile’s December 16 report",
+          "url": "https://sports.yahoo.com/wnba/articles/im-hearing-wnba-coaching-moves-111606711.html"
+        },
         {
           "label": "USA TODAY Sports · Mitchell Northam’s December 15 report",
           "url": "https://www.usatoday.com/story/sports/wnba/2026/12/15/la-sparks-coaching-search-roneeka-hodges-wnba-withdraw/93248874007/"
@@ -74,6 +79,15 @@
         {
           "label": "WNBA · Sun relocation approval",
           "url": "https://www.wnba.com/webview/news/wnba-nba-approve-connecticut-sun-sale"
+        }
+      ],
+      "topUpdates": [
+        {
+          "title": "Update · December 16, 2026: Hodges reportedly joins the Chicago Sky",
+          "paragraphs": [
+            "Roneeka Hodges has joined Tyler Marsh’s Chicago Sky staff as associate head coach, according to multiple sources cited by Annie Costabile of The Athletic on December 16. The Sky have not publicly confirmed the hire in the reporting reviewed.",
+            "The move follows Hodges’ December 15 withdrawal from the Los Angeles Sparks’ head coaching search, reported by USA TODAY Sports. Chicago gains a coach who helped the New York Liberty win the 2024 WNBA championship and earned 2026 Unrivaled Coach of the Year honors with Phantom BC."
+          ]
         }
       ]
     },

@@ -2,6 +2,106 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "stephanie-white-fired-fever-2026",
+      "type": "feature",
+      "priority": 1500,
+      "seriesLabel": "FOOD FOR THOUGHT · INDIANA FEVER",
+      "title": "A Record Season, a Short Playoff Run: Why Indiana Moved on From Stephanie White",
+      "published": "2026-12-14",
+      "week": "INDIANA FEVER · COACHING CHANGE",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/White_FPM7525.jpg",
+      "storyImage": "https://upload.wikimedia.org/wikipedia/commons/2/2d/White_FPM7525.jpg",
+      "imageAlt": "Stephanie White at Indiana Fever Media Day in 2013.",
+      "storyImageCaption": "Stephanie White at Indiana Fever Media Day, May 13, 2013. Photo by Frank P. McGrath Jr., courtesy of Indiana Pacers Sports & Entertainment, via Wikimedia Commons (CC BY-SA 4.0).",
+      "storyImageSourceUrl": "https://commons.wikimedia.org/wiki/File:White_FPM7525.jpg",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:White_FPM7525.jpg",
+      "teams": [
+        "Indiana Fever",
+        "Las Vegas Aces"
+      ],
+      "players": [
+        "Stephanie White",
+        "Caitlin Clark",
+        "Kelsey Mitchell",
+        "Aliyah Boston"
+      ],
+      "dek": "The Fever set a franchise record for wins in 2026, but the new front office chose a fresh coaching direction after two postseason exits.",
+      "storyLead": [
+        "On Dec. 14, Indiana announced Stephanie White will not return as head coach for 2027. All three of her assistants—Briann January, Karima Christmas-Kelly and Austin Kelly—will also leave. The team praised White’s contributions and said it would begin a coaching search, but did not provide a specific reason for the decision.",
+        "In two seasons, White led Indiana to a Commissioner’s Cup title, a semifinal trip and a franchise-record 28 wins. Yet the Fever fell in the first playoff round in 2026 after losing to the same opponent, Las Vegas, in the 2025 semifinals. That gap between regular-season progress and postseason advancement sits at the heart of the franchise’s reset."
+      ],
+      "sections": [
+        {
+          "title": "A record year was not the whole story",
+          "paragraphs": [
+            "Indiana finished the 2026 regular season 28–16, the best win total in franchise history. The Fever entered the playoffs as the sixth seed and pushed the third-seeded Aces to a deciding Game 3 after Caitlin Clark’s 27-point, 15-assist performance forced the series back to Las Vegas.",
+            "The season ended with a 94–83 loss. One year earlier, Indiana had reached the semifinals and lost to Las Vegas in Game 5. The Fever improved their regular-season record in 2026, but advanced less far in the playoffs. That contrast helps explain why a winning season did not settle the coaching question."
+          ]
+        },
+        {
+          "title": "A new front office made the call",
+          "paragraphs": [
+            "The coaching decision followed a larger leadership change. On Oct. 23, team president Kelly Krauskopf announced she would step down, and general manager Amber Cox departed. Indiana named Becky Bonner general manager on Dec. 8. Her stated responsibilities include roster construction, player personnel and coaching decisions.",
+            "Indiana had also given White permission to interview for the New York Liberty opening, and she had one year remaining on her Fever contract. The Liberty ultimately hired James Wade. Taken together, those events show that White’s future had been uncertain; they do not establish the franchise’s private reasoning for ending the relationship.",
+            "The Fever’s announcement thanked White and said the search for her successor would begin immediately. It did not identify the playoff result, the public criticism of the team, or any single issue as the cause."
+          ]
+        },
+        {
+          "title": "White’s Indiana legacy is bigger than this exit",
+          "paragraphs": [
+            "White is an Indiana native with a long history in the franchise. She played for the Fever, served as an assistant on the 2012 championship team and led Indiana to the 2015 WNBA Finals in her first head-coaching stint.",
+            "Her second stint ended with a 52–36 regular-season record. Across four seasons as Indiana’s head coach, she went 89–67. Before returning to the Fever, White won the 2023 WNBA Coach of the Year award with Connecticut.",
+            "At her October exit interview, White said she hoped to continue coaching Indiana. That makes the change especially striking: she had publicly expressed interest in returning, while the decision rested with the organization."
+          ]
+        },
+        {
+          "title": "The next coach inherits the same expectations",
+          "paragraphs": [
+            "White’s 2026 season unfolded under intense attention, including scrutiny of sideline exchanges with Clark and wider controversies around the team. Those moments became part of the season’s public conversation, but the Fever have not said they drove the coaching change.",
+            "The new coach will inherit a talented roster, high expectations and a staff reset. Bonner’s first coaching hire will help define how Indiana plans to turn regular-season strength into a deeper postseason run. The franchise has made its change; the next season will show whether the change addressed the gap it wants to close."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Indiana Fever: White will not return as head coach",
+          "url": "https://fever.wnba.com/news/indiana-fever-announce-stephanie-white-will-not-return-as-head-coach"
+        },
+        {
+          "label": "AP via ABC News: Fever fire Stephanie White",
+          "url": "https://abcnews.com/amp/Sports/wireStory/fever-start-clean-slate-after-announcing-firing-coach-138916922"
+        },
+        {
+          "label": "WNBA/AP: Fever–Aces 2026 Game 3 recap",
+          "url": "https://www.wnba.com/webview/news/2026-playoffs-fever-aces-game-3-recap"
+        },
+        {
+          "label": "Indiana Fever: Becky Bonner named general manager",
+          "url": "https://fever.wnba.com/news/pacers-sports-entertainment-names-becky-bonner-general-manager-of-indiana-fever"
+        },
+        {
+          "label": "Indiana Fever: Kelly Krauskopf to step down",
+          "url": "https://fever.wnba.com/news/kelly-krauskopf-to-step-down-as-indiana-fever-team-president"
+        },
+        {
+          "label": "Indiana Fever: Amber Cox departs",
+          "url": "https://fever.wnba.com/news/pacers-sports-entertainment-announces-departure-of-amber-cox-indiana-fever-coo-and-gm"
+        },
+        {
+          "label": "Reuters: White’s departure and Liberty interview",
+          "url": "https://www.reuters.com/sports/fever-part-ways-with-coach-stephanie-white-overhaul-continues--flm-2026-12-14/"
+        },
+        {
+          "label": "Stephanie White’s 2026 exit interview",
+          "url": "https://fever.wnba.com/watch/video/stephanie-white-2026-exit-interview-indiana-fever"
+        },
+        {
+          "label": "Photo and CC BY-SA 4.0 license details",
+          "url": "https://commons.wikimedia.org/wiki/File:White_FPM7525.jpg"
+        }
+      ]
+    },
+    {
       "slug": "wnba-championship-rings",
       "type": "feature",
       "priority": 100,

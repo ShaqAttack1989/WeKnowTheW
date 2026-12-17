@@ -2,6 +2,85 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "houston-comets-austin-kelly-karima-christmas-kelly-coaching-staff-2026",
+      "type": "feature",
+      "priority": 106000,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · COACHING",
+      "title": "Houston’s Coaching Additions: Austin Kelly and Karima Christmas-Kelly Reportedly Heading to the Comets",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "author": "Shakeema Funchess",
+      "week": "HOUSTON COMETS · WNBA OFFSEASON",
+      "dek": "Austin Kelly and Karima Christmas-Kelly are reportedly joining Rachid Meziane’s staff as Houston prepares for its 2027 return.",
+      "teams": [
+        "Houston Comets",
+        "Indiana Fever",
+        "Connecticut Sun"
+      ],
+      "players": [],
+      "image": "https://cdn.wnba.com/sites/1611661325/2024/11/austinkelly-karimachristmaskelly.png",
+      "storyImage": "https://cdn.wnba.com/sites/1611661325/2024/11/austinkelly-karimachristmaskelly.png",
+      "imageAlt": "Austin Kelly and Karima Christmas-Kelly in Indiana Fever coaching portraits",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://fever.wnba.com/news/indiana-fever-adds-austin-kelly-to-coaching-staff-karima-christmas-kelly-returns-as-assistant-coach",
+      "storyImageSourceUrl": "https://fever.wnba.com/news/indiana-fever-adds-austin-kelly-to-coaching-staff-karima-christmas-kelly-returns-as-assistant-coach",
+      "storyImageCaption": "Austin Kelly and Karima Christmas-Kelly. Photo: Indiana Fever / WNBA.",
+      "storyLead": [
+        "The Houston Comets are reportedly adding two familiar faces to Rachid Meziane’s coaching staff ahead of their 2027 return. A report attributed to ESPN indicates that Austin Kelly and Karima Christmas-Kelly will join the organization after spending the past two seasons on Stephanie White’s Indiana Fever staff.",
+        "The reported move comes days after Indiana announced that White and assistants Kelly, Christmas-Kelly and Briann January would not return for 2027."
+      ],
+      "sections": [
+        {
+          "title": "A championship connection to Houston",
+          "paragraphs": [
+            "For Christmas-Kelly, Houston offers a connection to her hometown. She also brings considerable WNBA experience, having played from 2011 through 2020 and helped Indiana win its 2012 championship.",
+            "She joined the Fever’s coaching staff in 2023 and returned under White in 2025. Her experience as a former player gives Houston another perspective on player development and the demands of a long professional season."
+          ]
+        },
+        {
+          "title": "Austin Kelly’s coaching résumé",
+          "paragraphs": [
+            "Kelly’s relationship with White predates their time together in Indiana. He worked under her at Vanderbilt and later served as an assistant with the Connecticut Sun in 2023 and 2024, when the team reached the WNBA semifinals in both seasons.",
+            "His background also includes recruiting and coaching at UT Arlington and scouting experience at Georgia Tech. Kelly and Christmas-Kelly are married and first met while attending Duke University."
+          ]
+        },
+        {
+          "title": "What this could mean for the Comets",
+          "paragraphs": [
+            "Houston opens its 2027 season against the New York Liberty on May 7 at Toyota Center. The franchise’s return creates an opportunity to build a staff with experience across multiple WNBA organizations.",
+            "If the reported additions are finalized, Meziane would gain two coaches familiar with postseason preparation, player development and the challenges of building around elite young talent.",
+            "The Fever’s coaching overhaul is sending experienced personnel across the league. Houston could benefit from that turnover as it prepares for its first season back."
+          ]
+        },
+        {
+          "title": "We Know the W takeaway",
+          "paragraphs": [
+            "Christmas-Kelly’s championship playing background and Kelly’s experience on White’s coaching staffs could make them valuable additions. Their specific Houston responsibilities and an official team announcement remain unverified."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Indiana Fever · Coaching announcement and official portraits",
+          "url": "https://fever.wnba.com/news/indiana-fever-adds-austin-kelly-to-coaching-staff-karima-christmas-kelly-returns-as-assistant-coach"
+        },
+        {
+          "label": "Indiana Fever · December 14 coaching announcement",
+          "url": "https://fever.wnba.com/news/indiana-fever-announce-stephanie-white-will-not-return-as-head-coach"
+        },
+        {
+          "label": "Houston Comets · 2027 schedule",
+          "url": "https://comets.wnba.com/news/houston-comets-announce-2027-regular-season-schedule"
+        },
+        {
+          "label": "IndyStar · Coaching backgrounds",
+          "url": "https://sports.yahoo.com/she-played-fever-practice-player-083029793.html"
+        }
+      ]
+    },
+    {
       "slug": "roneeka-hodges-withdraws-sparks-coaching-search-2026",
       "type": "byte",
       "priority": 102002,

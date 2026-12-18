@@ -2,6 +2,83 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "aja-wilson-juju-watkins-legacy-house-28",
+      "type": "byte",
+      "priority": 102003,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · OLYMPIC CULTURE",
+      "title": "A’ja Wilson and JuJu Watkins Join Legacy House ’28 Host Committee",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "author": "Shakeema Funchess",
+      "week": "LOS ANGELES · 2028 OLYMPICS",
+      "dek": "The WNBA star and USC guard are joining a private host committee focused on lasting community investment around the 2028 Los Angeles Games.",
+      "teams": [
+        "Las Vegas Aces",
+        "USC Trojans"
+      ],
+      "players": [
+        "A'ja Wilson",
+        "JuJu Watkins"
+      ],
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
+      "storyImage": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
+      "imageAlt": "A’ja Wilson, Las Vegas Aces forward",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
+      "storyImageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
+      "imageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
+      "storyImageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
+      "storyLead": [
+        "A’ja Wilson and JuJu Watkins are joining the host committee of Legacy House ’28, The Hollywood Reporter reported on December 17. The two basketball stars join Venus Williams and a wider group of leaders from sports, entertainment, business and philanthropy."
+      ],
+      "sections": [
+        {
+          "title": "Two generations of basketball influence",
+          "photos": [
+            {
+              "name": "JuJu Watkins",
+              "player": "JuJu Watkins",
+              "role": "USC guard",
+              "image": "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fusctrojans.com%2Fimages%2F2025%2F9%2F30%2FWatkins__JuJu.jpg",
+              "alt": "JuJu Watkins in her USC basketball uniform",
+              "credit": "USC Athletics",
+              "sourceUrl": "https://usctrojans.com/sports/womens-basketball/roster/juju-watkins/17643"
+            }
+          ],
+          "paragraphs": [
+            "Wilson, a Las Vegas Aces forward and Olympic gold medalist, joins USC guard Watkins, a Los Angeles basketball standout. Their committee membership places professional and college women’s basketball voices in the same cross-industry conversation."
+          ]
+        },
+        {
+          "title": "What Legacy House ’28 is doing",
+          "paragraphs": [
+            "Legacy House describes an invitation-only gathering space around the Los Angeles Games. Its partnership with the California Community Foundation will establish a Legacy Fund to pool charitable contributions and support nonprofits across Los Angeles County.",
+            "The initiative is fiscally sponsored by Social Impact Fund and is independent of LA28. Committee membership does not establish a place on an Olympic basketball roster. Specific responsibilities for Wilson and Watkins were not announced in the reporting reviewed."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "The Hollywood Reporter · December 17 report (syndicated)",
+          "url": "https://kiosknews.app/article/15c40a3e0875d974"
+        },
+        {
+          "label": "We Are Los Angeles · Legacy House and fund details",
+          "url": "https://welosangeles.org/news/2026/12/17/legacy-house-28-host-committee-legacy-fund"
+        },
+        {
+          "label": "WNBA · A’ja Wilson profile and photo",
+          "url": "https://www.wnba.com/player/1628932/aja-wilson"
+        },
+        {
+          "label": "USC Athletics · JuJu Watkins profile and photo",
+          "url": "https://usctrojans.com/sports/womens-basketball/roster/juju-watkins/17643"
+        }
+      ]
+    },
+    {
       "slug": "houston-comets-austin-kelly-karima-christmas-kelly-coaching-staff-2026",
       "type": "feature",
       "priority": 106000,

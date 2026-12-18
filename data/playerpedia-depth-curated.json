@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-18",
   "rules": {
     "pronunciation": "Only use a written pronunciation when a team, league or other reliable media guide explicitly provides it. When a player-recorded audio pronunciation is available, link to that instead of inventing phonetics.",
     "offCourt": "Only include a personal, family, education, advocacy, business, media, music or nickname connection when it is documented in the Playerpedia bio tracker or a cited public source.",
@@ -48,7 +48,7 @@
           }
         ]
       },
-      "offCourt": "Her South Carolina legacy and business/brand work are connected to Herstory and the site's A'ja Wilson feature.",
+      "offCourt": "Her South Carolina legacy and business/brand work are connected to Herstory and the site's A'ja Wilson feature. On Dec. 17, 2026, The Hollywood Reporter named Wilson to the Legacy House ’28 host committee, an independent initiative supporting community investment around the Los Angeles Games.",
       "offCourtLink": "/aja-wilson-south-carolina-nike-deal.html",
       "achievements": [
         "Named the 2027 Beloved Community Youth Influencer Award recipient by The King Center; presentation scheduled for Jan. 16, 2027.",
@@ -81,7 +81,8 @@
       "memorableSource": "https://www.wnba.com/news/wilson-named-2026-most-valuable-player",
       "amazingFact": "Wilson's 26.2 points per game in 2026 rank second in WNBA history, behind only her own 26.9 in 2024.",
       "amazingFactSource": "https://www.wnba.com/news/wilson-named-2026-most-valuable-player",
-      "amazingFactSourceLabel": "Official WNBA season records"
+      "amazingFactSourceLabel": "Official WNBA season records",
+      "offCourtSource": "https://kiosknews.app/article/15c40a3e0875d974"
     },
     "alyssathomas": {
       "latestMilestone": {

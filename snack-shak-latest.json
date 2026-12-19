@@ -2,6 +2,103 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "aja-wilson-bam-adebayo-engagement-pregnancy-2026",
+      "type": "feature",
+      "priority": 106002,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · OFF THE COURT",
+      "title": "A’ja Wilson and Bam Adebayo Are Expecting Their First Child",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "author": "Shakeema Funchess",
+      "week": "LAS VEGAS ACES · OFF THE COURT",
+      "dek": "The basketball stars announced their engagement and first pregnancy in Vogue. Wilson’s reflections on motherhood also open a conversation about support for WNBA parents.",
+      "teams": [
+        "Las Vegas Aces"
+      ],
+      "players": [
+        "A'ja Wilson"
+      ],
+      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
+      "storyImage": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
+      "imageAlt": "A’ja Wilson, Las Vegas Aces center",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
+      "storyImageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
+      "imageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
+      "storyImageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
+      "storyLead": [
+        "A’ja Wilson has spent her career making history. Now the five-time WNBA MVP is preparing for another milestone. Wilson and Miami Heat star Bam Adebayo announced their engagement and that they are expecting their first child together in an exclusive interview with Vogue.",
+        "Their story began at the Tokyo Olympics in 2021, where a competitive game of Uno helped spark a friendship that eventually became a relationship. Adebayo proposed earlier this year, with help from Wilson’s closest friends in designing her engagement ring."
+      ],
+      "sections": [
+        {
+          "title": "Motherhood and the freedom to remain yourself",
+          "paragraphs": [
+            "What makes Wilson’s announcement especially meaningful is how she describes the intersection of motherhood and athletic ambition.",
+            "“I can still be me. I can still dominate in my field,” Wilson told Vogue.",
+            "That statement deserves attention. Women athletes often face questions about whether motherhood will change their priorities, availability or competitive edge. Wilson’s perspective offers a reminder that becoming a parent can expand a person’s identity while leaving her ambitions intact.",
+            "She also spoke about learning to give herself grace when the demands of pregnancy leave her exhausted. Adebayo described the excitement and nerves of preparing for fatherhood. Their openness offers a glimpse into the work of building a family while navigating two demanding professional careers."
+          ]
+        },
+        {
+          "title": "What the WNBA’s new labor agreement means for mothers",
+          "paragraphs": [
+            "Wilson’s news arrives during an important period for the WNBA’s labor history. The league and the Women’s National Basketball Players Association signed their new long-form collective bargaining agreement in May 2026.",
+            "The agreement includes enhanced benefits for players with children or those planning families, alongside salary-cap exceptions for pregnant or injured players. The seven-year agreement begins with the 2026 season.",
+            "These provisions matter because family planning affects a player’s professional security. The broader question is whether every player, including those without a superstar’s financial resources, can access meaningful support."
+          ]
+        },
+        {
+          "title": "Two basketball stars, one growing family",
+          "photos": [
+            {
+              "name": "Bam Adebayo",
+              "role": "Miami Heat center",
+              "image": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628389.png",
+              "alt": "Bam Adebayo NBA portrait",
+              "credit": "NBA / Miami Heat",
+              "sourceUrl": "https://www.nba.com/player/1628389/bam-adebayo"
+            }
+          ],
+          "paragraphs": [
+            "Despite the playful predictions about their child’s future basketball abilities, Wilson and Adebayo have emphasized that their child will have the freedom to choose their own path.",
+            "Their child will have two accomplished parents who understand competition, discipline and the pressures of public expectations. Giving their child room to become who they want to be is a meaningful goal of its own."
+          ]
+        },
+        {
+          "title": "We Know the W takeaway",
+          "paragraphs": [
+            "Congratulations to A’ja and Bam. Their announcement is a moment of joy, and Wilson’s words also invite a larger conversation about how professional sports support women throughout their careers.",
+            "Food for Thought: What would it look like for every WNBA player to have the resources, flexibility and respect to pursue motherhood and an ambitious basketball career on her own terms?"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vogue · Exclusive interview and photo essay by Anna Grace Lee, photography by Gesi Schilling",
+          "url": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive"
+        },
+        {
+          "label": "Associated Press · Announcement coverage",
+          "url": "https://apnews.com/article/8ff4a859c8a9429558b8dd3fb04d166a"
+        },
+        {
+          "label": "WNBA and WNBPA · Signed long-form collective bargaining agreement",
+          "url": "https://www.wnba.com/news/wnba-and-wnbpa-execute-long-form-collective-bargaining-agreement"
+        },
+        {
+          "label": "WNBA and WNBPA · Benefits and salary-cap provisions",
+          "url": "https://www.wnba.com/news/wnba-wnbpa-tentative-cba-deal-2026"
+        },
+        {
+          "label": "Vogue · Original photography by Gesi Schilling",
+          "url": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive"
+        }
+      ]
+    },
+    {
       "slug": "chiney-ogwumike-bal4her-owerri-courts-2026",
       "type": "feature",
       "priority": 106001,

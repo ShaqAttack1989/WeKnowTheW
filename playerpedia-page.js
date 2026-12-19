@@ -74,14 +74,14 @@ function playerStoryCardMarkup(post={}){
   const href=playerStoryHref(post),image=playerStorySafeUrl(post.image),photoUrl=playerStorySafeUrl(post.imageSourceUrl);
   const people=(Array.isArray(post.players)?post.players:[]).map(pSafe).join(' · ');
   const teams=(Array.isArray(post.teams)?post.teams:[]).map(pSafe).join(' · ');
-  const label='SNACK SHAK BYTE · '+playerStoryDate(post.published||post.updated);
+  const label=(post.type==='feature'?'FOOD FOR THOUGHT':'SNACK SHAK BYTE')+' · '+playerStoryDate(post.published||post.updated);
   return '<article class="player-story-card">'+
     (image?'<div class="player-story-card-media"><img src="'+pSafe(image)+'" alt="'+pSafe(post.imageAlt||post.title||'Player story')+'" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>':'')+
     '<a class="player-story-card-main" href="'+pSafe(href)+'"><div class="player-story-card-body">'+
     '<span class="player-story-label">'+pSafe(label)+'</span><strong>'+pSafe(post.title||'Player story')+'</strong>'+
     '<p>'+pSafe(post.dek||'Open the Snack Shak Byte for the full update.')+'</p>'+
     (people||teams?'<small>'+[people,teams].filter(Boolean).join(' · ')+'</small>':'')+
-    '<b>Read the Byte →</b></div></a>'+
+    '<b>Read the story →</b></div></a>'+
     (photoUrl?'<div class="player-story-photo-credit">'+pSafe(post.imageCaption||'Player photo')+' · <a href="'+pSafe(photoUrl)+'" target="_blank" rel="noopener noreferrer">Photo source ↗</a></div>':'')+
     '</article>';
 }
@@ -92,10 +92,10 @@ function playerCoverageMarkup(playerName=''){
   const cards=matches.map(post=>{
     const photos=(Array.isArray(post.sections)?post.sections:[]).reduce((all,section)=>all.concat(Array.isArray(section.photos)?section.photos:[]),[]);
     const portrait=photos.find(item=>playerKey(item.player||item.name)===key);
-    const image=playerStorySafeUrl(portrait&&portrait.image||post.image);
+    const image=playerStorySafeUrl(post.playerImages?.[key]||portrait&&portrait.image||post.image);
     return '<a class="player-story-coverage-card" href="'+pSafe(playerStoryHref(post))+'">'+
       (image?'<span class="player-story-profile-photo"><img src="'+pSafe(image)+'" alt="" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></span>':'')+
-      '<span class="player-story-profile-copy"><strong>'+pSafe(post.title||'Read story')+'</strong><span>Read the Byte →</span></span>'+
+      '<span class="player-story-profile-copy"><strong>'+pSafe(post.title||'Read story')+'</strong><span>Read the story →</span></span>'+
     '</a>';
   }).join('');
   return '<section class="profile-subsection player-story-profile"><h4>Snack Shak coverage</h4><div class="player-story-profile-links">'+cards+'</div></section>';
@@ -106,9 +106,9 @@ async function loadPlayerStoryCoverage(){
     const response=await fetch('/snack-shak-latest.json?cb='+Date.now(),{headers:{Accept:'application/json'},cache:'no-store'});
     if(!response.ok)throw new Error('Player coverage unavailable');
     const payload=await response.json();
-    const posts=(Array.isArray(payload.posts)?payload.posts:[]).filter(post=>post&&post.type==='byte'&&post.slug&&Array.isArray(post.players)&&post.players.length);
-    playerStoryPosts=posts.sort((a,b)=>String(b.published||'').localeCompare(String(a.published||''))||Number(b.priority||0)-Number(a.priority||0)).slice(0,4);
-    if(host&&playerStoryPosts.length)host.innerHTML=playerStoryPosts.map(playerStoryCardMarkup).join('');
+    const posts=(Array.isArray(payload.posts)?payload.posts:[]).filter(post=>post&&['byte','feature'].includes(post.type)&&post.slug&&Array.isArray(post.players)&&post.players.length);
+    playerStoryPosts=posts.sort((a,b)=>String(b.published||'').localeCompare(String(a.published||''))||Number(b.priority||0)-Number(a.priority||0));
+    if(host&&playerStoryPosts.length)host.innerHTML=playerStoryPosts.slice(0,4).map(playerStoryCardMarkup).join('');
   }catch(error){
     if(host&&host.children.length===0)host.innerHTML='<p class="player-story-empty">Player stories are temporarily unavailable.</p>';
   }

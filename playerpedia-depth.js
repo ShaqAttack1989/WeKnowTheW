@@ -278,7 +278,10 @@
   }
 
   function offCourtCard(curated={},detail={}){
-    if(curated.offCourt)return sectionCard('BEYOND THE LINES','Off-court connections',`<p>${safe(curated.offCourt)}</p>`,`${sourceLink(curated.offCourtSource,'Off-court source')}${curated.offCourtLink?` <a href="${safe(curated.offCourtLink)}">Follow the connection →</a>`:''}`,'offcourt');
+    if(curated.offCourt){
+      const projects=(Array.isArray(curated.communityProjects)?curated.communityProjects:[]).filter(p=>typeof p.url==='string'&&p.url.startsWith('/food-for-thought.html')).map(p=>`<p><strong>${safe(p.title)}</strong><br>${safe(p.text)} <a href="${safe(p.url)}">Read the feature →</a></p>`).join('');
+      return sectionCard('BEYOND THE LINES','Off-court connections',`<p>${safe(curated.offCourt)}</p>`+projects,`${sourceLink(curated.offCourtSource,'Off-court source')}${curated.offCourtLink?` <a href="${safe(curated.offCourtLink)}">Follow the connection →</a>`:''}`,'offcourt');
+    }
     const personal=personalSentences(detail?.player?.description||'');
     if(personal.length)return sectionCard('BEYOND THE LINES','Off-court connections',personal.map(sentence=>`<p>${safe(sentence)}</p>`).join(''));
     const roots=[];

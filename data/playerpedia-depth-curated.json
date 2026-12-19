@@ -314,7 +314,14 @@
         "https://sparks.wnba.com/news/nneka-ogwumike-announces-retirement-from-the-wnba-following-the-2026-season"
       ],
       "memorable": "Ogwumike's final WNBA night became a full-circle Los Angeles legacy moment: 17 points, 15 rebounds, a Sparks single-season double-double record, a postgame retirement ceremony, and the announcement that the franchise's new practice facility will carry her name.",
-      "memorableSource": "https://www.latimes.com/sports/sparks/story/2026-09-24/los-angeles-sparks-golden-state-valkyries-wnba-game-recap"
+      "memorableSource": "https://www.latimes.com/sports/sparks/story/2026-09-24/los-angeles-sparks-golden-state-valkyries-wnba-game-recap",
+      "communityProjects": [
+        {
+          "title": "Ogwumike sisters · Nigeria and youth advocacy",
+          "text": "Nneka and Chiney previously partnered with the U.S. Fund for UNICEF on support for children in Nigeria. The Owerri BAL4HER project is credited to Chiney’s foundation and its partners.",
+          "url": "/food-for-thought.html?post=chiney-ogwumike-bal4her-owerri-courts-2026#story"
+        }
+      ]
     },
     "oliviamiles": {
       "latestAward": {
@@ -961,6 +968,38 @@
       "offCourt": "Elected WNBPA secretary in November 2026, succeeding Elizabeth Williams. This leadership role is part of the WNBPA executive committee.",
       "offCourtSource": "https://www.washingtonpost.com/sports/wnba/2026/11/24/elizabeth-williams-wnba-wnbapa/68e60f06-e84c-11f1-8db0-6f1e3c389e7c_story.html",
       "offCourtLink": "/snack-shak-bytes.html?post=wnbpa-elects-elizabeth-williams-president-2026#story"
+    },
+    "chineyogwumike": {
+      "pronunciation": "chin-NAY oh-gwoo-MIH-kay",
+      "pronunciationSource": "https://www.basketball-reference.com/wnba/players/o/ogwumch01w.html",
+      "offCourt": "ESPN basketball analyst and host, former WNBPA vice president, and founder of Queens of the Continent, launched in 2024 to support young women through sport and leadership.",
+      "offCourtSource": "https://www.queensofthecontinent.org/",
+      "collegeInternational": {
+        "college": "Stanford University",
+        "source": "https://espnpressroom.com/bio/chiney-ogwumike/"
+      },
+      "achievements": [
+        "2014 WNBA No. 1 draft pick and Rookie of the Year.",
+        "WNBA All-Star in 2014 and 2018.",
+        "Former WNBPA vice president and ESPN commentator."
+      ],
+      "achievementsSources": [
+        {
+          "url": "https://www.wnba.com/player/203823/chiney-ogwumike/profile",
+          "label": "WNBA career honors"
+        },
+        {
+          "url": "https://espnpressroom.com/bio/chiney-ogwumike/",
+          "label": "ESPN biography"
+        }
+      ],
+      "communityProjects": [
+        {
+          "title": "BAL4HER · Owerri, Nigeria",
+          "text": "Founder of Queens of the Continent, the implementing partner for the refurbished community courts at Dan Anyiam Stadium.",
+          "url": "/food-for-thought.html?post=chiney-ogwumike-bal4her-owerri-courts-2026#story"
+        }
+      ]
     }
   }
 }

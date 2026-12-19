@@ -6,6 +6,39 @@
 })(typeof window==='undefined'?null:window,function(){
   'use strict';
   const players=[
+{
+  "name": "Chiney Ogwumike",
+  "retired": "2024",
+  "fact": "The 2014 No. 1 pick and Rookie of the Year founded Queens of the Continent in 2024. She and older sister Nneka were both drafted first overall out of Stanford.",
+  "teams": [
+    [
+      "Connecticut Sun",
+      "2014, 2016, 2018"
+    ],
+    [
+      "Los Angeles Sparks",
+      "2019, 2021–2023"
+    ]
+  ],
+  "source": "https://www.wnba.com/player/203823/chiney-ogwumike/profile",
+  "sourceLabel": "WNBA · official player profile",
+  "mediaId": "203823",
+  "years": "2014–2023",
+  "careerState": "retired",
+  "photo": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/203823.png",
+  "photoSource": "https://www.wnba.com/player/203823/chiney-ogwumike/profile",
+  "photoCredit": "WNBA",
+  "lastWnbaSeason": 2023,
+  "position": "Forward-Center",
+  "college": "Stanford",
+  "careerStats": {
+    "ppg": 11.6,
+    "rpg": 6.5,
+    "apg": 0.9
+  },
+  "statsSource": "https://www.wnba.com/player/203823/chiney-ogwumike/profile",
+  "statsSourceLabel": "WNBA career averages"
+},
   {
     "name": "DeWanna Bonner",
     "retired": "2026",

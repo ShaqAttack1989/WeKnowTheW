@@ -2,6 +2,106 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "chiney-ogwumike-bal4her-owerri-courts-2026",
+      "type": "feature",
+      "priority": 106001,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · OFF THE COURT",
+      "title": "Chiney Ogwumike’s Owerri Courts Put Girls’ Basketball at the Center of a Nigerian Homecoming",
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "author": "Shakeema Funchess",
+      "week": "NIGERIA · BAL4HER · COMMUNITY",
+      "dek": "Chiney Ogwumike’s Queens of the Continent partnered with the Basketball Africa League and Qatar Foundation to refurbish courts in her father’s home state.",
+      "teams": [
+        "Los Angeles Sparks",
+        "Connecticut Sun"
+      ],
+      "players": [
+        "Chiney Ogwumike",
+        "Nneka Ogwumike"
+      ],
+      "playerImages": {
+        "chineyogwumike": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/203823.png",
+        "nnekaogwumike": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/203014.png"
+      },
+      "image": "/assets/editorial/owerri-bal4her-courts.jpg",
+      "storyImage": "/assets/editorial/owerri-bal4her-courts.jpg",
+      "imageAlt": "Aerial view of the refurbished BAL4HER courts at Dan Anyiam Stadium in Owerri, Nigeria",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://africa.com/apo/basketball-africa-league-qatar-foundation-and-queens-of-the-continent-unveil-bal4her-community-court-in-nigeria",
+      "storyImageSourceUrl": "https://africa.com/apo/basketball-africa-league-qatar-foundation-and-queens-of-the-continent-unveil-bal4her-community-court-in-nigeria",
+      "imageCaption": "BAL4HER courts in Owerri. Photo via Basketball Africa League / APO Group.",
+      "storyImageCaption": "The refurbished BAL4HER courts at Dan Anyiam Stadium, Owerri. Photo via Basketball Africa League / APO Group.",
+      "storyLead": [
+        "Chiney Ogwumike’s latest basketball investment brings the game back to her family’s roots. The Basketball Africa League, Qatar Foundation and Queens of the Continent unveiled a refurbished BAL4HER community basketball facility at Dan Anyiam Stadium in Owerri, Imo State, Nigeria.",
+        "For the former WNBA All-Star and ESPN analyst, the location carries a personal meaning. Imo State is her father’s home. Through the foundation she launched in 2024, Ogwumike is helping create a place where girls can play, learn and see a future in sports."
+      ],
+      "sections": [
+        {
+          "title": "What changed in Owerri",
+          "image": "/assets/editorial/owerri-bal4her-unveiling.jpg",
+          "imageAlt": "Chiney Ogwumike and event representatives on the refurbished court in Owerri",
+          "imageCaption": "Representatives and guests at the Owerri unveiling. Photo via The Peninsula Qatar.",
+          "paragraphs": [
+            "The partners report that the facility serves more than 300 participants across Imo State, including members of the Imo Heartlanders and O’Town Ballers communities. Renovations include changing rooms, bathrooms and improved lighting. Coverage of the project also describes a regulation-size court and a college-size court.",
+            "The Owerri location is Nigeria’s first BAL4HER community site and the second in the initiative after Guédiawaye, Senegal. Qatar Foundation has committed to building or renovating six community courts across Africa by 2028."
+          ]
+        },
+        {
+          "title": "More than a new floor",
+          "paragraphs": [
+            "Plans include development sessions for local coaches and a basketball clinic for girls in Owerri. Queens of the Continent will support ongoing community engagement and management of the space, according to the BAL’s release.",
+            "That follow-through matters. A court can welcome a crowd on opening day. Regular access, trained coaches, working lights and private changing spaces determine whether young players can keep coming back. The project’s long-term value will depend on how those commitments are maintained."
+          ]
+        },
+        {
+          "title": "The Ogwumike family’s broader legacy",
+          "paragraphs": [
+            "Chiney and her older sister Nneka both played at Stanford, went first overall in the WNBA Draft and won Rookie of the Year. They also partnered with the U.S. Fund for UNICEF on efforts supporting children in Nigeria, including girls’ education and empowerment, according to Nneka’s WNBA biography.",
+            "The Owerri project is credited to Chiney’s Queens of the Continent, the BAL and Qatar Foundation. The announcement does not identify Nneka as a project organizer. Her earlier work with Chiney provides context for the family’s connection to Nigeria and youth advocacy."
+          ]
+        },
+        {
+          "title": "What to watch next",
+          "paragraphs": [
+            "The next test is whether the courts become a dependable resource for local girls and coaches. Tracking participation, clinic access and maintenance will tell us more about the investment’s impact than an opening ceremony alone.",
+            "For women’s basketball, the story is also about who gets to lead. Ogwumike’s work connects playing experience, media visibility and community partnerships with opportunities for the next generation."
+          ]
+        }
+      ],
+      "debates": [
+        "What would you track to measure whether the Owerri courts are expanding lasting access for girls?"
+      ],
+      "sources": [
+        {
+          "label": "Basketball Africa League · press release via APO Group",
+          "url": "https://africa.com/apo/basketball-africa-league-qatar-foundation-and-queens-of-the-continent-unveil-bal4her-community-court-in-nigeria"
+        },
+        {
+          "label": "The Peninsula Qatar · unveiling coverage and event photo",
+          "url": "https://thepeninsulaqatar.com/article/17/12/2026/qatar-foundation-backs-new-womens-basketball-court-in-nigeria"
+        },
+        {
+          "label": "Queens of the Continent · mission and founder",
+          "url": "https://www.queensofthecontinent.org/"
+        },
+        {
+          "label": "Qatar Foundation · first BAL4HER court in Senegal",
+          "url": "https://www.qf.org.qa/stories/qatar-foundation-and-basketball-africa-league-open-first-bal4her-community-court-in-africa"
+        },
+        {
+          "label": "WNBA · Nneka’s biography and UNICEF partnership",
+          "url": "https://www.wnba.com/player/203014/nneka-ogwumike/bio"
+        },
+        {
+          "label": "WNBA · the sisters’ draft history",
+          "url": "https://www.wnba.com/news/2022-wnba-draft-notebook"
+        }
+      ]
+    },
+    {
       "slug": "aja-wilson-juju-watkins-legacy-house-28",
       "type": "byte",
       "priority": 102003,

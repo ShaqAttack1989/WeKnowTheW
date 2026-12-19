@@ -19,15 +19,15 @@
       "players": [
         "A'ja Wilson"
       ],
-      "image": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
-      "storyImage": "https://cdn.wnba.com/headshots/wnba/latest/1040x760/1628932.png",
-      "imageAlt": "A’ja Wilson, Las Vegas Aces center",
+      "image": "https://assets.vogue.com/photos/6b202d79e65b87a759920d27/master/w_1280,c_limit/1226_AjaPortrait_GesiSchilling_04.jpg",
+      "storyImage": "https://assets.vogue.com/photos/6b202d79e65b87a759920d27/master/w_1280,c_limit/1226_AjaPortrait_GesiSchilling_04.jpg",
+      "imageAlt": "A’ja Wilson and Bam Adebayo during their maternity portrait session",
       "imageFit": "contain",
       "imageFocus": "center",
-      "imageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
-      "storyImageSourceUrl": "https://www.wnba.com/player/1628932/aja-wilson",
-      "imageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
-      "storyImageCaption": "A’ja Wilson. Photo: WNBA / Las Vegas Aces.",
+      "imageSourceUrl": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive",
+      "storyImageSourceUrl": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive",
+      "imageCaption": "A’ja Wilson and Bam Adebayo. Photographed by Gesi Schilling for Vogue.",
+      "storyImageCaption": "A’ja Wilson and Bam Adebayo. Photographed by Gesi Schilling for Vogue.",
       "storyLead": [
         "A’ja Wilson has spent her career making history. Now the five-time WNBA MVP is preparing for another milestone. Wilson and Miami Heat star Bam Adebayo announced their engagement and that they are expecting their first child together in an exclusive interview with Vogue.",
         "Their story began at the Tokyo Olympics in 2021, where a competitive game of Uno helped spark a friendship that eventually became a relationship. Adebayo proposed earlier this year, with help from Wilson’s closest friends in designing her engagement ring."
@@ -54,12 +54,18 @@
           "title": "Two basketball stars, one growing family",
           "photos": [
             {
-              "name": "Bam Adebayo",
-              "role": "Miami Heat center",
-              "image": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628389.png",
-              "alt": "Bam Adebayo NBA portrait",
-              "credit": "NBA / Miami Heat",
-              "sourceUrl": "https://www.nba.com/player/1628389/bam-adebayo"
+              "name": "A’ja Wilson and Bam Adebayo",
+              "image": "https://assets.vogue.com/photos/6b202d7639f7a7ee84a4d926/master/w_1280,c_limit/1226_AjaPortrait_GesiSchilling_03.jpg",
+              "alt": "Wilson and Adebayo together during their maternity portrait session",
+              "credit": "Gesi Schilling for Vogue",
+              "sourceUrl": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive"
+            },
+            {
+              "name": "A’ja Wilson and Bam Adebayo",
+              "image": "https://assets.vogue.com/photos/6b202d771ed0bd06e4a3e5fd/master/w_1280,c_limit/1226_AjaPortrait_GesiSchilling_07.jpg",
+              "alt": "Wilson and Adebayo in a black-and-white maternity portrait",
+              "credit": "Gesi Schilling for Vogue",
+              "sourceUrl": "https://www.vogue.com/article/aja-wilson-and-bam-adebayo-pregnancy-engagement-announcement-exclusive"
             }
           ],
           "paragraphs": [

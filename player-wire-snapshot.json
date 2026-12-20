@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:18:52.903Z",
+  "generatedAt": "2026-12-20T18:22:22.839Z",
   "movement": {
     "latestTransactionDate": "2026-09-28",
     "transactions": [
@@ -1441,6 +1441,20 @@
     "reportLabel": "10/31/2026 11:45 PM ET",
     "officialPdf": "https://ak-static.cms.nba.com/referee/wnba_injury/Injury-Report_2026-10-31_11_45PM.pdf",
     "injuries": [
+      {
+        "player": "A'ja Wilson",
+        "team": "Las Vegas Aces",
+        "status": "OUT",
+        "reason": "Not Injury Related · out",
+        "updated": "2026-12-20",
+        "returnDate": "2027-09-02",
+        "matchup": "",
+        "gameTime": "",
+        "source": "ESPN via WeHoop-compatible endpoint",
+        "sourceUrl": null,
+        "officialCurrentReport": false,
+        "crossCheckOnly": true
+      },
       {
         "player": "Aliyah Boston",
         "team": "Indiana Fever",

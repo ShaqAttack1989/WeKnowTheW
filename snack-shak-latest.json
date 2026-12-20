@@ -2,6 +2,162 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "los-angeles-sparks-head-coaching-search-2026",
+      "type": "feature",
+      "priority": 106003,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · COACHING CORNER",
+      "title": "Who Should Lead the Los Angeles Sparks? Four Coaching Candidates Worth a Closer Look",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "author": "Shakeema Funchess",
+      "week": "LOS ANGELES SPARKS · COACHING SEARCH",
+      "dek": "Lindsay Whalen, Briann January, Danielle Boiago and Joseph Blair have surfaced in reporting on the Sparks’ coaching search. What would each bring to Los Angeles?",
+      "teams": [
+        "Los Angeles Sparks",
+        "Minnesota Lynx",
+        "Indiana Fever",
+        "Portland Fire",
+        "Chicago Sky"
+      ],
+      "players": [],
+      "image": "https://athlonsports.com/.image/t_share/MjE1MTA5NDQ1Mzg0OTM5MDI3/usatsi_23757585.jpg",
+      "storyImage": "https://athlonsports.com/.image/t_share/MjE1MTA5NDQ1Mzg0OTM5MDI3/usatsi_23757585.jpg",
+      "imageAlt": "Los Angeles Sparks players during pregame introductions",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://athlonsports.com/wnba/los-angeles-sparks/cameron-brink-has-one-clear-2025-wnba-season-goal-amid-uncertainty-around-return",
+      "storyImageSourceUrl": "https://athlonsports.com/wnba/los-angeles-sparks/cameron-brink-has-one-clear-2025-wnba-season-goal-amid-uncertainty-around-return",
+      "imageCaption": "Los Angeles Sparks during introductions. Photo via USA TODAY Sports / Athlon Sports.",
+      "storyImageCaption": "Los Angeles Sparks during introductions. Photo via USA TODAY Sports / Athlon Sports.",
+      "storyLead": [
+        "The Los Angeles Sparks have spent nearly three months searching for their next head coach. Who can bring winning basketball back to Los Angeles?",
+        "The Athletic’s Annie Costabile reported that general manager Ariana Andonian’s search has included coaches from the WNBA, NBA and collegiate ranks. Four names identified in the broader pool are Lindsay Whalen, Briann January, Danielle Boiago and Joseph Blair.",
+        "Los Angeles parted ways with Lynne Roberts on September 25 after a 16–28 season. The franchise has now missed the postseason six consecutive years. The next hire will face considerable expectations."
+      ],
+      "sections": [
+        {
+          "title": "Lindsay Whalen | The championship leader",
+          "photos": [
+            {
+              "name": "Lindsay Whalen",
+              "image": "https://d16-a.sdn.cz/d_16/c_img_m3_A/kQOIvbF2D1D4BpRXIBoxH7n/8eac/whalenova-basketbal.jpeg?fl=cro%2C0%2C52%2C1800%2C1012%7Cres%2C1200%2C%2C1%7Cjpg%2C80%2C%2C1",
+              "alt": "Lindsay Whalen clapping at courtside",
+              "credit": "via Sport.cz",
+              "sourceUrl": "https://www.sport.cz/clanek/basketbal-byvala-hvezda-usk-whalenova-se-vraci-do-wnba-jako-asistentka-trenera-minnesoty-5041315"
+            }
+          ],
+          "paragraphs": [
+            "Whalen won four WNBA championships as a Minnesota Lynx player and returned to the franchise as an assistant under Cheryl Reeve. She also led the University of Minnesota women’s program for five seasons, compiling a 71–76 record.",
+            "Her championship experience and time running a college program make her an intriguing option. Can she translate what she has learned on Minnesota’s bench into a successful WNBA head coaching tenure of her own?"
+          ]
+        },
+        {
+          "title": "Briann January | Defensive intelligence",
+          "photos": [
+            {
+              "name": "Briann January",
+              "image": "https://staticg.sportskeeda.com/editor/2025/04/fa35b-17436474793890-1920.jpg",
+              "alt": "Briann January smiling",
+              "credit": "via Sportskeeda",
+              "sourceUrl": "https://www.sportskeeda.com/us/wnba/news-bring-another-championship-briann-january-makes-feeling-crystal-clear-joining-stephanie-white-s-staff-caitlin-clark-s-fever"
+            }
+          ],
+          "paragraphs": [
+            "January helped Indiana win the 2012 championship and earned seven All-Defensive Team selections as a player. The Fever announced December 14 that she would not return to their coaching staff for 2027.",
+            "Her perspective as an elite defensive guard could help Los Angeles establish more consistent perimeter defense and communication. The next question is how she would build a staff and manage the full responsibilities of a head coach."
+          ]
+        },
+        {
+          "title": "Danielle Boiago | Player development",
+          "photos": [
+            {
+              "name": "Danielle Boiago",
+              "image": "https://cdn-gleague.nba.com/sites/1612709926/2025/11/10282025_Hustle_Media_Day_DanielleBoiago.jpg",
+              "alt": "Danielle Boiago holding a basketball in Memphis Hustle attire",
+              "credit": "Memphis Hustle / NBA G League",
+              "sourceUrl": "https://memphis.gleague.nba.com/coaches"
+            }
+          ],
+          "paragraphs": [
+            "Boiago joined the Portland Fire’s inaugural staff after three seasons with the Memphis Hustle. Her coaching experience also includes the Niagara River Lions and Germany’s women’s national team. She finished her McMaster University playing career as the program’s all-time leading scorer.",
+            "Her background offers professional development experience and an international perspective. With two first-round picks in 2027, the Sparks have good reason to prioritize teaching and player growth. Would they be ready to give Boiago her first professional head coaching opportunity?"
+          ]
+        },
+        {
+          "title": "Joseph Blair | Professional head coaching experience",
+          "photos": [
+            {
+              "name": "Joseph Blair",
+              "image": "https://cdn-gleague.nba.com/sites/1612709908/2025/09/Vs-OKC-Blue-597.jpg",
+              "alt": "Joseph Blair with players in a G League huddle",
+              "credit": "Rio Grande Valley Vipers / NBA G League",
+              "sourceUrl": "https://riograndevalley.gleague.nba.com/news/joseph-blair-named-head-coach-of-nba-g-league-united"
+            }
+          ],
+          "paragraphs": [
+            "Blair led the Rio Grande Valley Vipers to the 2019 G League title before serving as an NBA assistant with Philadelphia, Minnesota and Washington. He returned to the Vipers as head coach in 2024.",
+            "His résumé includes leading professionals and managing a championship run. The question for Los Angeles is how he would adapt his approach to WNBA personnel and competition."
+          ]
+        },
+        {
+          "title": "What happened to Roneeka Hodges?",
+          "paragraphs": [
+            "USA TODAY Sports’ Mitchell Northam reported that Hodges withdrew from the Sparks search on December 15 after interviewing. The Athletic subsequently reported that she was joining the Chicago Sky as associate head coach.",
+            "Her withdrawal shows how quickly the coaching market can move during a long search."
+          ]
+        },
+        {
+          "title": "What is at stake for Los Angeles?",
+          "paragraphs": [
+            "The Sparks hold the sixth and seventh selections in the 2027 WNBA Draft. The next coach will have to balance immediate expectations with developing Cameron Brink and the franchise’s incoming talent.",
+            "The reported names belong to the broader candidate pool. Their inclusion does not establish that all four remain finalists. Costabile reported that some candidates had already been told they were no longer under consideration."
+          ]
+        },
+        {
+          "title": "We Know the W | Food for Thought",
+          "paragraphs": [
+            "Whalen brings championship experience. January offers defensive expertise. Boiago brings a development-focused international background. Blair has professional head coaching experience and a G League title.",
+            "If you were the Sparks’ general manager, who would get the job? How much time should the next coach receive to turn Los Angeles into a consistent playoff contender?"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "The Athletic · Annie Costabile’s coaching search reporting",
+          "url": "https://sports.yahoo.com/wnba/articles/im-hearing-wnba-coaching-moves-111606711.html"
+        },
+        {
+          "label": "Sparks · Statement on Lynne Roberts",
+          "url": "https://sparks.wnba.com/news/los-angeles-sparks-part-ways-with-head-coach-lynne-roberts"
+        },
+        {
+          "label": "University of Minnesota · Whalen’s coaching record",
+          "url": "https://gophersports.com/news/2023/3/2/whalen-steps-down-as-head-womens-basketball-coach"
+        },
+        {
+          "label": "Indiana Fever · Coaching announcement",
+          "url": "https://fever.wnba.com/news/indiana-fever-announce-stephanie-white-will-not-return-as-head-coach"
+        },
+        {
+          "label": "Portland Fire · Boiago’s coaching background",
+          "url": "https://fire.wnba.com/news/portland-fire-expand-coaching-and-basketball-operations-staff-ahead-of-2026-debut-season"
+        },
+        {
+          "label": "NBA G League · Blair’s coaching background",
+          "url": "https://gleague.nba.com/news/joseph-blair-returns-to-the-vipers-as-new-head-coach"
+        },
+        {
+          "label": "USA TODAY Sports · Hodges withdraws",
+          "url": "https://sports.yahoo.com/wnba/articles/houston-assistant-roneeka-hodges-withdraws-191916618.html"
+        },
+        {
+          "label": "Silver Screen and Roll · Draft picks and search context",
+          "url": "https://www.silverscreenandroll.com/los-angeles-sparks-wnba/130272/la-sparks-news-head-coach"
+        }
+      ]
+    },
+    {
       "slug": "aja-wilson-bam-adebayo-engagement-pregnancy-2026",
       "type": "feature",
       "priority": 106002,

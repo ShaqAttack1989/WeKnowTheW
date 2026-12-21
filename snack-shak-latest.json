@@ -9,7 +9,7 @@
       "seriesLabel": "FOOD FOR THOUGHT · COACHING CORNER",
       "title": "Who Should Lead the Los Angeles Sparks? Four Coaching Candidates Worth a Closer Look",
       "published": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "author": "Shakeema Funchess",
       "week": "LOS ANGELES SPARKS · COACHING SEARCH",
       "dek": "Lindsay Whalen, Briann January, Danielle Boiago and Joseph Blair have surfaced in reporting on the Sparks’ coaching search. What would each bring to Los Angeles?",
@@ -154,8 +154,116 @@
         {
           "label": "Silver Screen and Roll · Draft picks and search context",
           "url": "https://www.silverscreenandroll.com/los-angeles-sparks-wnba/130272/la-sparks-news-head-coach"
+        },
+        {
+          "label": "WNBA · Whalen’s coaching background",
+          "url": "https://lynx.wnba.com/basketball-operations/lindsay-whalen"
+        },
+        {
+          "label": "WNBA · Connecticut coaching staff and January",
+          "url": "https://www.wnba.com/news/sun-coaches-all-in-the-family"
+        },
+        {
+          "label": "McMaster · Boiago’s national championship as assistant",
+          "url": "https://marauders.ca/news/2021/7/26/womens-basketball-boiago-named-womens-basketball-lead-assistant-coach.aspx"
+        },
+        {
+          "label": "Sparks · 2027 draft selections",
+          "url": "https://sparks.wnba.com/news/los-angeles-sparks-secure-6th-7th-picks-in-2027-wnba-draft"
+        },
+        {
+          "label": "NBA G League · Blair’s head-coaching background",
+          "url": "https://riograndevalley.gleague.nba.com/news/joseph-blair-named-head-coach-of-nba-g-league-united"
         }
-      ]
+      ],
+      "candidateFitDashboard": {
+        "title": "Sparks coaching candidates · WKTW comparison",
+        "intro": "Projected fit for the Los Angeles job, based on documented coaching experience and editorial assessment. These are our evaluations of the reported candidate pool. Finalist status has not been confirmed.",
+        "method": "The WKTW Coach Fit Score adds five categories for a maximum of 100 points. Scores reflect the Sparks’ need for player development, tactical leadership and experience. Development and tactical points are editorial judgments using the evidence below.",
+        "caveat": "The separate WKTW WNBA career grade remains NR for all four because none has a qualifying WNBA head-coaching record. This fit score is a new, article-specific projection and cannot be compared directly with the Coaches Hub career grade. Playing championships do not count as coaching championships.",
+        "criteria": [
+          {
+            "key": "wnba",
+            "label": "WNBA bench experience",
+            "max": 20,
+            "description": "Completed assistant seasons earn 0 for none, 12 for one, 16 for two and 20 for three or more."
+          },
+          {
+            "key": "head",
+            "label": "Head coaching",
+            "max": 20,
+            "description": "0 without a documented head-coaching role, 12 for college head coach, 16 for professional head coach, 20 for a professional title as head coach."
+          },
+          {
+            "key": "development",
+            "label": "Player development",
+            "max": 25,
+            "description": "Editorial assessment of teaching and development responsibilities across settings. The scale runs from 0 for no documented evidence to 25 for sustained, documented results."
+          },
+          {
+            "key": "tactics",
+            "label": "Tactical fit",
+            "max": 20,
+            "description": "Editorial assessment of documented coaching strengths relevant to Los Angeles. The scale runs from 0 for no evidence to 20 for sustained, documented elite tactical results."
+          },
+          {
+            "key": "postseason",
+            "label": "Postseason coaching",
+            "max": 15,
+            "description": "0 without verified postseason coaching, 4 for college playoffs, 8 for a college title as an assistant, 9 for professional playoffs, 12 for a professional finals appearance as an assistant and 15 for a professional title as head coach."
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Lindsay Whalen",
+            "role": "Minnesota Lynx assistant",
+            "scores": {
+              "wnba": 16,
+              "head": 12,
+              "development": 20,
+              "tactics": 16,
+              "postseason": 9
+            },
+            "reason": "Two WNBA assistant seasons and five seasons leading Minnesota’s college program. Her point-guard background informs the tactical assessment. Her four WNBA titles came as a player."
+          },
+          {
+            "name": "Briann January",
+            "role": "Former Indiana Fever assistant",
+            "scores": {
+              "wnba": 20,
+              "head": 0,
+              "development": 21,
+              "tactics": 19,
+              "postseason": 12
+            },
+            "reason": "Four WNBA assistant seasons across Connecticut and Indiana, including Connecticut’s 2023 Finals run. Her defensive coaching background drives the tactical score. No qualifying head-coaching role was verified."
+          },
+          {
+            "name": "Danielle Boiago",
+            "role": "Portland Fire assistant",
+            "scores": {
+              "wnba": 12,
+              "head": 0,
+              "development": 23,
+              "tactics": 16,
+              "postseason": 8
+            },
+            "reason": "One WNBA assistant season, three Memphis Hustle seasons and a McMaster national title as an assistant. Her college and professional development work earns the strongest development assessment in this group."
+          },
+          {
+            "name": "Joseph Blair",
+            "role": "Rio Grande Valley Vipers head coach",
+            "scores": {
+              "wnba": 0,
+              "head": 20,
+              "development": 21,
+              "tactics": 17,
+              "postseason": 15
+            },
+            "reason": "A G League championship as head coach and NBA assistant experience. His professional leadership earns full head-coaching and postseason points. No WNBA bench season was verified."
+          }
+        ]
+      }
     },
     {
       "slug": "aja-wilson-bam-adebayo-engagement-pregnancy-2026",

@@ -2,6 +2,177 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "who-deserves-the-crown-ncaa-womens-player-of-the-year-2026-27",
+      "type": "feature",
+      "priority": 106004,
+      "homepageSeason": true,
+      "seriesLabel": "FOOD FOR THOUGHT · COLLEGE HOOPS",
+      "title": "Who Deserves the Crown? The 2026–27 Women’s Player of the Year Race",
+      "published": "2026-12-21",
+      "author": "Shakeema Funchess",
+      "week": "NCAA WOMEN’S BASKETBALL · DECEMBER 2026",
+      "dek": "Hannah Hidalgo, Sarah Strong, JuJu Watkins and Tessa Johnson make four compelling cases. Compare their production and WKTW Player Scores.",
+      "teams": [
+        "Notre Dame",
+        "UConn",
+        "USC",
+        "South Carolina"
+      ],
+      "players": [
+        "Hannah Hidalgo",
+        "Sarah Strong",
+        "JuJu Watkins",
+        "Tessa Johnson"
+      ],
+      "image": "/assets/crown-race-2026/cover.svg",
+      "storyImage": "/assets/crown-race-2026/cover.svg",
+      "imageAlt": "Who Deserves the Crown? Official portraits of Hidalgo, Strong, Watkins and Johnson",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageCaption": "The four featured contenders",
+      "storyImageCaption": "Player portraits courtesy of Notre Dame, UConn, USC and South Carolina Athletics.",
+      "storyLead": [
+        "If the national award were decided today, Hannah Hidalgo would get our vote. The Notre Dame guard has built a compelling two-way case, but the Players Era Showcase made one thing clear. JuJu Watkins, Sarah Strong and Tessa Johnson all have a serious argument of their own.",
+        "December is a checkpoint. Notre Dame’s losses to USC and South Carolina showed how quickly the conversation can shift, even when Hidalgo keeps scoring. Meanwhile, the Gamecocks remain unbeaten after beating the Irish, and Watkins delivered a late three against Notre Dame before scoring 31 against Duke. The season still has plenty of room for a different winner."
+      ],
+      "sections": [
+        {
+          "title": "Hidalgo’s pressure changes the game",
+          "paragraphs": [
+            "Hidalgo is averaging 27.4 points and 5.5 steals across 13 games. She has scored at least 22 in every game, including 32 against USC and 28 against South Carolina. Her ability to create extra possessions gives her case a dimension that a scoring average alone cannot capture. The caution is that she shot 18-for-48 across the two showcase losses. Conference play will test how efficiently she can carry that workload."
+          ]
+        },
+        {
+          "title": "Strong makes the all-around argument",
+          "paragraphs": [
+            "Sarah Strong is putting up 21.7 points, 8.9 rebounds and 3.8 steals while shooting 54.0% from the field. The reigning national player of the year has the most balanced frontcourt case of this group. UConn’s four losses make for a tougher team-results narrative, but its schedule has been demanding. Strong’s efficiency and defensive activity deserve a close look regardless of the record."
+          ]
+        },
+        {
+          "title": "Watkins is back in the conversation",
+          "paragraphs": [
+            "After missing last season while recovering from an ACL injury, Watkins is averaging 23.3 points and 9.1 rebounds for USC. Her late go-ahead three against Notre Dame and 31-point game against Duke offered a reminder of her shot-making range. She won national honors in 2025. The question now is how her production holds up through the Big Ten schedule."
+          ]
+        },
+        {
+          "title": "Johnson has the signature wins",
+          "paragraphs": [
+            "Tessa Johnson’s 32 points against UConn and 25 against Duke helped South Carolina build its résumé. She added 20 in the 114–81 win over Notre Dame. Her 16.1 points per game trail the other three, and the Gamecocks spread the work across a deep roster. If voters prioritize impact in major wins and the demands of running a balanced offense, Johnson has a persuasive case."
+          ]
+        },
+        {
+          "title": "Our ballot today",
+          "paragraphs": [
+            "Hidalgo gets the edge for her scoring and disruptive defense. Strong narrowly leads Watkins on this version of the W Score, while Watkins’ late-game shot-making keeps the race tight. Johnson’s case rests most heavily on high-profile wins and her role within an undefeated team. Texas forward Madison Booker also deserves attention after her showcase performances.",
+            "Who gets your vote today? How much weight should a national award give to individual production, efficiency and wins against ranked teams?"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Her Hoop Stats · Hannah Hidalgo",
+          "url": "https://herhoopstats.com/stats/ncaa/player/2027/natl/hannah-hidalgo-stats-11ee7c3f-0358-4770-b9ab-12df17ae4e1e/"
+        },
+        {
+          "label": "Her Hoop Stats · Sarah Strong",
+          "url": "https://herhoopstats.com/stats/ncaa/player/2027/natl/sarah-strong-stats-11ef9e30-ba5d-bf7c-9a55-12df17ae4e1e/"
+        },
+        {
+          "label": "Her Hoop Stats · JuJu Watkins",
+          "url": "https://herhoopstats.com/stats/ncaa/player/2027/natl/juju-watkins-stats-11ee7c3f-8585-0b48-b9ab-12df17ae4e1e/"
+        },
+        {
+          "label": "Her Hoop Stats · Tessa Johnson",
+          "url": "https://herhoopstats.com/stats/ncaa/player/2027/natl/tessa-johnson-stats-11ee7c3f-7725-6e62-b9ab-12df17ae4e1e/"
+        },
+        {
+          "label": "Notre Dame · South Carolina game report",
+          "url": "https://fightingirish.com/news/2026/12/20/no-5-irish-fall-to-top-ranked-south-carolina"
+        },
+        {
+          "label": "USC · Notre Dame game report",
+          "url": "https://usctrojans.com/news/2026/12/19/womens-basketball-no-4-usc-takes-down-no-5-notre-dame-86-75-as-watkins-reaches-2-000-career-points"
+        },
+        {
+          "label": "AP · Players Era recap",
+          "url": "https://www.local10.com/sports/2026/12/21/takeaways-from-players-era-showcase-wnba-prospects-display-pro-ready-skills-gamecocks-are-legit/"
+        },
+        {
+          "label": "We Know the W · W Score formula",
+          "url": "https://www.weknowthew.com/stat-kitchen.html"
+        },
+        {
+          "label": "UConn · season statistics",
+          "url": "https://uconnhuskies.com/sports/womens-basketball/stats/2026-27"
+        },
+        {
+          "label": "USC · season statistics",
+          "url": "https://usctrojans.com/sports/womens-basketball/stats/2026-27"
+        }
+      ],
+      "crownRace": {
+        "asOf": "December 20, 2026",
+        "players": [
+          {
+            "name": "Hannah Hidalgo",
+            "team": "Notre Dame",
+            "key": "nd",
+            "color": "#bba5ff",
+            "gp": 13,
+            "pts": 356,
+            "reb": 74,
+            "ast": 62,
+            "stl": 71,
+            "blk": 6,
+            "fg": 46.9,
+            "photo": "/assets/crown-race-2026/nd.svg"
+          },
+          {
+            "name": "Sarah Strong",
+            "team": "UConn",
+            "key": "uconn",
+            "color": "#64dfcf",
+            "gp": 14,
+            "pts": 304,
+            "reb": 124,
+            "ast": 52,
+            "stl": 53,
+            "blk": 21,
+            "fg": 54,
+            "photo": "/assets/crown-race-2026/uconn.svg"
+          },
+          {
+            "name": "JuJu Watkins",
+            "team": "USC",
+            "key": "usc",
+            "color": "#ffb268",
+            "gp": 14,
+            "pts": 326,
+            "reb": 127,
+            "ast": 59,
+            "stl": 37,
+            "blk": 21,
+            "fg": 45.4,
+            "photo": "/assets/crown-race-2026/usc.svg"
+          },
+          {
+            "name": "Tessa Johnson",
+            "team": "South Carolina",
+            "key": "sc",
+            "color": "#ff91ab",
+            "gp": 15,
+            "pts": 242,
+            "reb": 52,
+            "ast": 59,
+            "stl": 17,
+            "blk": 5,
+            "fg": 49.4,
+            "photo": "/assets/crown-race-2026/sc.svg"
+          }
+        ]
+      }
+    },
+    {
       "slug": "los-angeles-sparks-head-coaching-search-2026",
       "type": "feature",
       "priority": 106003,

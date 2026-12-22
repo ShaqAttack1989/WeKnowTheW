@@ -27,3 +27,19 @@ test('article pages share reading styles and archive links have a destination',(
  assert.match(read('starting-five.html'),/id="honorableMentionJump"[^>]*hidden/);
  assert.match(read('starting-five-page.js'),/section.id='honorable-mention'/);
 });
+test('quiet weeks show distinct recent coverage without repeating featured cards',()=>{
+ const now=Date.parse('2026-12-22T18:00:00Z');
+ const posts=['2026-12-22','2026-12-22','2026-12-21','2026-12-18','2026-12-15'].map((published,i)=>({slug:'s'+i,title:'Story '+i,type:'feature',published}));
+ const plan=allocateStories(selectStories([posts],now),now);
+ assert.equal(plan.weekly.length,0);
+ assert.deepEqual(plan.recent.map(p=>p.slug),['s3','s4']);
+ assert.ok(plan.recent.every(p=>!plan.newest.some(n=>n.slug===p.slug)));
+ assert.match(read('homepage-week-live.js'),/Stories could not connect/);
+});
+test('current-week stories take precedence over recent archive coverage',()=>{
+ const now=Date.parse('2026-12-22T18:00:00Z');
+ const posts=['2026-12-22','2026-12-22','2026-12-21','2026-12-21','2026-12-18'].map((published,i)=>({slug:'s'+i,title:'Story '+i,type:'feature',published}));
+ const plan=allocateStories(selectStories([posts],now),now);
+ assert.deepEqual(plan.weekly.map(p=>p.slug),['s3']);
+ assert.match(read('homepage-week-live.js'),/plan.weekly.length\?plan.weekly/);
+});

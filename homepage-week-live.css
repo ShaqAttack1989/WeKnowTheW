@@ -193,3 +193,7 @@
   .week-hub-loading.week-hub-skeleton{min-height:220px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.week-hub-skeleton span{animation:none}}
+
+.week-stories-context,.week-stories-empty{grid-column:1/-1;margin:0;padding:14px 24px;color:#51405f;background:#faf6ff;font-size:.9rem;font-weight:700}
+.week-stories-empty button{border:1px solid #6740a1;border-radius:8px;padding:7px 12px;background:white;color:#52249a;font:inherit;cursor:pointer}
+.week-stories-context{letter-spacing:.015em}

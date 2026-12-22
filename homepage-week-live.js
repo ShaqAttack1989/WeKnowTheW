@@ -216,11 +216,20 @@
     const dates=document.getElementById('weekStoryDates');
     if(dates)dates.textContent=plan.week.label;
     if(!host)return 0;
-    const signature=JSON.stringify(plan.weekly);
+    const stories=plan.weekly.length?plan.weekly:(plan.recent||[]);
+    const recent=!plan.weekly.length&&stories.length>0;
+    const signature=JSON.stringify([stories,recent,plan.unavailable]);
     if(host.dataset.storySignature!==signature){
       host.dataset.storySignature=signature;
       host.replaceChildren();
-      for(const story of plan.weekly){
+      host.setAttribute('aria-label',recent?'Recent stories':"This week's stories");
+      if(recent){
+        const label=document.createElement('p');
+        label.className='week-stories-context';
+        label.textContent='Recent coverage · More stories from the archive';
+        host.append(label);
+      }
+      for(const story of stories){
         const kind=story.type==='byte'?'byte':'food';
         const tile=document.createElement('article');
         tile.className='week-editorial-card '+kind;
@@ -228,9 +237,31 @@
         renderEditorial(tile,story,kind);
         host.append(tile);
       }
-      if(!plan.weekly.length)host.innerHTML='<p class="week-stories-empty">More stories are on the way this week. <a href="/snack-shak.html">Visit Snack Shak →</a></p>';
+      if(!stories.length){
+        const message=document.createElement('p');
+        message.className='week-stories-empty';
+        message.textContent=plan.unavailable?'Stories could not connect. ':'No additional stories are available here yet. ';
+        if(plan.unavailable){
+          const retry=document.createElement('button');
+          retry.type='button';
+          retry.textContent='Try again';
+          retry.addEventListener('click',async()=>{
+            retry.disabled=true;
+            retry.textContent='Connecting…';
+            try { renderEditorialPlan(await window.WHomeStories.load(true)); }
+            finally { retry.disabled=false; retry.textContent='Try again'; }
+          });
+          message.append(retry);
+        }else{
+          const link=document.createElement('a');
+          link.href='/snack-shak.html';
+          link.textContent='Visit Snack Shak →';
+          message.append(link);
+        }
+        host.append(message);
+      }
     }
-    return Math.max(0,...plan.weekly.map(story=>timeValue(dateValue(story))));
+    return Math.max(0,...stories.map(story=>timeValue(dateValue(story))));
   }
   async function loadEditorial(){
     // All published feeds, including /snack-shak-latest.json, share one allocation.

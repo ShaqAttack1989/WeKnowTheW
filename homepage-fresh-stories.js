@@ -60,7 +60,10 @@
       return day >= week.start && day < week.end;
     });
     const weekly = thisWeeksStories.filter(post => !newestSlugs.has(post.slug));
-    return { newest, weekly, week };
+    // Keep the weekly panel useful when the newest cards already occupy every
+    // story published this week. Older coverage is explicitly labeled in the UI.
+    const recent = chronological.filter(post => !newestSlugs.has(post.slug)).slice(0, 4);
+    return { newest, weekly, recent, week };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { selectStories, allocateStories, calendarWeek };
   if (!root.document) return;
@@ -110,6 +113,7 @@
       snapshots.set(url, payload.posts);
     })).then(() => {
       const plan = allocateStories(selectStories([...snapshots.values()]));
+      plan.unavailable = snapshots.size === 0;
       render(plan.newest);
       root.dispatchEvent(new CustomEvent('wktw:homepage-stories', { detail: plan }));
       return plan;

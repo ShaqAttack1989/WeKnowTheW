@@ -2,6 +2,74 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "epiphanny-prince-liberty-assistant-general-manager-2026",
+      "type": "byte",
+      "priority": 102004,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · FRONT OFFICE",
+      "title": "Piph Gets Promoted! Liberty Name Epiphanny Prince Assistant GM",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "author": "Shakeema Funchess",
+      "week": "NEW YORK LIBERTY · FRONT OFFICE",
+      "dek": "Brooklyn’s own Epiphanny Prince has been promoted to assistant general manager ahead of the 2027 season.",
+      "teams": [
+        "New York Liberty"
+      ],
+      "players": [
+        "Epiphanny Prince"
+      ],
+      "image": "https://images.squarespace-cdn.com/content/v1/67c089aa05cbbf1657414c80/6cbfa240-c4e9-4b56-a409-17a608361abe/tempImagePenF4i.jpg",
+      "storyImage": "https://images.squarespace-cdn.com/content/v1/67c089aa05cbbf1657414c80/6cbfa240-c4e9-4b56-a409-17a608361abe/tempImagePenF4i.jpg",
+      "imageAlt": "Epiphanny Prince in New York Liberty attire",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://www.epfamilyfoundation.com/board-members",
+      "storyImageSourceUrl": "https://www.epfamilyfoundation.com/board-members",
+      "imageCaption": "Epiphanny Prince. Photo via the Epiphanny Prince Family Foundation.",
+      "storyImageCaption": "Epiphanny Prince. Photo via the Epiphanny Prince Family Foundation.",
+      "storyLead": [
+        "Brooklyn’s own Epiphanny “Piph” Prince is moving up! The New York Liberty officially announced her promotion to Assistant General Manager ahead of the 2027 WNBA season.",
+        "Prince joined the Liberty’s front office in 2024 as Director of Player and Community Engagement, contributing during the franchise’s first championship season. She transitioned into a full-time basketball operations role in 2025, supporting collegiate, international and professional scouting."
+      ],
+      "sections": [
+        {
+          "title": "Piph’s path to the front office",
+          "paragraphs": [
+            "2020 · Won the WNBA championship as a player with the Seattle Storm.",
+            "2024 · Joined the Liberty front office as Director of Player and Community Engagement during New York’s championship season.",
+            "2025 · Transitioned to a full-time basketball operations role.",
+            "2026 · Promoted to Assistant General Manager ahead of the 2027 season."
+          ]
+        },
+        {
+          "title": "We Know the W take",
+          "paragraphs": [
+            "Prince’s résumé includes two WNBA All-Star selections, a 2015 All-WNBA Second Team honor and the 2017 AP Comeback Player of the Year award.",
+            "Her playing and scouting experience gives her a valuable perspective as New York builds its roster. Congratulations, Piph! Brooklyn’s own continues to build her Liberty legacy."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "New York Liberty · Official promotion announcement",
+          "url": "https://liberty.wnba.com/news/new-york-liberty-promote-epiphanny-prince-to-assistant-general-manager"
+        },
+        {
+          "label": "New York Liberty release · Career timeline",
+          "url": "https://www.oursportscentral.com/services/releases/new-york-liberty-promote-epiphanny-prince-to-assistant-general-manager/n-6431079"
+        },
+        {
+          "label": "New York Liberty · 2026 basketball operations responsibilities",
+          "url": "https://www.oursportscentral.com/services/releases/new-york-liberty-announce-2026-coaching-staff-hires/n-6341975"
+        },
+        {
+          "label": "Epiphanny Prince Family Foundation · Photo source",
+          "url": "https://www.epfamilyfoundation.com/board-members"
+        }
+      ]
+    },
+    {
       "slug": "who-deserves-the-crown-ncaa-womens-player-of-the-year-2026-27",
       "type": "feature",
       "priority": 106004,

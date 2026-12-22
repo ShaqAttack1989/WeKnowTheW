@@ -1,7 +1,7 @@
 (()=>{
   if(!document.querySelector('script[data-snack-shak-nav]')){
     const s=document.createElement('script');
-    s.src='/snack-shak-nav.js?v=20260917-home-poster-v3';
+    s.src='/snack-shak-nav.js?v=20261222-section-count-v1';
     s.dataset.snackShakNav='true';
     s.defer=true;
     document.head.appendChild(s);
@@ -55,8 +55,6 @@
       spotlight.dataset.season='wnba-playoffs';
       spotlight.setAttribute('aria-label','2026 WNBA playoffs spotlight');
     }
-    const heroButton=document.querySelector('.hub-hero .hero-actions .button.ghost');
-    if(heroButton){heroButton.textContent='2026 Playoff Archive';heroButton.href='/stat-kitchen.html#2026-playoff-archive';}
   }
 
   function spotlightUsed(){

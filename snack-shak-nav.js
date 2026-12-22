@@ -99,7 +99,7 @@
     const familyGrid=document.querySelector('.family-grid');
     if(!familyGrid)return;
     const heading=familyGrid.closest('section')?.querySelector('.page-heading h2');
-    if(heading)heading.textContent='Seven doors. Everything has a home.';
+    if(heading)heading.textContent=familyGrid.querySelectorAll('.family-card').length+' sections. Everything has a home.';
     const around=[...familyGrid.querySelectorAll('.family-card')].find(card=>card.querySelector('h3')?.textContent.trim()==='Around the W');
     around?.querySelectorAll('.family-links a[href="/snack-shak.html"]').forEach(link=>link.remove());
     let card=[...familyGrid.querySelectorAll('.family-card')].find(item=>item.querySelector('h3')?.textContent.trim()==='Snack Shak');

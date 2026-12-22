@@ -80,7 +80,7 @@ function sArchiveWeek(rotation,byName,honorable=[]){
     const link=sLink(item);
     return `<a class="rotation-archive-player" href="${sSafe(link.href)}"${link.target}><span>${sSafe(item.name)}</span><small>${sSafe(meta)}</small></a>`;
   }).join('');
-  const mentions=honorable.length?`<section id="honorable-mention"><h3>All FIBA Honorable Mention · ${sSafe(sWeekLabel(rotation.week))}</h3><div class="portal-grid featured-player-grid">${honorable.map(item=>sHonorableCard(item,byName)).join('')}</div></section>`:'';
+  const mentions=honorable.length?`<section><h3>All FIBA Honorable Mention · ${sSafe(sWeekLabel(rotation.week))}</h3><div class="portal-grid featured-player-grid">${honorable.map(item=>sHonorableCard(item,byName)).join('')}</div></section>`:'';
   return `<details class="rotation-archive-week"><summary><span>Week of ${sSafe(sWeekLabel(rotation.week))}</span><b>${picks.length} players</b></summary><div class="rotation-archive-players">${rows}</div>${mentions}</details>`;
 }
 
@@ -89,8 +89,10 @@ function sRenderHonorable(historyPayload,byName,currentWeek){
   if(!archive)return;
   const editions=Array.isArray(historyPayload.honorableMention)?[...historyPayload.honorableMention]:[];
   editions.sort((a,b)=>String(b.week||'').localeCompare(String(a.week||'')));
-  const current=editions.find(edition=>edition.week===currentWeek);
-  if(!current||!Array.isArray(current.picks)||!current.picks.length)return;
+  const current=editions.find(edition=>edition.week===currentWeek&&edition.picks?.length)||editions.find(edition=>edition.picks?.length);
+  const jump=document.getElementById('honorableMentionJump');
+  if(!current){if(jump)jump.hidden=true;return;}
+  if(jump){jump.hidden=false;jump.textContent=current.week===currentWeek?'Honorable mention':'Honorable mention archive';}
   let section=document.getElementById('honorable-mention');
   if(!section){
     section=document.createElement('section');
@@ -98,7 +100,7 @@ function sRenderHonorable(historyPayload,byName,currentWeek){
     section.id='honorable-mention';
     archive.parentNode.insertBefore(section,archive);
   }
-  section.innerHTML=`<div class="page-heading compact-heading"><p class="kicker">${sSafe(current.edition||'HONORABLE MENTION')}</p><h2>All FIBA Honorable Mention</h2><p>Five more World Cup performances that made the cut brutally difficult.</p></div><div class="portal-grid featured-player-grid">${current.picks.map(item=>sHonorableCard(item,byName)).join('')}</div>`;
+  section.innerHTML=`<div class="page-heading compact-heading"><p class="kicker">${sSafe(current.edition||'HONORABLE MENTION')}</p><h2>All FIBA Honorable Mention</h2><p>Five more World Cup performances · Week of ${sSafe(sWeekLabel(current.week))}.</p></div><div class="portal-grid featured-player-grid">${current.picks.map(item=>sHonorableCard(item,byName)).join('')}</div>`;
 }
 
 async function renderStartingFive(){
@@ -127,6 +129,7 @@ async function renderStartingFive(){
   if(summary)summary.textContent=`Week of ${sWeekLabel(current.week)}${edition} · Five roles, one playable lineup.`;
   grid.innerHTML=picks.map(item=>sCurrentCard(item,byName)).join('')+`<article class="portal-card lime"><span class="portal-label">${sSafe(current.edition||'2026 CLOSING FIVE')}</span><strong>Built for fit, not just fame.</strong><p>This five balances creation, defense, size, rebounding and current production.</p></article>`;
   sRenderHonorable(historyPayload,byName,current.week);
+  if(location.hash==='#honorable-mention')document.getElementById('honorable-mention')?.scrollIntoView();
   if(archive){
     const past=rotations.slice(1);
     archive.innerHTML=past.length?past.map(rotation=>sArchiveWeek(rotation,byName,(historyPayload.honorableMention||[]).find(edition=>edition.week===rotation.week)?.picks||[])).join(''):`<div class="rotation-empty"><strong>The archive starts here.</strong><p>Earlier editions will appear here when available.</p></div>`;

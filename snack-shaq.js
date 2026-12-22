@@ -7,7 +7,7 @@ function snackSafe(value = '') {
     .replaceAll("'", '&#039;');
 }
 
-if(!document.querySelector('script[data-snack-shak-nav]')){const s=document.createElement('script');s.src='/snack-shak-nav.js?v=20260828-v1';s.dataset.snackShakNav='true';s.defer=true;document.head.appendChild(s);}
+if(!document.querySelector('script[data-snack-shak-nav]')){const s=document.createElement('script');s.src='/snack-shak-nav.js?v=20261222-section-count-v1';s.dataset.snackShakNav='true';s.defer=true;document.head.appendChild(s);}
 
 function formatDate(value) {
   const date = new Date(`${value}T12:00:00`);

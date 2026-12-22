@@ -37,7 +37,7 @@
   }
   function editorialDay(post) {
     const latest = [post?.published, post?.updated].filter(Boolean).sort((a, b) => time(a) - time(b)).pop();
-    return typeof latest === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(latest) ? latest : easternDay(latest || updated(post));
+    return typeof latest === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(latest) ? latest : easternDay(latest || updated(post));
   }
   function calendarWeek(now = Date.now()) {
     const today = new Date(easternDay(now) + 'T12:00:00Z');
@@ -60,8 +60,6 @@
       return day >= week.start && day < week.end;
     });
     const weekly = thisWeeksStories.filter(post => !newestSlugs.has(post.slug));
-    // Keep this panel populated when this week's only stories are also the newest ones.
-    if (!weekly.length) weekly.push(...thisWeeksStories.slice(0, 3));
     return { newest, weekly, week };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { selectStories, allocateStories, calendarWeek };

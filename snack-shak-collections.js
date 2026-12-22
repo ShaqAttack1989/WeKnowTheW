@@ -603,20 +603,45 @@ function wirePayHistoryDashboard(root){
     const candidates=Array.isArray(board.candidates)?board.candidates:[];
     const criteria=Array.isArray(board.criteria)?board.criteria:[];
     if(!candidates.length||!criteria.length)return '';
-    const total=person=>criteria.reduce((sum,criterion)=>sum+(Number(person.scores?.[criterion.key])||0),0);
+    const total=person=>criteria.reduce((sum,c)=>sum+(Number(person.scores?.[c.key])||0),0);
     const ordered=[...candidates].sort((a,b)=>total(b)-total(a)||a.name.localeCompare(b.name));
-    const cards=ordered.map(person=>{
-      const score=total(person);
-      const bars=criteria.map(criterion=>{
-        const value=Number(person.scores?.[criterion.key])||0;
-        return '<div class="wktw-fit-component"><div><span>'+safe(criterion.label)+'</span><strong>'+value+' / '+Number(criterion.max)+'</strong></div><div class="wktw-fit-track" aria-hidden="true"><i style="width:'+Math.min(100,Math.max(0,100*value/Number(criterion.max)))+'%"></i></div></div>';
+    const highest=total(ordered[0]);
+    const rank=person=>1+ordered.filter(p=>total(p)>total(person)).length;
+    const color=i=>['purple','gold','teal','pink','blue'][i%5];
+    const legend=criteria.map((c,i)=>'<li><i class="fit-color-'+color(i)+'"></i>'+safe(c.label)+'</li>').join('');
+    const chart=ordered.map(person=>{
+      const segments=criteria.map((c,i)=>{
+        const n=Number(person.scores?.[c.key])||0;
+        return '<i class="fit-color-'+color(i)+'" style="width:'+Math.max(0,Math.min(100,n))+'%" title="'+safe(c.label)+' · '+n+' points"></i>';
       }).join('');
-      return '<article class="wktw-fit-card"><div class="wktw-fit-total"><span>WKTW Coach Fit Score</span><strong>'+score+'<small>/100</small></strong></div><h4>'+safe(person.name)+'</h4><p class="wktw-fit-role">'+safe(person.role)+'</p><p>'+safe(person.reason)+'</p><details><summary>Score breakdown</summary>'+bars+'</details><p class="wktw-fit-career">WNBA career grade · NR</p></article>';
+      const breakdown=criteria.map(c=>safe(c.label)+' '+Number(person.scores?.[c.key]||0)+' of '+Number(c.max)).join(', ');
+      return '<div class="wktw-fit-chart-row"><span>'+safe(person.name)+'</span><div class="wktw-fit-stack" role="img" aria-label="'+safe(breakdown)+'">'+segments+'</div><strong>'+total(person)+'</strong></div>';
     }).join('');
-    const rows=criteria.map(criterion=>'<tr><th scope="row">'+safe(criterion.label)+' <small>('+Number(criterion.max)+')</small></th>'+ordered.map(person=>'<td>'+Number(person.scores?.[criterion.key]||0)+'</td>').join('')+'</tr>').join('');
-    const table='<details class="wktw-fit-table-details"><summary>Compare all scores side by side</summary><div class="wktw-fit-table-wrap" tabindex="0" role="region" aria-label="Candidate score comparison"><table><thead><tr><th scope="col">Category</th>'+ordered.map(person=>'<th scope="col">'+safe(person.name)+'</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="wktw-fit-sum"><th scope="row">Total</th>'+ordered.map(person=>'<td>'+total(person)+'</td>').join('')+'</tr></tbody></table></div></details>';
-    return '<section class="wktw-fit-dashboard snack-section" aria-label="Sparks coaching candidate comparison"><header><span class="wktw-fit-kicker">WE KNOW THE W · COACH COMPARISON</span><h3>'+safe(board.title)+'</h3><p>'+safe(board.intro)+'</p></header><div class="wktw-fit-grid">'+cards+'</div>'+table+'<details class="wktw-fit-method"><summary>How the scores are calculated</summary><p>'+safe(board.method)+'</p><ul>'+criteria.map(c=>'<li><strong>'+safe(c.label)+' · '+Number(c.max)+' points</strong> — '+safe(c.description)+'</li>').join('')+'</ul><p>'+safe(board.caveat)+'</p></details></section>';
+    const cards=ordered.map((person,index)=>{
+      const score=total(person),photo=person.photo||{};
+      const bars=criteria.map((c,i)=>{
+        const n=Number(person.scores?.[c.key])||0;
+        return '<div class="wktw-fit-component"><div><span><i class="fit-color-'+color(i)+'"></i>'+safe(c.label)+'</span><strong>'+n+' / '+Number(c.max)+'</strong></div><div class="wktw-fit-track" aria-hidden="true"><i class="fit-color-'+color(i)+'" style="width:'+Math.min(100,Math.max(0,100*n/Number(c.max)))+'%"></i></div></div>';
+      }).join('');
+      const image=photo.image?'<figure class="wktw-fit-photo '+(photo.fit==='contain'?'fit-photo-contain':'')+'"><img src="'+safe(photo.image)+'" alt="'+safe(photo.alt||person.name)+'" loading="lazy" decoding="async"'+imageRecovery(photo.imageFallback||'')+'><figcaption><a href="'+safe(photo.sourceUrl||'')+'" target="_blank" rel="noopener noreferrer">'+safe(photo.credit||'Photo source')+' ↗</a></figcaption></figure>':'';
+      return '<article class="wktw-fit-card" data-fit-name="'+safe(person.name)+'" data-fit-score="'+score+'" data-fit-wnba="'+Number(person.scores?.wnba||0)+'">'+image+'<div class="wktw-fit-card-body"><div class="wktw-fit-card-top"><div><span class="wktw-fit-rank">'+(score===highest?'Top score · ':'')+'Rank '+rank(person)+'</span><h4>'+safe(person.name)+'</h4><p class="wktw-fit-role">'+safe(person.role)+'</p></div><div class="wktw-fit-score"><strong>'+score+'</strong><small>/100</small></div></div><p>'+safe(person.reason)+'</p><details class="wktw-fit-breakdown"><summary>Score breakdown</summary>'+bars+'</details></div></article>';
+    }).join('');
+    const rows=criteria.map((c,i)=>'<tr><th scope="row"><i class="fit-color-'+color(i)+'"></i>'+safe(c.label)+' <small>('+Number(c.max)+')</small></th>'+ordered.map(p=>'<td>'+Number(p.scores?.[c.key]||0)+'</td>').join('')+'</tr>').join('');
+    const table='<details class="wktw-fit-table-details"><summary>Compare scores side by side</summary><div class="wktw-fit-table-wrap" tabindex="0" role="region" aria-label="Candidate score comparison"><table><thead><tr><th scope="col">Category</th>'+ordered.map(p=>'<th scope="col">'+safe(p.name)+'</th>').join('')+'</tr></thead><tbody>'+rows+'<tr class="wktw-fit-sum"><th scope="row">Total</th>'+ordered.map(p=>'<td>'+total(p)+'</td>').join('')+'</tr></tbody></table></div></details>';
+    return '<section class="wktw-fit-dashboard snack-section" aria-label="Sparks coaching candidate comparison"><header class="wktw-fit-hero"><div class="wktw-fit-court" aria-hidden="true"></div><div class="wktw-fit-hero-copy"><span class="wktw-fit-kicker">WE KNOW THE W · SCOUTING DASHBOARD</span><h3>'+safe(board.title)+'</h3><p>'+safe(board.intro)+'</p><div class="wktw-fit-badges"><span>'+candidates.length+' candidates</span><span>100-point scale</span><span>Editorial projection</span></div></div></header><div class="wktw-fit-chart"><div class="wktw-fit-chart-head"><h4>Score leaderboard</h4><span>Points out of 100</span></div><div class="wktw-fit-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>'+chart+'<ul class="wktw-fit-legend" aria-label="Score categories">'+legend+'</ul></div><div class="wktw-fit-toolbar"><h4>Candidate profiles</h4><label>Sort by <select data-wktw-fit-sort><option value="score">Score</option><option value="name">Name</option><option value="wnba">WNBA experience</option></select></label></div><div class="wktw-fit-grid">'+cards+'</div>'+table+'<details class="wktw-fit-method"><summary>How the scores are calculated</summary><p>'+safe(board.method)+'</p><ul>'+criteria.map(c=>'<li><strong>'+safe(c.label)+' · '+Number(c.max)+' points</strong>. '+safe(c.description)+'</li>').join('')+'</ul><p>'+safe(board.caveat)+'</p></details></section>';
   }
+
+  document.addEventListener('change',event=>{
+    const select=event.target.closest?.('[data-wktw-fit-sort]');
+    if(!select)return;
+    const grid=select.closest('.wktw-fit-dashboard')?.querySelector('.wktw-fit-grid');
+    if(!grid)return;
+    const cards=[...grid.querySelectorAll('.wktw-fit-card')];
+    const byName=(a,b)=>a.dataset.fitName.localeCompare(b.dataset.fitName);
+    const key=select.value==='wnba'?'fitWnba':'fitScore';
+    cards.sort((a,b)=>select.value==='name'?byName(a,b):Number(b.dataset[key])-Number(a.dataset[key])||byName(a,b));
+    cards.forEach(card=>grid.appendChild(card));
+  });
 
   function storyLeadMarkup(post={}){const paragraphs=Array.isArray(post.storyLead)?post.storyLead:[];return paragraphs.length?`<div class="rookie-story-lead">${paragraphs.map(paragraph=>`<p>${safe(paragraph)}</p>`).join('')}</div>`:'';}
   function votingLinkMarkup(link={}){

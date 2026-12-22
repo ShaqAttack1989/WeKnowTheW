@@ -38,15 +38,6 @@
       "sections": [
         {
           "title": "Lindsay Whalen | The championship leader",
-          "photos": [
-            {
-              "name": "Lindsay Whalen",
-              "image": "https://d16-a.sdn.cz/d_16/c_img_m3_A/kQOIvbF2D1D4BpRXIBoxH7n/8eac/whalenova-basketbal.jpeg?fl=cro%2C0%2C52%2C1800%2C1012%7Cres%2C1200%2C%2C1%7Cjpg%2C80%2C%2C1",
-              "alt": "Lindsay Whalen clapping at courtside",
-              "credit": "via Sport.cz",
-              "sourceUrl": "https://www.sport.cz/clanek/basketbal-byvala-hvezda-usk-whalenova-se-vraci-do-wnba-jako-asistentka-trenera-minnesoty-5041315"
-            }
-          ],
           "paragraphs": [
             "Whalen won four WNBA championships as a Minnesota Lynx player and returned to the franchise as an assistant under Cheryl Reeve. She also led the University of Minnesota women’s program for five seasons, compiling a 71–76 record.",
             "Her championship experience and time running a college program make her an intriguing option. Can she translate what she has learned on Minnesota’s bench into a successful WNBA head coaching tenure of her own?"
@@ -54,15 +45,6 @@
         },
         {
           "title": "Briann January | Defensive intelligence",
-          "photos": [
-            {
-              "name": "Briann January",
-              "image": "https://staticg.sportskeeda.com/editor/2025/04/fa35b-17436474793890-1920.jpg",
-              "alt": "Briann January smiling",
-              "credit": "via Sportskeeda",
-              "sourceUrl": "https://www.sportskeeda.com/us/wnba/news-bring-another-championship-briann-january-makes-feeling-crystal-clear-joining-stephanie-white-s-staff-caitlin-clark-s-fever"
-            }
-          ],
           "paragraphs": [
             "January helped Indiana win the 2012 championship and earned seven All-Defensive Team selections as a player. The Fever announced December 14 that she would not return to their coaching staff for 2027.",
             "Her perspective as an elite defensive guard could help Los Angeles establish more consistent perimeter defense and communication. The next question is how she would build a staff and manage the full responsibilities of a head coach."
@@ -70,15 +52,6 @@
         },
         {
           "title": "Danielle Boiago | Player development",
-          "photos": [
-            {
-              "name": "Danielle Boiago",
-              "image": "https://cdn-gleague.nba.com/sites/1612709926/2025/11/10282025_Hustle_Media_Day_DanielleBoiago.jpg",
-              "alt": "Danielle Boiago holding a basketball in Memphis Hustle attire",
-              "credit": "Memphis Hustle / NBA G League",
-              "sourceUrl": "https://memphis.gleague.nba.com/coaches"
-            }
-          ],
           "paragraphs": [
             "Boiago joined the Portland Fire’s inaugural staff after three seasons with the Memphis Hustle. Her coaching experience also includes the Niagara River Lions and Germany’s women’s national team. She finished her McMaster University playing career as the program’s all-time leading scorer.",
             "Her background offers professional development experience and an international perspective. With two first-round picks in 2027, the Sparks have good reason to prioritize teaching and player growth. Would they be ready to give Boiago her first professional head coaching opportunity?"
@@ -86,15 +59,6 @@
         },
         {
           "title": "Joseph Blair | Professional head coaching experience",
-          "photos": [
-            {
-              "name": "Joseph Blair",
-              "image": "https://cdn-gleague.nba.com/sites/1612709908/2025/09/Vs-OKC-Blue-597.jpg",
-              "alt": "Joseph Blair with players in a G League huddle",
-              "credit": "Rio Grande Valley Vipers / NBA G League",
-              "sourceUrl": "https://riograndevalley.gleague.nba.com/news/joseph-blair-named-head-coach-of-nba-g-league-united"
-            }
-          ],
           "paragraphs": [
             "Blair led the Rio Grande Valley Vipers to the 2019 G League title before serving as an NBA assistant with Philadelphia, Minnesota and Washington. He returned to the Vipers as head coach in 2024.",
             "His résumé includes leading professionals and managing a championship run. The question for Los Angeles is how he would adapt his approach to WNBA personnel and competition."
@@ -224,7 +188,14 @@
               "tactics": 16,
               "postseason": 9
             },
-            "reason": "Two WNBA assistant seasons and five seasons leading Minnesota’s college program. Her point-guard background informs the tactical assessment. Her four WNBA titles came as a player."
+            "reason": "Two WNBA assistant seasons and five seasons leading Minnesota’s college program. Her point-guard background informs the tactical assessment. Her four WNBA titles came as a player.",
+            "photo": {
+              "name": "Lindsay Whalen",
+              "image": "https://d16-a.sdn.cz/d_16/c_img_m3_A/kQOIvbF2D1D4BpRXIBoxH7n/8eac/whalenova-basketbal.jpeg?fl=cro%2C0%2C52%2C1800%2C1012%7Cres%2C1200%2C%2C1%7Cjpg%2C80%2C%2C1",
+              "alt": "Lindsay Whalen clapping at courtside",
+              "credit": "via Sport.cz",
+              "sourceUrl": "https://www.sport.cz/clanek/basketbal-byvala-hvezda-usk-whalenova-se-vraci-do-wnba-jako-asistentka-trenera-minnesoty-5041315"
+            }
           },
           {
             "name": "Briann January",
@@ -236,7 +207,14 @@
               "tactics": 19,
               "postseason": 12
             },
-            "reason": "Four WNBA assistant seasons across Connecticut and Indiana, including Connecticut’s 2023 Finals run. Her defensive coaching background drives the tactical score. No qualifying head-coaching role was verified."
+            "reason": "Four WNBA assistant seasons across Connecticut and Indiana, including Connecticut’s 2023 Finals run. Her defensive coaching background drives the tactical score. No qualifying head-coaching role was verified.",
+            "photo": {
+              "name": "Briann January",
+              "image": "https://staticg.sportskeeda.com/editor/2025/04/fa35b-17436474793890-1920.jpg",
+              "alt": "Briann January smiling",
+              "credit": "via Sportskeeda",
+              "sourceUrl": "https://www.sportskeeda.com/us/wnba/news-bring-another-championship-briann-january-makes-feeling-crystal-clear-joining-stephanie-white-s-staff-caitlin-clark-s-fever"
+            }
           },
           {
             "name": "Danielle Boiago",
@@ -248,7 +226,15 @@
               "tactics": 16,
               "postseason": 8
             },
-            "reason": "One WNBA assistant season, three Memphis Hustle seasons and a McMaster national title as an assistant. Her college and professional development work earns the strongest development assessment in this group."
+            "reason": "One WNBA assistant season, three Memphis Hustle seasons and a McMaster national title as an assistant. Her college and professional development work earns the strongest development assessment in this group.",
+            "photo": {
+              "name": "Danielle Boiago",
+              "image": "https://cdn-gleague.nba.com/sites/1612709926/2025/11/10282025_Hustle_Media_Day_DanielleBoiago.jpg",
+              "alt": "Danielle Boiago holding a basketball in Memphis Hustle attire",
+              "credit": "Memphis Hustle / NBA G League",
+              "sourceUrl": "https://memphis.gleague.nba.com/coaches",
+              "fit": "contain"
+            }
           },
           {
             "name": "Joseph Blair",
@@ -260,7 +246,14 @@
               "tactics": 17,
               "postseason": 15
             },
-            "reason": "A G League championship as head coach and NBA assistant experience. His professional leadership earns full head-coaching and postseason points. No WNBA bench season was verified."
+            "reason": "A G League championship as head coach and NBA assistant experience. His professional leadership earns full head-coaching and postseason points. No WNBA bench season was verified.",
+            "photo": {
+              "name": "Joseph Blair",
+              "image": "https://cdn-gleague.nba.com/sites/1612709908/2025/09/Vs-OKC-Blue-597.jpg",
+              "alt": "Joseph Blair with players in a G League huddle",
+              "credit": "Rio Grande Valley Vipers / NBA G League",
+              "sourceUrl": "https://riograndevalley.gleague.nba.com/news/joseph-blair-named-head-coach-of-nba-g-league-united"
+            }
           }
         ]
       }

@@ -58,11 +58,7 @@ function overlapsBio(candidate,bio){
 }
 
 let playerStoryPosts=[];
-function playerStoryHref(post={}){
-  const slug=String(post.slug||'').trim();
-  if(!slug)return '/snack-shak-bytes.html';
-  return post.type==='feature'?'/food-for-thought.html?post='+encodeURIComponent(slug)+'#story':'/snack-shak-bytes.html?post='+encodeURIComponent(slug)+'#story';
-}
+function playerStoryHref(post={}){return WKTWEditorialConnections.href(post);}
 function playerStorySafeUrl(value=''){
   try{const url=new URL(String(value||''),location.origin);return url.protocol==='https:'?url.href:'';}catch{return'';}
 }
@@ -87,27 +83,25 @@ function playerStoryCardMarkup(post={}){
 }
 function playerCoverageMarkup(playerName=''){
   const key=playerKey(playerName);
-  const matches=playerStoryPosts.filter(post=>Array.isArray(post.players)&&post.players.some(name=>playerKey(name)===key)).slice(0,3);
+  const matches=playerStoryPosts.filter(post=>WKTWEditorialConnections.matchesPlayer(post,playerName));
   if(!matches.length)return '';
-  const cards=matches.map(post=>{
+  const card=post=>{
     const photos=(Array.isArray(post.sections)?post.sections:[]).reduce((all,section)=>all.concat(Array.isArray(section.photos)?section.photos:[]),[]);
     const portrait=photos.find(item=>playerKey(item.player||item.name)===key);
     const image=playerStorySafeUrl(post.playerImages?.[key]||portrait&&portrait.image||post.image);
     return '<a class="player-story-coverage-card" href="'+pSafe(playerStoryHref(post))+'">'+
       (image?'<span class="player-story-profile-photo"><img src="'+pSafe(image)+'" alt="" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></span>':'')+
-      '<span class="player-story-profile-copy"><strong>'+pSafe(post.title||'Read story')+'</strong><span>Read the story →</span></span>'+
+      '<span class="player-story-profile-copy"><strong>'+pSafe(post.title||'Read story')+'</strong><span>'+pSafe(playerStoryDate(post.published))+' · Read the story →</span></span>'+
     '</a>';
-  }).join('');
-  return '<section class="profile-subsection player-story-profile"><h4>Snack Shak coverage</h4><div class="player-story-profile-links">'+cards+'</div></section>';
+  };
+  const cards=matches.slice(0,3).map(card).join('');
+  const more=matches.length>3?'<details class="player-story-more"><summary>More coverage ('+(matches.length-3)+')</summary><div class="player-story-profile-links">'+matches.slice(3).map(card).join('')+'</div></details>':'';
+  return '<section class="profile-subsection player-story-profile"><h4>We Know the W coverage</h4><div class="player-story-profile-links">'+cards+'</div>'+more+'</section>';
 }
 async function loadPlayerStoryCoverage(){
   const host=document.getElementById('playerStoryGrid');
   try{
-    const response=await fetch('/snack-shak-latest.json?cb='+Date.now(),{headers:{Accept:'application/json'},cache:'no-store'});
-    if(!response.ok)throw new Error('Player coverage unavailable');
-    const payload=await response.json();
-    const posts=(Array.isArray(payload.posts)?payload.posts:[]).filter(post=>post&&['byte','feature'].includes(post.type)&&post.slug&&Array.isArray(post.players)&&post.players.length);
-    playerStoryPosts=posts.sort((a,b)=>String(b.published||'').localeCompare(String(a.published||''))||Number(b.priority||0)-Number(a.priority||0));
+    playerStoryPosts=await WKTWEditorialConnections.load();
     if(host&&playerStoryPosts.length)host.innerHTML=playerStoryPosts.slice(0,4).map(playerStoryCardMarkup).join('');
   }catch(error){
     if(host&&host.children.length===0)host.innerHTML='<p class="player-story-empty">Player stories are temporarily unavailable.</p>';
@@ -184,6 +178,8 @@ async function load(){
     if(rosterResult.status!=='fulfilled')throw rosterResult.reason;
     const payload=rosterResult.value;
     allPlayers=Array.isArray(payload.players)?payload.players:[];
+    const existing=new Set(allPlayers.map(player=>playerKey(player.name)));
+    (window.WKTWEditorialPlayerProfiles||[]).forEach(player=>{if(!existing.has(playerKey(player.name)))allPlayers.push(player);});
     teams=Array.isArray(payload.teams)?payload.teams:[];
     if(advancedResult.status==='fulfilled'){
       const metrics=Array.isArray(advancedResult.value.players)?advancedResult.value.players:[];
@@ -201,7 +197,7 @@ async function load(){
     if(wantedTeam){const option=[...playerTeamFilter.options].find(item=>item.textContent.trim().toLowerCase()===wantedTeam.trim().toLowerCase());if(option)playerTeamFilter.value=option.value;}
     render();
     if(wanted&&playerKey(playerSearch.value)===playerKey(wanted)&&!window.WPlayerpediaLegacy?.find(wanted)){
-      const directMatch=allPlayers.find(player=>playerKey(player.name)===playerKey(wanted));
+      const directMatch=allPlayers.find(player=>[player.name,...(player.aliases||[])].some(name=>playerKey(name)===playerKey(wanted)));
       if(directMatch)openProfile(directMatch.id);
     }
     const partialText=payload.partial?' · some roster feeds retrying later':'';
@@ -341,6 +337,11 @@ async function openProfile(id){
   const careerMetrics=careerMetricsMarkup(p);
   await playerStoriesReady;
   const playerCoverage=playerCoverageMarkup(name);
+  if(p.editorialProfile){
+    const source=/^https:\/\//.test(p.source||'')?`<p><a href="${pSafe(p.source)}" target="_blank" rel="noopener noreferrer">${pSafe(p.sourceLabel)} ↗</a></p>`:'';
+    modalBody.innerHTML=`<div class="profile-hero">${avatarMarkup(p,true)}<div><p class="kicker">PLAYERPEDIA · EDITORIAL PROFILE</p><h3 id="playerModalTitle">${pSafe(name)}</h3><p class="profile-teamline">${pSafe([p.team,p.position].filter(Boolean).join(' · '))}</p></div></div><section class="profile-subsection"><h4>Quick bio</h4><p>${pSafe(p.description)}</p>${source}${p.photo&&p.wnbaId?`<p class="profile-data-note">Photo: <a href="https://www.wnba.com/player/${encodeURIComponent(p.wnbaId)}" target="_blank" rel="noopener noreferrer">WNBA ↗</a></p>`:""}</section>${playerCoverage}`;
+    return;
+  }
 
   modalBody.innerHTML=`<div class="profile-hero">${avatarMarkup({...p,name},true)}<div><p class="kicker">PLAYERPEDIA</p><h3 id="playerModalTitle">${pSafe(name)}</h3><p class="profile-teamline">${pSafe([p.team||roster?.team,p.position||roster?.position].filter(Boolean).join(' · '))}</p></div></div><div class="profile-facts">${facts(p)}</div>${careerMetrics}${liveNote}${alumniNote}${playerCoverage}${p.description?`<section class="profile-subsection"><h4>Quick bio</h4><p>${pSafe(p.description)}</p></section>`:''}${honors.length?`<section class="profile-subsection"><h4>Honors & awards</h4><div class="profile-tags">${honors.map(h=>{const label=/champion|championship|title/i.test(h)?'🏆':/all-star/i.test(h)?'⭐':/rookie/i.test(h)?'🌟':/mvp|player of the year/i.test(h)?'👑':/olympic|gold medal/i.test(h)?'🥇':'🏅';return `<span class="profile-award-badge"><span aria-hidden="true">${label}</span>${pSafe(h)}</span>`;}).join('')}</div>${selection?`<a class="profile-award-link" href="/all-wnba.html">View the 2026 All-WNBA teams →</a>`:''}</section>`:''}<section class="profile-subsection player-game-links"><h4>Play with \${pSafe(name)}</h4><p>Take her into a lineup or carry her name into a WNBA trivia round.</p><div><a href="https://run-the-w.base44.app/season-simulator?player=\${encodeURIComponent(name)}" target="_blank" rel="noopener">Draft \${pSafe(name)} in Run the W ↗</a><a href="https://playfactorcap.com/?player=\${encodeURIComponent(name)}" target="_blank" rel="noopener">Test your WNBA knowledge in Fact or Cap ↗</a></div></section><section class="why-we-know-her"><span>WHY WE KNOW HER</span><strong>${pSafe(name)} · the numbers + the story.</strong>${currentMetrics}<div class="amazing-fact"><span>AMAZING FACT</span><p>${pSafe(fact)}</p></div>${statNote}</section>${detailsNote}`;
 }

@@ -20,7 +20,7 @@
   let rosterReady=false;
   const source=()=>Array.isArray(allPlayers)?allPlayers:[];
   const isCurrent=player=>player.currentRoster!==false&&!catalog.find(player.name);
-  const isRecent=player=>player.currentRoster===false&&Number(player.lastWnbaSeason)>=2024&&Number(player.lastWnbaSeason)<=2026&&!catalog.find(player.name);
+  const isRecent=player=>Boolean(player.editorialProfile)||(player.currentRoster===false&&Number(player.lastWnbaSeason)>=2024&&Number(player.lastWnbaSeason)<=2026&&!catalog.find(player.name));
   const isHistoricalSearch=player=>Boolean(search.value.trim())&&player.currentRoster===false&&player.historicalPlayerpedia===true&&!catalog.find(player.name);
   const stagePlayers=()=>source().filter(player=>mode==='current'?isCurrent(player):mode==='recent'?isRecent(player):isCurrent(player)||isRecent(player)||isHistoricalSearch(player));
 
@@ -113,6 +113,13 @@
     const path=player.teams.map(([team,years])=>`<a class="research-retired-stop" href="${safe(catalog.teamHref(team))}"><strong>${safe(team)}</strong><span>${safe(years)}</span></a>`).join('');
     modalBodyEl.innerHTML=`<div class="research-retired-profile" data-retired-profile="${safe(player.name)}"><div class="research-retired-hero">${avatar(player,true)}<div><span class="research-retired-kicker">LEGENDS LOUNGE · ${safe(catalog.statusLabel(player))}</span><h2 id="playerModalTitle">${safe(player.name)}</h2><p>${safe(player.fact)}</p></div></div>${photoCredit(player)}${player.college?`<p class="research-profile-facts">${safe(player.position)} · ${safe(player.college)}<br>${safe(player.draft)}</p>`:''}${player.statusSource?`<p class="research-source">Last WNBA appearance: ${player.lastWnbaSeason}. <a href="${safe(player.statusSource)}" target="_blank" rel="noopener">McCoughtry said in April 2026 that she had not retired. ↗</a></p>`:''}${careerMarkup(player)}${player.lastSeasonSnapshot?seasonMarkup(player.lastSeasonSnapshot,player.lastWnbaSeason):`<div class="research-retired-season-loading">Loading ${safe(player.lastWnbaSeason)} season rating and stats…</div>`}<section><span class="research-retired-kicker">WNBA CAREER PATH</span><div class="research-retired-path">${path}</div></section>${player.clipboard?`<section class="research-clipboard-crosslink"><span class="research-retired-kicker">COURT TO CLIPBOARD</span><strong>${safe(player.clipboard)}</strong><a href="/coaches.html#court-to-clipboard">Explore player-to-coach careers →</a></section>`:''}<div class="research-retired-actions"><a href="${safe(player.source)}" target="_blank" rel="noopener">${safe(player.sourceLabel)} ↗</a><a href="/retired-players.html?search=${encodeURIComponent(player.name)}#legend-directory">Full Legends Lounge archive →</a></div></div>`;
     if(!modalEl.open)modalEl.showModal();
+    if(typeof playerStoriesReady!=='undefined'){
+      await playerStoriesReady;
+      const profile=modalBodyEl.querySelector('[data-retired-profile]');
+      if(profile?.dataset.retiredProfile===player.name&&!profile.querySelector('.player-story-profile')){
+        profile.insertAdjacentHTML('beforeend',playerCoverageMarkup(player.name));
+      }
+    }
     if(player.lastSeasonSnapshot)return;
     const snapshot=await snapshotFor(player);
     const profile=modalBodyEl.querySelector('[data-retired-profile]');

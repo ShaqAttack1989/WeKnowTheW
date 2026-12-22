@@ -415,3 +415,6 @@
 .player-story-profile-copy strong{line-height:1.25}
 .player-story-profile-copy span{font-size:.78rem;font-weight:850;color:#6c2ad9}
 @media(max-width:680px){.player-story-profile-links a.player-story-coverage-card{align-items:center;flex-direction:row;gap:10px}}
+.player-story-more{margin-top:10px}
+.player-story-more summary{cursor:pointer;font-weight:800;padding:10px 12px;border-radius:10px;background:#f2ebf7;color:#342444}
+.player-story-more .player-story-profile-links{margin-top:8px}

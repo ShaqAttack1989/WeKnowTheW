@@ -1,0 +1,26 @@
+{
+  "posts": [
+    {
+      "slug": "union-behind-the-2026-cba",
+      "type": "feature",
+      "published": "2026",
+      "seriesLabel": "HERSTORY · LABOR",
+      "title": "The Union Behind the Deal",
+      "dek": "Nneka Ogwumike and the WNBPA executive committee helped lead the negotiations behind the 2026 agreement.",
+      "dashboardUrl": "/union-behind-the-2026-cba.html",
+      "players": ["Nneka Ogwumike", "Kelsey Plum", "Napheesa Collier", "Breanna Stewart", "Alysha Clark", "Elizabeth Williams", "Brianna Turner"],
+      "teams": []
+    },
+    {
+      "slug": "womens-college-weekly-roundup-2026-11-23",
+      "type": "feature",
+      "published": "2026-11-23",
+      "seriesLabel": "WOMEN’S COLLEGE BASKETBALL",
+      "title": "Women’s College Basketball Weekly Roundup: Cambridge Closes, Harpring Steals the Show",
+      "dek": "Jaloni Cambridge, Kate Harpring and the week’s standout college performances.",
+      "dashboardUrl": "/ncaaw-weekly-roundup-2026-11-23.html",
+      "players": ["Jaloni Cambridge", "Breya Cunningham", "Kate Harpring", "KK Bransford", "Elina Aarnisalo", "Kaylene Smikle", "Carys Baker", "Jovana Popovic"],
+      "teams": []
+    }
+  ]
+}

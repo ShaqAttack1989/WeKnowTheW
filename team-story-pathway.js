@@ -6,7 +6,7 @@
   const params=new URLSearchParams(location.search);
   const slug=params.get('team')||'';
   const teamData=typeof teamBySlug==='function'?teamBySlug(slug):null;
-  if(!teamData||slug==='cleveland-sirens')return;
+  if(!teamData)return;
 
   const wireLabel=document.querySelector('.dream-roster-wire .dream-panel-heading span');
   if(wireLabel)wireLabel.textContent='ROSTER · AVAILABILITY · STORIES';
@@ -32,25 +32,11 @@
   }
   function rosterNames(){return [...rosterPeople().keys()];}
 
-  function collectStrings(value,out=[]){
-    if(value===null||value===undefined)return out;
-    if(typeof value==='string'){out.push(value);return out;}
-    if(Array.isArray(value)){value.forEach(item=>collectStrings(item,out));return out;}
-    if(typeof value==='object')Object.entries(value).forEach(([key,item])=>{if(!['sources','url','teams','players'].includes(key))collectStrings(item,out);});
-    return out;
-  }
-
   function mentions(post,names=[]){
-    const explicitPlayers=Array.isArray(post.players)?post.players:[];
-    const hay=` ${norm(collectStrings(post).join(' '))} `;
-    return names.filter(name=>{
-      const needle=norm(name);
-      return explicitPlayers.some(player=>norm(player)===needle)||(needle.length>3&&hay.includes(` ${needle} `));
-    });
+    return names.filter(name=>WKTWEditorialConnections.matchesPlayer(post,name));
   }
-
   function explicitlyTaggedToTeam(post){
-    return (Array.isArray(post.teams)?post.teams:[]).some(name=>norm(name)===norm(teamData.name));
+    return WKTWEditorialConnections.matchesTeam(post,teamData.name);
   }
 
   function playerChip(name,people){
@@ -60,7 +46,7 @@
 
   function postCard(post,players=[],people=new Map()){
     const label=post.seriesLabel||(/byte/i.test(post.type||'')?'SNACK SHAK BYTE':'SEASONED NOTES');
-    const href=post.dashboardUrl||(post.type==='feature'?`/food-for-thought.html?post=${encodeURIComponent(post.slug)}#story`:`/snack-shak-bytes.html?post=${encodeURIComponent(post.slug)}#story`);
+    const href=WKTWEditorialConnections.href(post);
     return `<article class="team-editorial-update" data-team-editorial-story="${safe(post.slug)}"><div class="team-editorial-top"><span>WE KNOW THE W · ${safe(label)}</span><time>${safe(fmtDate(post.published))}</time></div><strong><a href="${safe(href)}">${safe(post.title||'Read the story')}</a></strong><p>${safe(short(post.dek||'',205))}</p>${players.length?`<div class="team-editorial-players">${players.map(name=>playerChip(name,people)).join('')}</div>`:''}<a class="team-editorial-read" href="${safe(href)}">Read the full story →</a></article>`;
   }
 
@@ -73,44 +59,42 @@
     if(copy)copy.textContent='Player mentions and team stories from We Know the W are shown above. Roster and availability alerts will appear here when posted.';
   }
 
+  let lastRoster=null;
   function appendStories(){
-    if(!ready||!stories.length||!host.isConnected)return;
-    const people=rosterPeople();
-    const existing=new Set([...host.querySelectorAll('[data-team-editorial-story]')].map(node=>node.dataset.teamEditorialStory));
-    const markup=stories.filter(item=>!existing.has(item.post.slug)).map(item=>postCard(item.post,item.players,people)).join('');
-    if(markup)host.insertAdjacentHTML('afterbegin',markup);
-    host.classList.toggle('has-editorial-stories',Boolean(host.querySelector('[data-team-editorial-story]')));
+    if(!ready||!host.isConnected)return;
+    const people=rosterPeople(),names=[...people.keys()];
+    const signature=names.join('|');
+    if(signature!==lastRoster){
+      lastRoster=signature;
+      stories=allPosts.map(post=>({post,players:mentions(post,names)}))
+        .filter(item=>item.players.length||explicitlyTaggedToTeam(item.post));
+      host.querySelector('[data-team-story-list]')?.remove();
+    }
+    if(!stories.length)return;
+    if(!host.querySelector('[data-team-story-list]')){
+      const cards=items=>items.map(item=>postCard(item.post,item.players,people)).join('');
+      const more=stories.length>4?`<details class="team-story-more"><summary>More connected stories (${stories.length-4})</summary>${cards(stories.slice(4))}</details>`:'';
+      host.insertAdjacentHTML('afterbegin',`<div class="team-story-list" data-team-story-list>${cards(stories.slice(0,4))}${more}</div>`);
+    }
+    host.classList.add('has-editorial-stories');
     updateEmptyState();
   }
 
+  let allPosts=[];
   function scheduleAppend(){clearTimeout(appendTimer);appendTimer=setTimeout(appendStories,90);}
-
   async function loadStories(){
-    const names=rosterNames();
-    if(!names.length)return;
-    try{
-      const stamp=Date.now();
-      const [weeklyResult,specialResult,breakingResult]=await Promise.allSettled([
-        fetch(`/snack-shaq-posts.json?teamMentions=${stamp}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(r=>r.ok?r.json():{}),
-        fetch(`/snack-shak-specials.json?teamMentions=${stamp}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(r=>r.ok?r.json():{}),
-        fetch(`/snack-shak-breaking.json?teamMentions=${stamp}`,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store'}).then(r=>r.ok?r.json():{})
-      ]);
-      const weekly=weeklyResult.status==='fulfilled'&&Array.isArray(weeklyResult.value.posts)?weeklyResult.value.posts:[];
-      const specials=specialResult.status==='fulfilled'&&Array.isArray(specialResult.value.posts)?specialResult.value.posts:[];
-      const breaking=breakingResult.status==='fulfilled'&&Array.isArray(breakingResult.value.posts)?breakingResult.value.posts:[];
-      const combined=[...breaking,...specials,...weekly].filter(post=>post&&post.slug&&post.published);
-      stories=combined.map(post=>({post,players:mentions(post,names)})).filter(item=>item.players.length||explicitlyTaggedToTeam(item.post)).sort((a,b)=>String(b.post.published).localeCompare(String(a.post.published))||Number(b.post.priority||0)-Number(a.post.priority||0)).slice(0,4);
-      ready=true;
-      appendStories();
-    }catch{ready=true;}
+    try{allPosts=await WKTWEditorialConnections.load();}catch{allPosts=[];}
+    ready=true;
+    appendStories();
   }
 
-  const rosterObserver=new MutationObserver(()=>{
-    if(rosterNames().length){rosterObserver.disconnect();idle(loadStories,1200);}
-  });
-  rosterObserver.observe(roster,{childList:true,subtree:true});
-  if(rosterNames().length){rosterObserver.disconnect();idle(loadStories,1200);}
+  idle(loadStories,1200);
 
-  const hostObserver=new MutationObserver(()=>{if(ready&&stories.length&&!host.querySelector('[data-team-editorial-story]'))scheduleAppend();else if(ready&&stories.length)updateEmptyState();});
+  const hostObserver=new MutationObserver(()=>{
+    if(ready&&stories.length&&!host.querySelector('[data-team-story-list]'))scheduleAppend();
+    else if(ready&&stories.length)updateEmptyState();
+  });
   hostObserver.observe(host,{childList:true});
+  const rosterChanges=new MutationObserver(()=>{if(ready)scheduleAppend();});
+  rosterChanges.observe(roster,{childList:true,subtree:true});
 })();

@@ -6,13 +6,13 @@
   if(!document.querySelector('link[data-team-story-pathway]')){
     const style=document.createElement('link');
     style.rel='stylesheet';
-    style.href='/team-story-pathway.css?v=20260826-v1';
+    style.href='/team-story-pathway.css?v=20261221-editorial-connections-v1';
     style.dataset.teamStoryPathway='true';
     document.head.appendChild(style);
   }
   if(!document.querySelector('script[data-team-story-pathway]')){
     const pathway=document.createElement('script');
-    pathway.src='/team-story-pathway.js?v=20260826-v1';
+    pathway.src='/team-story-pathway.js?v=20261221-editorial-connections-v1';
     pathway.defer=true;
     pathway.dataset.teamStoryPathway='true';
     document.body.appendChild(pathway);

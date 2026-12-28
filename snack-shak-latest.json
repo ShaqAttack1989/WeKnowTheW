@@ -2,6 +2,43 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "womens-college-weekly-roundup-2026-12-28",
+      "type": "feature",
+      "priority": 107003,
+      "homepageSeason": true,
+      "seriesLabel": "WOMEN’S COLLEGE BASKETBALL · WEEKLY ROUNDUP",
+      "title": "Women’s College Basketball Weekly Roundup: South Dakota State stuns Ole Miss. Sarah Strong scores 41.",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "week": "WOMEN’S COLLEGE BASKETBALL",
+      "dek": "The Jackrabbits closed on an 11–0 run, Arizona State stayed unbeaten in its Big 12 opener, and UConn’s Sarah Strong delivered a career night.",
+      "teams": [
+        "South Dakota State",
+        "Ole Miss",
+        "UConn",
+        "Villanova",
+        "Arizona State",
+        "Utah",
+        "Illinois",
+        "Michigan",
+        "LSU"
+      ],
+      "players": [
+        "Sarah Strong",
+        "Gretchen Dolan",
+        "Olivia Olson",
+        "Brooklyn Meyer",
+        "Samyha Suffren",
+        "Ruby Whitehorn"
+      ],
+      "dashboardUrl": "/ncaaw-weekly-roundup-2026-12-28.html",
+      "image": "/assets/ncaaw-weekly-roundup-2026-12-28.svg",
+      "imageAlt": "Original scorecard showing South Dakota State 69, Ole Miss 61; UConn 99, Villanova 79; Arizona State 63, Utah 56.",
+      "imageFit": "cover",
+      "imageFocus": "50% 50%",
+      "imageCaption": "Original We Know the W scorecard graphic."
+    },
+    {
       "slug": "womens-college-weekly-roundup-2026-12-21",
       "type": "feature",
       "priority": 107002,

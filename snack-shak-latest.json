@@ -2,6 +2,95 @@
   "site": "Snack Shak",
   "posts": [
     {
+      "slug": "satou-sabally-unrivaled-laces-2027",
+      "type": "byte",
+      "priority": 102005,
+      "homepageSeason": true,
+      "seriesLabel": "SNACK SHAK BYTE · UNRIVALED · PLAYER UPDATE",
+      "title": "Satou Sabally Is Back for Unrivaled. Laces Have Another Matchup Problem.",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "author": "We Know the W Staff",
+      "week": "UNRIVALED · SEASON 3",
+      "dek": "The Liberty forward expects to return to the court with Laces BC after missing Unrivaled’s second season.",
+      "teams": [
+        "Laces BC",
+        "Hive BC",
+        "New York Liberty"
+      ],
+      "players": [
+        "Satou Sabally",
+        "Jackie Young",
+        "Gabby Williams",
+        "Olivia Miles",
+        "Sonia Citron",
+        "Cameron Brink"
+      ],
+      "image": "/assets/images/satou-sabally-phoenix-2025-john-mac.jpg",
+      "storyImage": "/assets/images/satou-sabally-phoenix-2025-john-mac.jpg",
+      "imageAlt": "Satou Sabally shoots for the Phoenix Mercury during a 2025 game.",
+      "imageFit": "contain",
+      "imageFocus": "center",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Satou_Sabally_2025a_(cropped).jpg",
+      "storyImageSourceUrl": "https://commons.wikimedia.org/wiki/File:Satou_Sabally_2025a_(cropped).jpg",
+      "imageCaption": "Satou Sabally with Phoenix in 2025. Photo by John Mac, cropped, via Wikimedia Commons, CC BY-SA 2.0.",
+      "storyImageCaption": "Satou Sabally with Phoenix in 2025. Photo by John Mac, cropped, via Wikimedia Commons, CC BY-SA 2.0.",
+      "storyLead": [
+        "Satou Sabally is set to return to Unrivaled in 2027, this time in a Laces BC jersey. The New York Liberty forward missed the league’s second season while recovering from concussion symptoms after a head injury in the 2025 WNBA Finals. She played 13 games for New York in 2026 before another head injury ended her season.",
+        "At Unrivaled media day, Sabally told reporters, “I feel good, and I’ve just been healing.” When asked whether she expected to be ready for the season, she answered yes.",
+        "In her 2025 debut season with Phantom BC, Sabally averaged 15.3 points, 5.7 rebounds and 1.9 assists across 14 games, according to Unrivaled. She now joins a Laces roster featuring Jackie Young, Gabby Williams, Marine Johannès, Jessica Shepard and Maddy Siegrist."
+      ],
+      "sections": [
+        {
+          "title": "The matchup to watch",
+          "paragraphs": [
+            "Laces opens against Hive BC on January 8 at 11:30 p.m. ET at Intuit Dome in Inglewood, California. With Olivia Miles, Sonia Citron and Cameron Brink on the opposing roster, Sabally’s return comes with an immediate test."
+          ]
+        },
+        {
+          "title": "Shak’s take",
+          "paragraphs": [
+            "Sabally’s size, perimeter scoring and ability to attack the basket give Laces another dimension in full-court 3-on-3. Pair her with Young and Williams, and opposing defenses will have plenty of decisions to make.",
+            "The biggest win is seeing Sabally feel ready to compete again. Let her get her feet under her, then watch the matchup problems begin."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Unrivaled · Sabally’s career bio and 2025 statistics",
+          "url": "https://www.unrivaled.basketball/player/satou-sabally-0ygbxjbwjcpd/bio"
+        },
+        {
+          "label": "Unrivaled · Laces roster",
+          "url": "https://www.unrivaled.basketball/laces/roster"
+        },
+        {
+          "label": "Unrivaled · Season 3 matchups and schedule",
+          "url": "https://www.unrivaled.basketball/news/unrivaled-reveals-season-three-matchups-and-clubs-competing-in-tour-stops-ftugcxnvnpa7"
+        },
+        {
+          "label": "USA TODAY · December media-day comments",
+          "url": "https://www.aol.com/articles/satou-sabally-wnba-star-breaks-182911000.html"
+        },
+        {
+          "label": "WNBA · Liberty roster and 2026 statistics",
+          "url": "https://liberty.wnba.com/roster"
+        },
+        {
+          "label": "Reuters · 2026 season-ending injury",
+          "url": "https://www.reuters.com/sports/libertys-satou-sabally-concussion-out-rest-2026--flm-2026-09-03/"
+        },
+        {
+          "label": "Photo · John Mac / Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Satou_Sabally_2025a_(cropped).jpg"
+        },
+        {
+          "label": "Photo license · CC BY-SA 2.0",
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
       "slug": "womens-college-weekly-roundup-2026-12-28",
       "type": "feature",
       "priority": 107003,

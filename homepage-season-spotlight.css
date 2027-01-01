@@ -132,3 +132,6 @@
   padding:4px 7px;border-radius:6px;background:rgba(16,5,36,.78);
   color:#fff;font-size:.62rem;line-height:1.25;font-weight:700;
 }
+
+/* Keep the player and ball clear in the Sabally preview. */
+.season-story-media.is-sabally-preview::after{display:none}

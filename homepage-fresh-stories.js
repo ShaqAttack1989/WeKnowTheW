@@ -72,15 +72,51 @@
   const safeUrl = value => /^(\/[^/]|https:\/\/)/.test(String(value || '')) ? value : '';
   const href = post => safeUrl(post.dashboardUrl) || `/${post.type === 'feature' ? 'food-for-thought' : 'snack-shak-bytes'}.html?post=${encodeURIComponent(post.slug)}#story`;
   const date = post => new Date(updated(post)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  // The full comparison graphic remains on the article page. Its homepage
+  // preview uses the original, credited photo panels at their native proportions.
+  function goatPreview(image) {
+    const players = [
+      { name:'Maya Moore', note:'4 titles · 1 MVP', x:110, y:687, color:'#5ddbd1' },
+      { name:'A’ja Wilson', note:'3 titles · 5 MVPs', x:1130, y:687, color:'#ff806e' },
+      { name:'Diana Taurasi', note:'3 titles · 1 MVP', x:110, y:1648, color:'#ffa465' },
+      { name:'Candace Parker', note:'3 titles · 2 MVPs', x:1130, y:1648, color:'#f4ce61' }
+    ];
+    const panels = players.map((player, index) => {
+      const x = 24 + index * 292;
+      const scale = 276 / 441;
+      return `<defs><clipPath id="goat-photo-${index}"><rect x="${x}" y="104" width="276" height="366"/></clipPath></defs>
+        <g clip-path="url(#goat-photo-${index})"><image href="${safe(image)}" x="${x - player.x * scale}" y="${104 - player.y * scale}" width="${2160 * scale}" height="${2700 * scale}"/></g>
+        <rect x="${x}" y="470" width="276" height="5" fill="${player.color}"/>
+        <text x="${x + 8}" y="513" fill="#ffffff" font-size="29" font-weight="800">${safe(player.name)}</text>
+        <text x="${x + 8}" y="549" fill="${player.color}" font-size="23" font-weight="650">${safe(player.note)}</text>`;
+    }).join('');
+    return `<svg class="goat-home-preview" viewBox="0 0 1200 650" aria-hidden="true" focusable="false">
+      <rect width="1200" height="650" fill="#191329"/>
+      <path d="M0 0H1200V96H0Z" fill="#2b1943"/>
+      <g font-family="Arial, Helvetica, sans-serif">
+        <text x="24" y="34" fill="#d8ff4f" font-size="21" font-weight="700" letter-spacing="2">WE KNOW THE W · WNBA LEGENDS</text>
+        <text x="24" y="84" fill="#ffffff" font-size="52" font-weight="900">THE G.O.A.T. DEBATE</text>
+        ${panels}
+        <path d="M24 578H1176" stroke="#544366" stroke-width="2"/>
+        <text x="24" y="613" fill="#e0d5eb" font-size="21">Photos: Lorie Shaull (Moore, Wilson, Parker) · John Mac (Taurasi)</text>
+        <text x="24" y="639" fill="#bcaecb" font-size="18">CC BY-SA 4.0 / 2.0 · Photo credits in the story</text>
+      </g>
+    </svg>`;
+  }
   function card(post, index) {
     const isUSA3x3Guide = post.slug === 'usa-womens-3x3-americup-2026-watch-guide' || String(post.dashboardUrl || '').includes('usa-3x3-americup-2026') || /3x3 Watch Guide/i.test(post.title || '');
     const fallbackImage = isUSA3x3Guide ? 'https://storage.googleapis.com/usab-com-prod/upload/2026/08/18/aae2ef13-531c-4768-843d-935df11af515.jpeg' : '';
     const image = safeUrl(post.storyImage || post.image || post.imageUrl || post.photo || post.thumbnail) || fallbackImage;
     const imageAlt = post.imageAlt || (fallbackImage ? 'USA 3x3 women’s players huddle during 2026 Women’s Series play; Aerial Powers wears No. 10.' : post.title);
-    const fit = post.imageFit === 'contain' ? 'contain' : 'cover';
+    const isGoat = post.slug === 'aja-wilson-has-claimed-no-1-wnba-goat-debate';
+    const isSabally = post.slug === 'satou-sabally-unrivaled-laces-2027';
+    const fit = isSabally ? 'cover' : (post.imageFit === 'contain' ? 'contain' : 'cover');
     const focus = /^[\d.%\s]+$/.test(post.imageFocus || '') ? post.imageFocus : (fallbackImage ? '50% 42%' : '50% 35%');
     const eager = index < 3 || post.slug === 'usa-womens-3x3-americup-2026-watch-guide';
-    return `<a class="season-story${index === 0 ? ' season-story-lead' : ''}" href="${safe(href(post))}" data-story-slug="${safe(post.slug)}">${image ? `<figure class="season-story-media"><img src="${safe(image)}" alt="${safe(imageAlt)}" loading="${eager ? 'eager' : 'lazy'}" fetchpriority="${eager ? 'high' : 'auto'}" decoding="async" style="object-fit:${fit};object-position:${focus}"><span>${safe(post.seriesLabel || 'SNACK SHAK')}</span></figure>` : ''}<div class="season-story-copy"><p class="season-story-label">${safe(date(post))}</p><h3>${safe(post.title)}</h3><p>${safe(post.dek || '')}</p><b>Read the story <span aria-hidden="true">→</span></b></div></a>`;
+    const media = !image ? '' : isGoat
+      ? `<figure class="season-story-media is-goat-preview" role="img" aria-label="${safe(imageAlt)}">${goatPreview(image)}</figure>`
+      : `<figure class="season-story-media${isSabally ? ' is-sabally-preview' : ''}"><img src="${safe(image)}" alt="${safe(imageAlt)}" loading="${eager ? 'eager' : 'lazy'}" fetchpriority="${eager ? 'high' : 'auto'}" decoding="async" style="object-fit:${fit};object-position:${isSabally ? '50% 0%' : focus}">${isSabally ? '<small class="season-photo-credit">John Mac · CC BY-SA 2.0</small>' : ''}<span>${safe(post.seriesLabel || 'SNACK SHAK')}</span></figure>`;
+    return `<a class="season-story${index === 0 ? ' season-story-lead' : ''}" href="${safe(href(post))}" data-story-slug="${safe(post.slug)}">${media}<div class="season-story-copy"><p class="season-story-label">${safe(date(post))}</p><h3>${safe(post.title)}</h3><p>${safe(post.dek || '')}</p><b>Read the story <span aria-hidden="true">→</span></b></div></a>`;
   }
   const snapshots = new Map();
   let pending = null;
